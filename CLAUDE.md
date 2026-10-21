@@ -29,6 +29,14 @@ The file has two parts.
 2. **Logic**, `class Component extends DCLogic { … }` inside `<script type="text/x-dc" data-dc-script>`. Plain JavaScript, no imports or TypeScript. It works like a React class component without `render()`: `renderVals()` returns everything the template reads. The constants above the class hold the game data.
    - Most strings are single-quoted. Escape apostrophes (`'don\'t'`) or reword the line; an unescaped one has broken the game before.
 
+## Mobile layout
+The game must work on phones (portrait and landscape) and tablets as well as laptops. Inline styles can't hold media queries, so this is the one exception to "inline only": the `<style>` block in `<helmet>` holds the screen-size rules, and elements opt in with a `data-m` attribute (space-separated hooks, e.g. `data-m="ctl wrap"`). No classes.
+- Desktop must look exactly as before; the rules only change things below 720px wide, on touch screens (`pointer: coarse`), or on a phone held sideways. Because inline styles win, the rules use `!important`.
+- Don't give a new pane a fixed pixel width. Use `width: 100%` (the panel is 768px on a laptop). Fixed-size canvases get `data-m="fitcv"`; two-column grids get `data-m="stack"`; rows that should wrap on phones get `data-m="wrap"`.
+- Touch controls: D-pad grids `dpad`, A/B pairs `ab`, item slots `items`, the hint beside them `hint`. Any `onPointerDown` that starts a held action needs `onPointerUp`, `onPointerLeave` and `onPointerCancel` to end it, or a phone can leave the player walking.
+- The world and arcade canvases carry `data-m="world"`; sideways phones size them to the screen height and `fitLandscape()` scrolls them into view.
+- Test at 390×844, 844×390 and 360×640 as well as desktop: no horizontal scrolling anywhere.
+
 ## Where things live (search for these names)
 - `MAPS`: 16 × 11 tile strings per screen. `SOLID`: tile characters that block walking. `SCREENS`: name, colors, `exits` {n, s, e, w}, `npc` / `npcs`, `doors`. The minimap layout is the `grid` array near `const grid = [`.
   - Every open tile on a screen's edge needs an exit in that direction, and the neighbor needs an opening on the facing edge. Openings don't have to line up: the player arrives in the nearest open lane (`lane()`).

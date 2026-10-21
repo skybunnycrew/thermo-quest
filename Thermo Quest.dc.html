@@ -21,13 +21,58 @@
   input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 22px; background: #f8c020; border: 3px solid #fcfcfc; cursor: pointer; }
   @keyframes tqBob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
   @keyframes tqBlink { 0%,55% { opacity: 1; } 56%,100% { opacity: .1; } }
+  /* Phones and tablets. Inline styles can't hold media queries, so elements
+     opt in with data-m hooks; see "Mobile layout" in CLAUDE.md. */
+  button, input, textarea, select { touch-action: manipulation; }
+  [data-m~="dpad"] button, [data-m~="ab"] button { touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+  [data-m~="world"] { margin-left: auto; margin-right: auto; }
+  @media (max-width: 1147px) {
+    [data-m~="chat"] { width: 100% !important; max-width: 800px; height: 75vh !important; max-height: 780px; min-height: 380px; position: static !important; }
+  }
+  @media (max-width: 720px) {
+    [data-m~="page"] { padding: 8px !important; }
+    [data-m~="panel"] { padding: 6px !important; }
+    [data-m~="wrap"] { flex-wrap: wrap !important; }
+    [data-m~="grow"] { flex-basis: 160px !important; min-width: 0; }
+    [data-m~="status"] { height: auto !important; flex-wrap: wrap; row-gap: 8px !important; }
+    [data-m~="badges"] { flex: 1 1 100%; }
+    [data-m~="badgerow"] { flex-wrap: wrap; }
+    [data-m~="stack"] { grid-template-columns: minmax(0, 1fr) !important; }
+    [data-m~="fitcv"] { max-width: 100% !important; height: auto !important; }
+    [data-m~="fitbox"] { width: auto !important; max-width: 100%; height: auto !important; }
+    [data-m~="tblscroll"] { overflow-x: auto; }
+    [data-m~="wide"] { min-width: 680px; }
+    [data-m~="convk"] { width: 40% !important; }
+    [data-m~="dlg"] { left: 6px !important; right: 6px !important; bottom: 6px !important; padding: 8px 10px !important; gap: 8px !important; max-height: calc(100% - 12px); overflow-y: auto; }
+    [data-m~="dlgface"] { display: none; }
+    [data-m~="dlgtext"] { font-size: 19px !important; }
+    [data-m~="ctlin"] { flex: 1 1 100%; flex-wrap: wrap; justify-content: space-between; column-gap: 8px !important; row-gap: 10px; }
+    [data-m~="items"] { order: 3; margin: 0 auto; }
+    [data-m~="hint"] { flex: 1 1 100%; max-width: none !important; text-align: center !important; }
+  }
+  @media (pointer: coarse) {
+    [data-m~="keys"] { display: none; }
+    [data-m~="dpad"] { grid-template-columns: repeat(3, 52px) !important; grid-template-rows: repeat(2, 48px) !important; gap: 4px !important; }
+    [data-m~="dpad"] button { font-size: 22px !important; }
+    [data-m~="ab"] button { width: 60px !important; height: 60px !important; }
+    [data-m~="items"] > div { width: 42px !important; height: 42px !important; }
+  }
+  @media (pointer: coarse) and (orientation: landscape) and (max-height: 540px) {
+    [data-m~="world"] { max-width: calc((100vh - 20px) * 768 / 528); max-width: calc((100dvh - 20px) * 768 / 528); }
+    [data-m~="dpad"] { position: fixed; left: 10px; bottom: 12px; z-index: 20; opacity: .9; grid-template-columns: repeat(3, 46px) !important; grid-template-rows: repeat(2, 44px) !important; }
+    [data-m~="ab"] { position: fixed; right: 10px; bottom: 12px; z-index: 20; opacity: .9; }
+    [data-m~="ab"] button { width: 56px !important; height: 56px !important; }
+    [data-m~="items"] { position: fixed; right: 10px; bottom: 82px; z-index: 20; opacity: .9; flex-direction: column; }
+    [data-m~="ctl"] { justify-content: center !important; }
+    [data-m~="hint"] { max-width: none !important; text-align: center !important; }
+  }
 </style>
 </helmet>
-<div style="min-height: 100vh; padding: 18px; display: flex; flex-direction: column; align-items: safe center; gap: 10px; background: #0a0910; font-family: 'VT323', monospace; color: #f4ecd8;">
+<div data-m="page" style="min-height: 100vh; padding: 18px; display: flex; flex-direction: column; align-items: safe center; gap: 10px; background: #0a0910; font-family: 'VT323', monospace; color: #f4ecd8;">
 <div style="display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 12px; max-width: 100%;">
-<div style="width: 800px; display: flex; flex-direction: column; gap: 10px;">
+<div style="width: 800px; max-width: 100%; min-width: 0; display: flex; flex-direction: column; gap: 10px;">
 
-  <div style="width: 800px; display: flex; align-items: flex-end; justify-content: space-between; gap: 16px;">
+  <div style="width: 100%; max-width: 800px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 10px 16px;">
     <div style="display: flex; flex-direction: column; gap: 5px;">
       <div style="font-family: 'Press Start 2P', monospace; font-size: 15px; color: #f8c020; letter-spacing: 1px;">THERMO QUEST</div>
       <div style="font-size: 18px; color: #8b83a8; line-height: 1;">The concepts that bite back</div>
@@ -40,7 +85,7 @@
   </div>
 
   <sc-if value="{{ showLecBanner }}" hint-placeholder-val="{{ false }}">
-    <div style="width: 800px; display: flex; align-items: center; gap: 14px; padding: 8px 10px 8px 14px; background: #b02a3c; border: 4px solid #fcfcfc;">
+    <div style="width: 100%; max-width: 800px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px; padding: 8px 10px 8px 14px; background: #b02a3c; border: 4px solid #fcfcfc;">
       <span style="font-family: 'Press Start 2P', monospace; font-size: 8px; color: #fcfcfc; flex: none;">&#9679; LIVE</span>
       <span style="flex: 1; font-size: 22px; line-height: 1.1; color: #fcfcfc; text-wrap: pretty;">Lecture is on in the Lecture Hall, south of Plant Plaza.</span>
       <button type="button" onClick="{{ joinLecture }}" style="font-family: 'Press Start 2P', monospace; font-size: 8px; padding: 9px 12px; color: #241a2b; background: #fcfcfc; border: 3px solid #241a2b; cursor: pointer;" style-hover="background: #f8c020;">JOIN</button>
@@ -48,15 +93,15 @@
   </sc-if>
 
   <sc-if value="{{ hasAnnounce }}" hint-placeholder-val="{{ false }}">
-    <div style="width: 800px; display: flex; align-items: center; gap: 14px; padding: 10px 14px; background: #f8c020; border: 4px solid #fcfcfc;">
+    <div style="width: 100%; max-width: 800px; display: flex; align-items: center; gap: 14px; padding: 10px 14px; background: #f8c020; border: 4px solid #fcfcfc;">
       <span style="font-family: 'Press Start 2P', monospace; font-size: 8px; color: #241a2b; flex: none;">TEACHER</span>
       <span style="font-size: 22px; line-height: 1.1; color: #241a2b; text-wrap: pretty;">{{ announce }}</span>
     </div>
   </sc-if>
 
-  <div style="width: 800px; padding: 12px; background: #17121f; border: 4px solid #f4ecd8; display: flex; flex-direction: column; gap: 10px;">
+  <div data-m="panel" style="width: 100%; max-width: 800px; padding: 12px; background: #17121f; border: 4px solid #f4ecd8; display: flex; flex-direction: column; gap: 10px;">
 
-    <div style="display: flex; align-items: center; gap: 14px; height: 62px; padding: 8px 10px; background: #000000; border: 3px solid #322a4a;">
+    <div data-m="status" style="display: flex; align-items: center; gap: 14px; height: 62px; padding: 8px 10px; background: #000000; border: 3px solid #322a4a;">
       <div style="display: grid; grid-template-columns: repeat(5, 10px); grid-template-rows: repeat(4, 10px); gap: 2px;">
         <sc-for list="{{ mapCells }}" as="cell" hint-placeholder-count="20">
           <div style="width: 10px; height: 10px; background: {{ cell.bg }}; border: 2px solid {{ cell.br }};"></div>
@@ -67,9 +112,9 @@
         <span style="font-family: 'Press Start 2P', monospace; font-size: 11px; color: #f4ecd8;">{{ locName }}</span>
       </div>
       <div style="flex: 1;"></div>
-      <div style="display: flex; align-items: center; gap: 8px;">
+      <div data-m="badges" style="display: flex; align-items: center; gap: 8px;">
         <span style="font-family: 'Press Start 2P', monospace; font-size: 7px; color: #6f6690;">BADGES</span>
-        <div style="display: flex; gap: 3px;">
+        <div data-m="badgerow" style="display: flex; gap: 3px;">
           <sc-for list="{{ badgeList }}" as="b" hint-placeholder-count="13">
             <div title="{{ b.label }}" style="width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; background: {{ b.bg }}; border: 2px solid {{ b.br }};">
               <canvas width="16" height="16" ref="{{ b.ref }}" style="width: 20px; height: 20px; image-rendering: pixelated;"></canvas>
@@ -80,12 +125,12 @@
     </div>
 
     <sc-if value="{{ isPick }}" hint-placeholder-val="{{ true }}">
-      <div style="width: 768px; min-height: 528px; padding: 20px; background: #000000; border: 3px solid #322a4a; display: flex; flex-direction: column; gap: 16px;">
+      <div style="width: 100%; min-height: 528px; padding: 20px; background: #000000; border: 3px solid #322a4a; display: flex; flex-direction: column; gap: 16px;">
         <div style="display: flex; flex-direction: column; gap: 6px;">
           <span style="font-family: 'Press Start 2P', monospace; font-size: 13px; color: #f8c020;">BUILD YOUR ENGINEER</span>
           <span style="font-size: 20px; color: #8b83a8;">Everyone on shift wears safety glasses. Everything else is yours.</span>
         </div>
-        <div style="display: grid; grid-template-columns: 232px 1fr; gap: 14px;">
+        <div data-m="stack" style="display: grid; grid-template-columns: 232px 1fr; gap: 14px;">
           <div style="display: flex; flex-direction: column; gap: 10px;">
             <canvas width="232" height="196" ref="{{ previewRef }}" style="width: 232px; height: 196px; image-rendering: pixelated; background: #12101c; border: 3px solid #4a3d6b;"></canvas>
             <button type="button" onClick="{{ randomLook }}" style="font-family: 'Press Start 2P', monospace; font-size: 9px; padding: 11px; color: #f4ecd8; background: #2a2140; border: 3px solid #4a3d6b; cursor: pointer;" style-hover="background: #3a2f5a;">&#9166; RANDOMISE</button>
@@ -123,21 +168,21 @@
             </sc-for>
           </div>
         </div>
-        <div style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; background: #0c0a14; border: 3px solid #4a3d6b;">
+        <div data-m="wrap" style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; background: #0c0a14; border: 3px solid #4a3d6b;">
           <span style="font-family: 'Press Start 2P', monospace; font-size: 9px; color: #6f6690;">YOUR NAME</span>
-          <input type="text" value="{{ nameDraft }}" onChange="{{ setName }}" maxLength="14" placeholder="ENGINEER" style="flex: 1; font-size: 22px; padding: 7px 10px; color: #f8c020; background: #17121f; border: 3px solid #4a3d6b; outline: none;">
+          <input type="text" value="{{ nameDraft }}" onChange="{{ setName }}" maxLength="14" data-m="grow" placeholder="ENGINEER" style="flex: 1; font-size: 22px; padding: 7px 10px; color: #f8c020; background: #17121f; border: 3px solid #4a3d6b; outline: none;">
           <span style="font-size: 18px; color: #5d5578;">Goes on your badge and submission code.</span>
         </div>
-        <div style="display: flex; align-items: center; gap: 12px;">
-          <button type="button" onClick="{{ startGame }}" style="flex: 1; font-family: 'Press Start 2P', monospace; font-size: 12px; padding: 16px; color: #241a2b; background: #f8c020; border: 4px solid #fcfcfc; cursor: pointer;" style-hover="background: #fcd450;">START AS {{ startLabel }} &#9654;</button>
+        <div data-m="wrap" style="display: flex; align-items: center; gap: 12px;">
+          <button type="button" data-m="grow" onClick="{{ startGame }}" style="flex: 1; font-family: 'Press Start 2P', monospace; font-size: 12px; padding: 16px; color: #241a2b; background: #f8c020; border: 4px solid #fcfcfc; cursor: pointer;" style-hover="background: #fcd450;">START AS {{ startLabel }} &#9654;</button>
           <span style="font-size: 19px; color: #5d5578; max-width: 230px; line-height: 1.2;">Re-open the creator any time from the header.</span>
         </div>
       </div>
     </sc-if>
 
     <sc-if value="{{ isWorld }}" hint-placeholder-val="{{ false }}">
-      <div style="position: relative; width: 768px; height: 528px; background: #000000; overflow: hidden;">
-        <canvas width="384" height="264" ref="{{ worldRef }}" style="display: block; width: 768px; height: 528px; image-rendering: pixelated;"></canvas>
+      <div data-m="world" style="position: relative; width: 100%; aspect-ratio: 768 / 528; background: #000000; overflow: hidden;">
+        <canvas width="384" height="264" ref="{{ worldRef }}" style="display: block; width: 100%; height: 100%; image-rendering: pixelated;"></canvas>
 
         <sc-if value="{{ showPrompt }}" hint-placeholder-val="{{ false }}">
           <div style="position: absolute; left: 0; right: 0; top: 12px; display: flex; justify-content: center;">
@@ -149,11 +194,11 @@
         </sc-if>
 
         <sc-if value="{{ showDialog }}" hint-placeholder-val="{{ false }}">
-          <div style="position: absolute; left: 20px; right: 20px; bottom: 20px; padding: 14px 16px; background: #000000; border: 4px solid #f4ecd8; display: flex; gap: 14px; align-items: flex-start;">
-            <canvas width="60" height="50" ref="{{ dlgFaceRef }}" style="width: 60px; height: 50px; image-rendering: pixelated; background: #1d1730; border: 3px solid #4a3d6b;"></canvas>
+          <div data-m="dlg" style="position: absolute; left: 20px; right: 20px; bottom: 20px; padding: 14px 16px; background: #000000; border: 4px solid #f4ecd8; display: flex; gap: 14px; align-items: flex-start;">
+            <canvas data-m="dlgface" width="60" height="50" ref="{{ dlgFaceRef }}" style="width: 60px; height: 50px; image-rendering: pixelated; background: #1d1730; border: 3px solid #4a3d6b;"></canvas>
             <div style="flex: 1; display: flex; flex-direction: column; gap: 8px;">
               <span style="font-family: 'Press Start 2P', monospace; font-size: 10px; color: #f8c020;">{{ dlgName }}</span>
-              <span style="font-size: 23px; line-height: 1.15; color: #f4ecd8; text-wrap: pretty;">{{ dlgText }}</span>
+              <span data-m="dlgtext" style="font-size: 23px; line-height: 1.15; color: #f4ecd8; text-wrap: pretty;">{{ dlgText }}</span>
               <div style="display: flex; justify-content: flex-end;">
                 <span style="font-family: 'Press Start 2P', monospace; font-size: 10px; color: #f8c020; animation: tqBlink 1s steps(1) infinite;">{{ dlgMore }}</span>
               </div>
@@ -162,33 +207,35 @@
         </sc-if>
       </div>
 
-      <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 6px 4px 0 4px;">
-        <div style="display: flex; align-items: center; gap: 12px;">
-          <div style="display: grid; grid-template-columns: repeat(3, 38px); grid-template-rows: repeat(2, 32px); gap: 3px;">
+      <div data-m="ctl wrap" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 6px 4px 0 4px;">
+        <div data-m="ctlin" style="display: flex; align-items: center; gap: 12px;">
+          <div data-m="dpad" style="display: grid; grid-template-columns: repeat(3, 38px); grid-template-rows: repeat(2, 32px); gap: 3px;">
             <div></div>
-            <button type="button" onPointerDown="{{ padUp }}" onPointerUp="{{ padStop }}" onPointerLeave="{{ padStop }}" style="font-size: 19px; color: #17121f; background: #cfc7b4; border: 3px solid #f4ecd8; cursor: pointer;" style-active="background: #f8c020;">&#9650;</button>
+            <button type="button" onPointerDown="{{ padUp }}" onPointerUp="{{ padStop }}" onPointerLeave="{{ padStop }}" onPointerCancel="{{ padStop }}" style="font-size: 19px; color: #17121f; background: #cfc7b4; border: 3px solid #f4ecd8; cursor: pointer;" style-active="background: #f8c020;">&#9650;</button>
             <div></div>
-            <button type="button" onPointerDown="{{ padLeft }}" onPointerUp="{{ padStop }}" onPointerLeave="{{ padStop }}" style="font-size: 19px; color: #17121f; background: #cfc7b4; border: 3px solid #f4ecd8; cursor: pointer;" style-active="background: #f8c020;">&#9664;</button>
-            <button type="button" onPointerDown="{{ padDown }}" onPointerUp="{{ padStop }}" onPointerLeave="{{ padStop }}" style="font-size: 19px; color: #17121f; background: #cfc7b4; border: 3px solid #f4ecd8; cursor: pointer;" style-active="background: #f8c020;">&#9660;</button>
-            <button type="button" onPointerDown="{{ padRight }}" onPointerUp="{{ padStop }}" onPointerLeave="{{ padStop }}" style="font-size: 19px; color: #17121f; background: #cfc7b4; border: 3px solid #f4ecd8; cursor: pointer;" style-active="background: #f8c020;">&#9654;</button>
+            <button type="button" onPointerDown="{{ padLeft }}" onPointerUp="{{ padStop }}" onPointerLeave="{{ padStop }}" onPointerCancel="{{ padStop }}" style="font-size: 19px; color: #17121f; background: #cfc7b4; border: 3px solid #f4ecd8; cursor: pointer;" style-active="background: #f8c020;">&#9664;</button>
+            <button type="button" onPointerDown="{{ padDown }}" onPointerUp="{{ padStop }}" onPointerLeave="{{ padStop }}" onPointerCancel="{{ padStop }}" style="font-size: 19px; color: #17121f; background: #cfc7b4; border: 3px solid #f4ecd8; cursor: pointer;" style-active="background: #f8c020;">&#9660;</button>
+            <button type="button" onPointerDown="{{ padRight }}" onPointerUp="{{ padStop }}" onPointerLeave="{{ padStop }}" onPointerCancel="{{ padStop }}" style="font-size: 19px; color: #17121f; background: #cfc7b4; border: 3px solid #f4ecd8; cursor: pointer;" style-active="background: #f8c020;">&#9654;</button>
           </div>
-          <div style="display: flex; align-items: center; gap: 6px; padding: 5px 7px; background: #17121f; border: 3px solid #322a4a;">
+          <div data-m="items" style="display: flex; align-items: center; gap: 6px; padding: 5px 7px; background: #17121f; border: 3px solid #322a4a;">
             <sc-for list="{{ items }}" as="it" hint-placeholder-count="3">
               <div onClick="{{ it.onPick }}" title="{{ it.label }}" style="width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; cursor: pointer; background: {{ it.bg }}; border: 3px solid {{ it.br }};">
                 <canvas width="16" height="16" ref="{{ it.ref }}" style="width: 28px; height: 28px; image-rendering: pixelated;"></canvas>
               </div>
             </sc-for>
           </div>
+          <div data-m="ab" style="display: flex; align-items: center; gap: 12px;">
           <button type="button" onClick="{{ openSlot }}" style="font-family: 'Press Start 2P', monospace; font-size: 11px; width: 58px; height: 58px; border-radius: 50%; color: #101a2a; background: #5cc0fc; border: 4px solid #f4ecd8; cursor: pointer;" style-active="background: #9adcff;">B</button>
           <button type="button" onClick="{{ interact }}" style="font-family: 'Press Start 2P', monospace; font-size: 11px; width: 58px; height: 58px; border-radius: 50%; color: #2a0f14; background: #e04050; border: 4px solid #f4ecd8; cursor: pointer;" style-active="background: #f87080;">A</button>
+          </div>
         </div>
-        <div style="font-size: 19px; color: #8b83a8; text-align: right; line-height: 1.25; max-width: 420px;">{{ hint }}</div>
+        <div data-m="hint" style="font-size: 19px; color: #8b83a8; text-align: right; line-height: 1.25; max-width: 420px;">{{ hint }}</div>
       </div>
     </sc-if>
 
     <sc-if value="{{ isDome }}" hint-placeholder-val="{{ false }}">
-      <div style="width: 768px; background: #000000; border: 3px solid #322a4a; display: flex; flex-direction: column;">
-        <div style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; background: #1d1730; border-bottom: 3px solid #322a4a;">
+      <div style="width: 100%; background: #000000; border: 3px solid #322a4a; display: flex; flex-direction: column;">
+        <div data-m="wrap" style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; background: #1d1730; border-bottom: 3px solid #322a4a;">
           <button type="button" onClick="{{ leave }}" style="font-family: 'Press Start 2P', monospace; font-size: 8px; padding: 8px 10px; color: #f4ecd8; background: #2a2140; border: 3px solid #4a3d6b; cursor: pointer;" style-hover="background: #3a2f5a;">&#9664; EXIT</button>
           <span style="font-family: 'Press Start 2P', monospace; font-size: 11px; color: #f8c020;">STEAM DOME LAB</span>
           <span style="font-size: 18px; color: #6f6690;">Quality &amp; the two-phase dome</span>
@@ -200,7 +247,7 @@
           </div>
         </div>
 
-        <div style="display: grid; grid-template-columns: 348px 1fr; gap: 12px; padding: 12px;">
+        <div data-m="stack" style="display: grid; grid-template-columns: 348px 1fr; gap: 12px; padding: 12px;">
           <div style="display: flex; flex-direction: column; gap: 10px;">
             <div style="padding: 8px; background: #0c0a14; border: 3px solid #322a4a; display: flex; gap: 8px;">
               <canvas width="96" height="176" ref="{{ glassRef }}" style="width: 96px; height: 176px; image-rendering: pixelated;"></canvas>
@@ -213,7 +260,7 @@
             </div>
             <div style="padding: 8px; background: #0c0a14; border: 3px solid #322a4a; display: flex; flex-direction: column; gap: 6px;">
               <span style="font-family: 'Press Start 2P', monospace; font-size: 8px; color: #6f6690;">T &ndash; v DOME</span>
-              <canvas width="330" height="188" ref="{{ domeRef }}" style="width: 330px; height: 188px; image-rendering: pixelated;"></canvas>
+              <canvas width="330" height="188" data-m="fitcv" ref="{{ domeRef }}" style="width: 330px; height: 188px; image-rendering: pixelated;"></canvas>
             </div>
           </div>
 
@@ -316,8 +363,8 @@
     </sc-if>
 
     <sc-if value="{{ isHw }}" hint-placeholder-val="{{ false }}">
-      <div style="width: 768px; min-height: 528px; background: #000000; border: 3px solid #322a4a; display: flex; flex-direction: column;">
-        <div style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; background: #1d1730; border-bottom: 3px solid #322a4a;">
+      <div style="width: 100%; min-height: 528px; background: #000000; border: 3px solid #322a4a; display: flex; flex-direction: column;">
+        <div data-m="wrap" style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; background: #1d1730; border-bottom: 3px solid #322a4a;">
           <button type="button" onClick="{{ leave }}" style="font-family: 'Press Start 2P', monospace; font-size: 8px; padding: 8px 10px; color: #f4ecd8; background: #2a2140; border: 3px solid #4a3d6b; cursor: pointer;" style-hover="background: #3a2f5a;">&#9664; EXIT</button>
           <span style="font-family: 'Press Start 2P', monospace; font-size: 11px; color: #f8c020;">HOMEWORK HALL</span>
           <div style="flex: 1;"></div>
@@ -327,10 +374,10 @@
         </div>
 
         <sc-if value="{{ hwIsTutor }}" hint-placeholder-val="{{ true }}">
-          <div style="padding: 12px; display: grid; grid-template-columns: 400px 1fr; gap: 10px; align-items: start;">
+          <div data-m="stack" style="padding: 12px; display: grid; grid-template-columns: 400px 1fr; gap: 10px; align-items: start;">
             <div style="display: flex; flex-direction: column; gap: 8px;">
-              <div style="position: relative; width: 400px; height: 320px; background: #000000; border: 3px solid #4a3d6b;">
-                <canvas width="200" height="160" ref="{{ cutRef }}" style="display: block; width: 400px; height: 320px; image-rendering: pixelated;"></canvas>
+              <div data-m="fitbox" style="position: relative; width: 400px; height: 320px; background: #000000; border: 3px solid #4a3d6b;">
+                <canvas width="200" height="160" data-m="fitcv" ref="{{ cutRef }}" style="display: block; width: 400px; height: 320px; image-rendering: pixelated;"></canvas>
                 <span style="position: absolute; left: 6px; top: 6px; font-family: 'Press Start 2P', monospace; font-size: 8px; color: #6f6690; background: #000000; padding: 4px 5px;">CUTAWAY &mdash; 400 kPa</span>
               </div>
               <div style="display: flex; gap: 6px;">
@@ -404,7 +451,7 @@
         </sc-if>
 
         <sc-if value="{{ hwIsTeacher }}" hint-placeholder-val="{{ false }}">
-          <div style="padding: 12px; display: grid; grid-template-columns: 1fr 300px; gap: 12px;">
+          <div data-m="stack" style="padding: 12px; display: grid; grid-template-columns: 1fr 300px; gap: 12px;">
             <div style="display: flex; flex-direction: column; gap: 9px;">
               <span style="font-family: 'Press Start 2P', monospace; font-size: 9px; color: #f8c020;">NEW QUESTION</span>
               <textarea value="{{ qPrompt }}" onChange="{{ setQPrompt }}" placeholder="Steam in a rigid tank at 400 kPa has v = 0.2 m3/kg. Find the quality." style="height: 92px; font-size: 20px; line-height: 1.25; padding: 8px; color: #f4ecd8; background: #17121f; border: 3px solid #4a3d6b; outline: none; resize: vertical;"></textarea>
@@ -456,8 +503,8 @@
     </sc-if>
 
     <sc-if value="{{ isTables }}" hint-placeholder-val="{{ false }}">
-      <div style="width: 768px; background: #000000; border: 3px solid #322a4a; display: flex; flex-direction: column;">
-        <div style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; background: #1d1730; border-bottom: 3px solid #322a4a;">
+      <div style="width: 100%; background: #000000; border: 3px solid #322a4a; display: flex; flex-direction: column;">
+        <div data-m="wrap" style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; background: #1d1730; border-bottom: 3px solid #322a4a;">
           <button type="button" onClick="{{ leave }}" style="font-family: 'Press Start 2P', monospace; font-size: 8px; padding: 8px 10px; color: #f4ecd8; background: #2a2140; border: 3px solid #4a3d6b; cursor: pointer;" style-hover="background: #3a2f5a;">&#9664; CLOSE</button>
           <span style="font-family: 'Press Start 2P', monospace; font-size: 11px; color: #f8c020;">STEAM TABLES</span>
           <span style="font-size: 18px; color: #6f6690;">{{ tblTitle }}</span>
@@ -482,15 +529,15 @@
           </sc-if>
 
           <sc-if value="{{ tblIsSat }}" hint-placeholder-val="{{ true }}">
-            <div ref="{{ tblScrollRef }}" style="position: relative; border: 3px solid #322a4a; background: #0c0a14; max-height: 258px; overflow-y: auto;">
-              <div style="display: grid; grid-template-columns: 4px repeat(11, 1fr); gap: 0; position: sticky; top: 0; background: #1d1730; border-bottom: 3px solid #4a3d6b; z-index: 1;">
+            <div data-m="tblscroll" ref="{{ tblScrollRef }}" style="position: relative; border: 3px solid #322a4a; background: #0c0a14; max-height: 258px; overflow-y: auto;">
+              <div data-m="wide" style="display: grid; grid-template-columns: 4px repeat(11, 1fr); gap: 0; position: sticky; top: 0; background: #1d1730; border-bottom: 3px solid #4a3d6b; z-index: 1;">
                 <span></span>
                 <sc-for list="{{ tblHead }}" as="h" hint-placeholder-count="11">
                   <span style="padding: 6px 3px; font-family: 'Press Start 2P', monospace; font-size: 6px; color: #8b83a8; text-align: right;">{{ h }}</span>
                 </sc-for>
               </div>
               <sc-for list="{{ tblRows }}" as="row" hint-placeholder-count="12">
-                <div data-tbl-row="1" style="display: grid; grid-template-columns: 4px repeat(11, 1fr); border-bottom: 1px solid #1b1628; background: {{ row.bg }};">
+                <div data-tbl-row="1" data-m="wide" style="display: grid; grid-template-columns: 4px repeat(11, 1fr); border-bottom: 1px solid #1b1628; background: {{ row.bg }};">
                   <span style="background: {{ row.bar }};"></span>
                   <sc-for list="{{ row.cells }}" as="cell" hint-placeholder-count="11">
                     <span style="padding: 3px; font-size: 16px; text-align: right; color: {{ cell.ink }};">{{ cell.v }}</span>
@@ -501,7 +548,7 @@
           </sc-if>
 
           <sc-if value="{{ tblIsBlock }}" hint-placeholder-val="{{ false }}">
-            <div ref="{{ tblScrollRef }}" style="position: relative; border: 3px solid #322a4a; background: #0c0a14; max-height: 240px; overflow-y: auto;">
+            <div data-m="tblscroll" ref="{{ tblScrollRef }}" style="position: relative; border: 3px solid #322a4a; background: #0c0a14; max-height: 240px; overflow-y: auto;">
               <div style="display: grid; grid-template-columns: 4px repeat(5, 1fr); gap: 0; position: sticky; top: 0; background: #1d1730; border-bottom: 3px solid #4a3d6b; z-index: 1;">
                 <span></span>
                 <sc-for list="{{ blkHead }}" as="h" hint-placeholder-count="5">
@@ -537,14 +584,14 @@
     </sc-if>
 
     <sc-if value="{{ isZ }}" hint-placeholder-val="{{ false }}">
-      <div style="width: 768px; background: #000000; border: 3px solid #322a4a; display: flex; flex-direction: column;">
-        <div style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; background: #1d1730; border-bottom: 3px solid #322a4a;">
+      <div style="width: 100%; background: #000000; border: 3px solid #322a4a; display: flex; flex-direction: column;">
+        <div data-m="wrap" style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; background: #1d1730; border-bottom: 3px solid #322a4a;">
           <button type="button" onClick="{{ leave }}" style="font-family: 'Press Start 2P', monospace; font-size: 8px; padding: 8px 10px; color: #f4ecd8; background: #2a2140; border: 3px solid #4a3d6b; cursor: pointer;" style-hover="background: #3a2f5a;">&#9664; CLOSE</button>
           <span style="font-family: 'Press Start 2P', monospace; font-size: 11px; color: #f8c020;">COMPRESSIBILITY CHART</span>
           <span style="font-size: 18px; color: #6f6690;">Generalized Z against reduced pressure</span>
         </div>
-        <div style="display: grid; grid-template-columns: 1fr 236px; gap: 12px; padding: 12px;">
-          <canvas width="480" height="320" ref="{{ zRef }}" style="width: 480px; height: 320px; background: #0c0a14; border: 3px solid #322a4a;"></canvas>
+        <div data-m="stack" style="display: grid; grid-template-columns: 1fr 236px; gap: 12px; padding: 12px;">
+          <canvas width="480" height="320" data-m="fitcv" ref="{{ zRef }}" style="width: 480px; height: 320px; background: #0c0a14; border: 3px solid #322a4a;"></canvas>
           <div style="display: flex; flex-direction: column; gap: 8px;">
             <div style="display: flex; flex-direction: column; gap: 4px;">
               <span style="font-family: 'Press Start 2P', monospace; font-size: 7px; color: #6f6690;">SUBSTANCE</span>
@@ -579,8 +626,8 @@
     </sc-if>
 
     <sc-if value="{{ isConv }}" hint-placeholder-val="{{ false }}">
-      <div style="width: 768px; background: #000000; border: 3px solid #322a4a; display: flex; flex-direction: column;">
-        <div style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; background: #1d1730; border-bottom: 3px solid #322a4a;">
+      <div style="width: 100%; background: #000000; border: 3px solid #322a4a; display: flex; flex-direction: column;">
+        <div data-m="wrap" style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; background: #1d1730; border-bottom: 3px solid #322a4a;">
           <button type="button" onClick="{{ leave }}" style="font-family: 'Press Start 2P', monospace; font-size: 8px; padding: 8px 10px; color: #f4ecd8; background: #2a2140; border: 3px solid #4a3d6b; cursor: pointer;" style-hover="background: #3a2f5a;">&#9664; CLOSE</button>
           <span style="font-family: 'Press Start 2P', monospace; font-size: 11px; color: #f8c020;">CONVERSION FACTORS</span>
           <div style="flex: 1;"></div>
@@ -615,7 +662,7 @@
             <div style="display: flex; flex-direction: column; padding: 4px 0;">
               <sc-for list="{{ constRows }}" as="rr" hint-placeholder-count="10">
                 <div style="display: flex; gap: 10px; align-items: baseline; padding: 5px 11px;">
-                  <span style="width: 210px; flex: none; font-size: 22px; color: #8b83a8; text-align: right;">{{ rr.a }}</span>
+                  <span data-m="convk" style="width: 210px; flex: none; font-size: 22px; color: #8b83a8; text-align: right;">{{ rr.a }}</span>
                   <span style="flex: 1; font-size: 22px; color: #f4ecd8; line-height: 1.15;">{{ rr.b }}</span>
                 </div>
               </sc-for>
@@ -626,8 +673,8 @@
     </sc-if>
 
     <sc-if value="{{ isRig }}" hint-placeholder-val="{{ false }}">
-      <div style="width: 768px; background: #000000; border: 3px solid #322a4a; display: flex; flex-direction: column;">
-        <div style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; background: #1d1730; border-bottom: 3px solid #322a4a;">
+      <div style="width: 100%; background: #000000; border: 3px solid #322a4a; display: flex; flex-direction: column;">
+        <div data-m="wrap" style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; background: #1d1730; border-bottom: 3px solid #322a4a;">
           <button type="button" onClick="{{ leave }}" style="font-family: 'Press Start 2P', monospace; font-size: 8px; padding: 8px 10px; color: #f4ecd8; background: #2a2140; border: 3px solid #4a3d6b; cursor: pointer;" style-hover="background: #3a2f5a;">&#9664; EXIT</button>
           <span style="font-family: 'Press Start 2P', monospace; font-size: 11px; color: #f8c020;">{{ rigName }}</span>
           <span style="font-size: 18px; color: #6f6690;">{{ rigChapter }}</span>
@@ -638,10 +685,10 @@
           </div>
         </div>
 
-        <div style="display: grid; grid-template-columns: 358px 1fr; gap: 12px; padding: 12px;">
+        <div data-m="stack" style="display: grid; grid-template-columns: 358px 1fr; gap: 12px; padding: 12px;">
           <div style="display: flex; flex-direction: column; gap: 10px;">
             <div style="position: relative; background: #0c0a14; border: 3px solid #322a4a;">
-              <canvas width="176" height="132" ref="{{ rigRef }}" style="display: block; width: 352px; height: 264px; image-rendering: pixelated;"></canvas>
+              <canvas width="176" height="132" data-m="fitcv" ref="{{ rigRef }}" style="display: block; width: 352px; height: 264px; image-rendering: pixelated;"></canvas>
               <span style="position: absolute; left: 6px; top: 6px; font-family: 'Press Start 2P', monospace; font-size: 8px; color: #6f6690; background: #000000; padding: 4px 5px;">CUTAWAY</span>
             </div>
             <div style="padding: 10px; background: #0c0a14; border: 3px solid #4a3d6b; display: flex; gap: 10px; align-items: flex-start;">
@@ -714,8 +761,8 @@
     </sc-if>
 
     <sc-if value="{{ isBoard }}" hint-placeholder-val="{{ false }}">
-      <div ref="{{ bdBoxRef }}" style="width: 768px; display: flex; flex-direction: column; gap: 8px; background: #0a0910;">
-        <div style="display: flex; align-items: center; gap: 10px; padding: 8px 10px; background: #1d1730; border: 3px solid #322a4a;">
+      <div ref="{{ bdBoxRef }}" style="width: 100%; display: flex; flex-direction: column; gap: 8px; background: #0a0910;">
+        <div data-m="wrap" style="display: flex; align-items: center; gap: 10px; padding: 8px 10px; background: #1d1730; border: 3px solid #322a4a;">
           <button type="button" onClick="{{ bdExit }}" style="font-family: 'Press Start 2P', monospace; font-size: 7px; padding: 8px 9px; color: #f4ecd8; background: #2a2140; border: 3px solid #4a3d6b; cursor: pointer; white-space: nowrap;" style-hover="background: #3a2f5a;">&#9664; EXIT</button>
           <span style="font-family: 'Press Start 2P', monospace; font-size: 10px; color: #f8c020; white-space: nowrap;">LECTURE HALL</span>
           <span style="flex: none; width: 9px; height: 9px; background: {{ bdDot }};"></span>
@@ -833,29 +880,31 @@
     </sc-if>
 
     <sc-if value="{{ isGame }}" hint-placeholder-val="{{ false }}">
-      <div style="width: 768px; display: flex; flex-direction: column; gap: 8px;">
-        <div style="display: flex; align-items: center; gap: 10px; padding: 8px 10px; background: #1d1730; border: 3px solid #322a4a;">
+      <div style="width: 100%; display: flex; flex-direction: column; gap: 8px;">
+        <div data-m="wrap" style="display: flex; align-items: center; gap: 10px; padding: 8px 10px; background: #1d1730; border: 3px solid #322a4a;">
           <button type="button" onClick="{{ leave }}" style="font-family: 'Press Start 2P', monospace; font-size: 8px; padding: 8px 10px; color: #f4ecd8; background: #2a2140; border: 3px solid #4a3d6b; cursor: pointer;" style-hover="background: #3a2f5a;">&#9664; EXIT</button>
           <span style="font-family: 'Press Start 2P', monospace; font-size: 11px; color: #f8c020;">{{ gameName }}</span>
           <span style="font-size: 18px; color: #6f6690;">{{ gameTag }}</span>
           <div style="flex: 1;"></div>
           <span style="font-family: 'Press Start 2P', monospace; font-size: 8px; color: #f4ecd8;">{{ gameBest }}</span>
         </div>
-        <canvas width="384" height="264" ref="{{ gameRef }}" style="display: block; width: 768px; height: 528px; image-rendering: pixelated; background: #000000;"></canvas>
-        <div style="display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 4px;">
-          <div style="display: flex; align-items: center; gap: 12px;">
-            <div style="display: grid; grid-template-columns: repeat(3, 38px); grid-template-rows: repeat(2, 32px); gap: 3px;">
+        <canvas width="384" height="264" data-m="world" ref="{{ gameRef }}" style="display: block; width: 100%; height: auto; aspect-ratio: 768 / 528; image-rendering: pixelated; background: #000000;"></canvas>
+        <div data-m="ctl wrap" style="display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 4px;">
+          <div data-m="ctlin" style="display: flex; align-items: center; gap: 12px;">
+            <div data-m="dpad" style="display: grid; grid-template-columns: repeat(3, 38px); grid-template-rows: repeat(2, 32px); gap: 3px;">
               <div></div>
-              <button type="button" onPointerDown="{{ padUp }}" onPointerUp="{{ padStop }}" onPointerLeave="{{ padStop }}" style="font-size: 19px; color: #17121f; background: #cfc7b4; border: 3px solid #f4ecd8; cursor: pointer;" style-active="background: #f8c020;">&#9650;</button>
+              <button type="button" onPointerDown="{{ padUp }}" onPointerUp="{{ padStop }}" onPointerLeave="{{ padStop }}" onPointerCancel="{{ padStop }}" style="font-size: 19px; color: #17121f; background: #cfc7b4; border: 3px solid #f4ecd8; cursor: pointer;" style-active="background: #f8c020;">&#9650;</button>
               <div></div>
-              <button type="button" onPointerDown="{{ padLeft }}" onPointerUp="{{ padStop }}" onPointerLeave="{{ padStop }}" style="font-size: 19px; color: #17121f; background: #cfc7b4; border: 3px solid #f4ecd8; cursor: pointer;" style-active="background: #f8c020;">&#9664;</button>
-              <button type="button" onPointerDown="{{ padDown }}" onPointerUp="{{ padStop }}" onPointerLeave="{{ padStop }}" style="font-size: 19px; color: #17121f; background: #cfc7b4; border: 3px solid #f4ecd8; cursor: pointer;" style-active="background: #f8c020;">&#9660;</button>
-              <button type="button" onPointerDown="{{ padRight }}" onPointerUp="{{ padStop }}" onPointerLeave="{{ padStop }}" style="font-size: 19px; color: #17121f; background: #cfc7b4; border: 3px solid #f4ecd8; cursor: pointer;" style-active="background: #f8c020;">&#9654;</button>
+              <button type="button" onPointerDown="{{ padLeft }}" onPointerUp="{{ padStop }}" onPointerLeave="{{ padStop }}" onPointerCancel="{{ padStop }}" style="font-size: 19px; color: #17121f; background: #cfc7b4; border: 3px solid #f4ecd8; cursor: pointer;" style-active="background: #f8c020;">&#9664;</button>
+              <button type="button" onPointerDown="{{ padDown }}" onPointerUp="{{ padStop }}" onPointerLeave="{{ padStop }}" onPointerCancel="{{ padStop }}" style="font-size: 19px; color: #17121f; background: #cfc7b4; border: 3px solid #f4ecd8; cursor: pointer;" style-active="background: #f8c020;">&#9660;</button>
+              <button type="button" onPointerDown="{{ padRight }}" onPointerUp="{{ padStop }}" onPointerLeave="{{ padStop }}" onPointerCancel="{{ padStop }}" style="font-size: 19px; color: #17121f; background: #cfc7b4; border: 3px solid #f4ecd8; cursor: pointer;" style-active="background: #f8c020;">&#9654;</button>
             </div>
+            <div data-m="ab" style="display: flex; align-items: center; gap: 12px;">
             <button type="button" onPointerDown="{{ gameB }}" style="font-family: 'Press Start 2P', monospace; font-size: 11px; width: 58px; height: 58px; border-radius: 50%; color: #101a2a; background: #5cc0fc; border: 4px solid #f4ecd8; cursor: pointer;" style-active="background: #9adcff;">B</button>
-            <button type="button" onPointerDown="{{ gameADown }}" onPointerUp="{{ gameAUp }}" onPointerLeave="{{ gameAUp }}" style="font-family: 'Press Start 2P', monospace; font-size: 11px; width: 58px; height: 58px; border-radius: 50%; color: #2a0f14; background: #e04050; border: 4px solid #f4ecd8; cursor: pointer;" style-active="background: #f87080;">A</button>
+            <button type="button" onPointerDown="{{ gameADown }}" onPointerUp="{{ gameAUp }}" onPointerLeave="{{ gameAUp }}" onPointerCancel="{{ gameAUp }}" style="font-family: 'Press Start 2P', monospace; font-size: 11px; width: 58px; height: 58px; border-radius: 50%; color: #2a0f14; background: #e04050; border: 4px solid #f4ecd8; cursor: pointer;" style-active="background: #f87080;">A</button>
+            </div>
           </div>
-          <div style="display: flex; flex-direction: column; gap: 5px; max-width: 470px;">
+          <div data-m="hint" style="display: flex; flex-direction: column; gap: 5px; max-width: 470px;">
             <sc-for list="{{ gameRules }}" as="r" hint-placeholder-count="3">
               <span style="font-size: 19px; color: #8b83a8; line-height: 1.15; text-wrap: pretty;">{{ r.t }}</span>
             </sc-for>
@@ -865,8 +914,8 @@
     </sc-if>
 
     <sc-if value="{{ isStub }}" hint-placeholder-val="{{ false }}">
-      <div style="width: 768px; min-height: 528px; background: #000000; border: 3px solid #322a4a; display: flex; flex-direction: column;">
-        <div style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; background: #1d1730; border-bottom: 3px solid #322a4a;">
+      <div style="width: 100%; min-height: 528px; background: #000000; border: 3px solid #322a4a; display: flex; flex-direction: column;">
+        <div data-m="wrap" style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; background: #1d1730; border-bottom: 3px solid #322a4a;">
           <button type="button" onClick="{{ leave }}" style="font-family: 'Press Start 2P', monospace; font-size: 8px; padding: 8px 10px; color: #f4ecd8; background: #2a2140; border: 3px solid #4a3d6b; cursor: pointer;" style-hover="background: #3a2f5a;">&#9664; EXIT</button>
           <span style="font-family: 'Press Start 2P', monospace; font-size: 11px; color: #f8c020;">{{ stubName }}</span>
           <span style="font-size: 18px; color: #6f6690;">{{ stubChapter }}</span>
@@ -882,13 +931,13 @@
 
   </div>
 
-  <div style="width: 800px; display: flex; justify-content: space-between; gap: 16px; font-size: 17px; color: #5d5578;">
-    <span>Arrows / WASD walk &middot; A / E / Space act &middot; Z X C emote &middot; T chat &middot; ESC leaves a room</span>
+  <div data-m="wrap" style="width: 100%; max-width: 800px; display: flex; justify-content: space-between; gap: 6px 16px; font-size: 17px; color: #5d5578;">
+    <span data-m="keys">Arrows / WASD walk &middot; A / E / Space act &middot; Z X C emote &middot; T chat &middot; ESC leaves a room</span>
     <span>Progress saves in this browser. Chat and classmates go through your class server.</span>
   </div>
 </div>
 
-<div style="width: 300px; height: 780px; position: sticky; top: 18px; display: flex; flex-direction: column; background: #17121f; border: 4px solid #f4ecd8;">
+<div data-m="chat" style="width: 300px; height: 780px; position: sticky; top: 18px; display: flex; flex-direction: column; background: #17121f; border: 4px solid #f4ecd8;">
   <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 10px 8px 10px; border-bottom: 3px solid #322a4a;">
     <span style="font-family: 'Press Start 2P', monospace; font-size: 9px; color: #f8c020;">CLASS CHAT</span>
     <div style="display: flex; align-items: center; gap: 6px;">
@@ -1319,6 +1368,7 @@ const CRITTERS = {
 const SOLID = 'TM~HVfoBRDbrdmpWkNcXyjKQJLGIPYU';
 function npcsOf(sc) { const S = SCREENS[sc] || {}; return [].concat(S.npc || [], S.npcs || []); }
 const SAVE = 'thermoquest.save.v3';
+const LANDSCAPE_PHONE = '(pointer: coarse) and (orientation: landscape) and (max-height: 540px)';
 const HWKEY = 'thermoquest.hwset.v1';
 
 const cache = {};
@@ -3145,6 +3195,9 @@ class Component extends DCLogic {
     this.netInit();
     window.addEventListener('keydown', this.onKey);
     window.addEventListener('keyup', this.onKey);
+    this.turnMq = window.matchMedia ? window.matchMedia(LANDSCAPE_PHONE) : null;
+    this.onTurn = () => this.fitLandscape();
+    if (this.turnMq && this.turnMq.addEventListener) this.turnMq.addEventListener('change', this.onTurn);
     this.loop = () => {
       this.raf = window.requestAnimationFrame(this.loop);
       this.t++;
@@ -3176,11 +3229,24 @@ class Component extends DCLogic {
     const sig = s.view + '|' + s.tblTab + '|' + s.tblP + '|' + s.tblQ;
     if (sig !== this.tblSig) { this.tblSig = sig; this.centreTblHit(); }
     if (s.chat.length !== this.chatN) { this.chatN = s.chat.length; const el = this.chatListRef.current; if (el) el.scrollTop = el.scrollHeight; }
+    const fit = s.hero ? s.view : '';
+    if (fit !== this.fitSig) { this.fitSig = fit; this.fitLandscape(); }
+  }
+
+  // A phone held sideways has room for the world view or nothing else, so
+  // scroll it into frame when it opens or the phone turns. The D-pad and A/B
+  // sit in the side margins (see the landscape rules in the helmet style).
+  fitLandscape() {
+    if (!window.matchMedia || !window.matchMedia(LANDSCAPE_PHONE).matches) return;
+    const v = this.state.view;
+    const el = v === 'world' ? this.worldRef.current : v === 'game' ? this.gameRef.current : null;
+    if (el && el.scrollIntoView) window.setTimeout(() => el.scrollIntoView({ block: 'center' }), 60);
   }
 
   componentWillUnmount() {
     window.removeEventListener('keydown', this.onKey);
     window.removeEventListener('keyup', this.onKey);
+    if (this.turnMq && this.turnMq.removeEventListener) this.turnMq.removeEventListener('change', this.onTurn);
     window.cancelAnimationFrame(this.raf);
     if (this.net) this.net.close();
   }
@@ -3719,6 +3785,7 @@ class Component extends DCLogic {
     let cw = 762, ch = 428;
     const wrap = this.bdWrapRef.current;
     if (this.state.bdBig && wrap) { cw = Math.min(wrap.clientWidth - 8, (wrap.clientHeight - 8) * 16 / 9); ch = cw * 9 / 16; }
+    else if (wrap && wrap.clientWidth > 60 && wrap.clientWidth - 6 < cw) { cw = wrap.clientWidth - 6; ch = cw * 428 / 762; }
     cw = Math.floor(cw); ch = Math.floor(ch);
     const dpr = Math.min(2, window.devicePixelRatio || 1), W = Math.round(cw * dpr), H = Math.round(ch * dpr);
     if (c.width !== W || c.height !== H) { c.width = W; c.height = H; c.style.width = cw + 'px'; c.style.height = ch + 'px'; this.bdDirty = true; }
