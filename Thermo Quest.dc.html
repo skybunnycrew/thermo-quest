@@ -879,6 +879,80 @@
       </div>
     </sc-if>
 
+    <sc-if value="{{ isCyc }}" hint-placeholder-val="{{ false }}">
+      <div style="width: 100%; background: #000000; border: 3px solid #322a4a; display: flex; flex-direction: column;">
+        <div data-m="wrap" style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; background: #1d1730; border-bottom: 3px solid #322a4a;">
+          <button type="button" onClick="{{ leave }}" style="font-family: 'Press Start 2P', monospace; font-size: 8px; padding: 8px 10px; color: #f4ecd8; background: #2a2140; border: 3px solid #4a3d6b; cursor: pointer;" style-hover="background: #3a2f5a;">&#9664; EXIT</button>
+          <span style="font-family: 'Press Start 2P', monospace; font-size: 11px; color: #f8c020;">CYCLE THEATER</span>
+          <span style="font-size: 18px; color: #6f6690;">CH. 9 / 10</span>
+          <div style="flex: 1;"></div>
+          <span style="font-family: 'Press Start 2P', monospace; font-size: 8px; color: #f8c020;">{{ cycStars }}</span>
+          <div style="display: flex; gap: 4px;">
+            <button type="button" onClick="{{ cycTabCycles }}" style="font-family: 'Press Start 2P', monospace; font-size: 8px; padding: 8px 10px; cursor: pointer; color: {{ cycTaInk }}; background: {{ cycTaBg }}; border: 3px solid {{ cycTaBr }};">1 POWER CYCLES</button>
+            <button type="button" onClick="{{ cycTabEngine }}" style="font-family: 'Press Start 2P', monospace; font-size: 8px; padding: 8px 10px; cursor: pointer; color: {{ cycTeInk }}; background: {{ cycTeBg }}; border: 3px solid {{ cycTeBr }};">2 ENGINE CLOSE-UP</button>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 8px; padding: 10px 12px; background: #0c0a14; border-bottom: 3px solid #322a4a;">
+          <div data-m="wrap" style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px;">
+            <sc-for list="{{ cycChips }}" as="c" hint-placeholder-count="14">
+              <button type="button" onClick="{{ c.onPick }}" style="font-family: 'Press Start 2P', monospace; font-size: 8px; min-width: 32px; height: 30px; cursor: pointer; color: {{ c.ink }}; background: {{ c.bg }}; border: 3px solid {{ c.br }};">{{ c.n }}</button>
+            </sc-for>
+          </div>
+          <div style="padding: 10px 12px; background: #17121f; border: 3px solid #4a3d6b; display: flex; flex-direction: column; gap: 7px;">
+            <div data-m="wrap" style="display: flex; align-items: center; gap: 8px;">
+              <span style="font-family: 'Press Start 2P', monospace; font-size: 7px; color: #6f6690;">{{ cycNum }}</span>
+              <div style="flex: 1;"></div>
+              <button type="button" onClick="{{ cycPrev }}" style="font-family: 'Press Start 2P', monospace; font-size: 8px; padding: 7px 9px; color: #8b83a8; background: #1d1730; border: 3px solid #322a4a; cursor: pointer;" style-hover="color: #f4ecd8;">&#9664;</button>
+              <button type="button" onClick="{{ cycNext }}" style="font-family: 'Press Start 2P', monospace; font-size: 8px; padding: 7px 9px; color: #8b83a8; background: #1d1730; border: 3px solid #322a4a; cursor: pointer;" style-hover="color: #f4ecd8;">&#9654;</button>
+            </div>
+            <span style="font-family: 'Press Start 2P', monospace; font-size: 10px; color: #f8c020;">{{ cycTitle }}</span>
+            <span style="font-size: 21px; line-height: 1.25; color: #f4ecd8; text-wrap: pretty;">{{ cycAsk }}</span>
+
+            <sc-if value="{{ cycIsSpot }}" hint-placeholder-val="{{ true }}">
+              <div data-m="wrap" style="display: flex; flex-wrap: wrap; gap: 6px;">
+                <button type="button" onClick="{{ cycCheck }}" style="font-family: 'Press Start 2P', monospace; font-size: 9px; padding: 10px 12px; color: #241a2b; background: #f8c020; border: 3px solid #fcfcfc; cursor: pointer;" style-hover="background: #fcd450;">CHECK MY FRAME</button>
+                <button type="button" onClick="{{ cycSetUp }}" style="font-family: 'Press Start 2P', monospace; font-size: 8px; padding: 10px 10px; color: #8b83a8; background: #1d1730; border: 3px solid #322a4a; cursor: pointer;" style-hover="color: #f4ecd8;">SET UP</button>
+                <sc-if value="{{ cycHintBtn }}" hint-placeholder-val="{{ true }}">
+                  <button type="button" onClick="{{ cycShowHint }}" style="font-family: 'Press Start 2P', monospace; font-size: 8px; padding: 10px 10px; color: #8b83a8; background: #1d1730; border: 3px solid #322a4a; cursor: pointer;" style-hover="color: #f4ecd8;">HINT</button>
+                </sc-if>
+              </div>
+            </sc-if>
+            <sc-if value="{{ cycHasHint }}" hint-placeholder-val="{{ false }}">
+              <span style="font-size: 19px; line-height: 1.2; color: #5cc0fc;">{{ cycHint }}</span>
+            </sc-if>
+
+            <sc-if value="{{ cycIsPick }}" hint-placeholder-val="{{ false }}">
+              <div style="display: flex; flex-direction: column; gap: 5px;">
+                <sc-if value="{{ cycLocked }}" hint-placeholder-val="{{ false }}">
+                  <div data-m="wrap" style="display: flex; align-items: center; gap: 8px;">
+                    <span style="flex: 1; font-size: 19px; line-height: 1.2; color: #5cc0fc;">{{ cycNeed }}</span>
+                    <button type="button" onClick="{{ cycSetUp }}" style="font-family: 'Press Start 2P', monospace; font-size: 8px; padding: 8px 10px; color: #8b83a8; background: #1d1730; border: 3px solid #322a4a; cursor: pointer;" style-hover="color: #f4ecd8;">TAKE ME THERE</button>
+                  </div>
+                </sc-if>
+                <sc-for list="{{ cycOpts }}" as="o" hint-placeholder-count="4">
+                  <button type="button" onClick="{{ o.onPick }}" style="text-align: left; font-family: 'VT323', monospace; font-size: 20px; line-height: 1.15; padding: 7px 10px; cursor: pointer; color: {{ o.ink }}; background: {{ o.bg }}; border: 3px solid {{ o.br }};" style-hover="border-color: #f8c020;">{{ o.t }}</button>
+                </sc-for>
+              </div>
+            </sc-if>
+
+            <sc-if value="{{ cycHasFb }}" hint-placeholder-val="{{ false }}">
+              <div style="padding: 9px 11px; background: #0c0a14; border: 3px solid {{ cycFbBr }}; display: flex; flex-direction: column; gap: 5px;">
+                <span style="font-family: 'Press Start 2P', monospace; font-size: 9px; color: {{ cycFbInk }};">{{ cycFbTitle }}</span>
+                <span style="font-size: 19px; line-height: 1.25; color: #c8c0dc; text-wrap: pretty;">{{ cycFbText }}</span>
+                <sc-if value="{{ cycHasBeyond }}" hint-placeholder-val="{{ false }}">
+                  <span style="font-size: 19px; line-height: 1.25; color: #f8a070; text-wrap: pretty;">BEYOND THE NUMBERS: {{ cycBeyond }}</span>
+                </sc-if>
+              </div>
+            </sc-if>
+          </div>
+          <span style="font-family: 'Press Start 2P', monospace; font-size: 7px; line-height: 1.6; color: #6cc33f;">NOW SHOWING: {{ cycLive }}</span>
+        </div>
+
+        <iframe ref="{{ cycFrameRef }}" title="Cycle animation" style="display: block; width: 100%; height: {{ cycFrameH }}; border: 0; background: #000000;"></iframe>
+      </div>
+    </sc-if>
+
     <sc-if value="{{ isGame }}" hint-placeholder-val="{{ false }}">
       <div style="width: 100%; display: flex; flex-direction: column; gap: 8px;">
         <div data-m="wrap" style="display: flex; align-items: center; gap: 10px; padding: 8px 10px; background: #1d1730; border: 3px solid #322a4a;">
@@ -1094,8 +1168,8 @@ const C = {
 
 const MAPS = {
   hub: ['TTTTTT.==.TTTTTT', 'TMMM..,==,.....T', 'TMKM...==.RRRRRT', 'T......==.BwBwBT',
-    'T......==.BBDBBT', '================', '================', 'T.rrrr.==....,.T',
-    'T.bbdb.==......T', 'T......==...,..T', 'TTTTTT.==.TTTTTT'],
+    'T......==.BBDBBT', '================', '================', 'T.rrrr.==..RRRRT',
+    'T.bbdb.==..BDBBT', 'T......==...,..T', 'TTTTTT.==.TTTTTT'],
   east: ['TTTTTTTTTTTT..TT', 'T.vv...oo...vv.T', 'T.RRRRRRRR.H...T', 'T.BBBBBBBB......',
     'T.BBBBDBBB......', '=====-----.....T', '=====-----.....T', 'T...oo....vv...T',
     'T....~~~~~....,T', 'T....~~~~~.....T', 'TTTTTTTTTTT..TTT'],
@@ -1149,7 +1223,7 @@ const SCREENS = {
     enterAt: { px: 7 * TS + 2, py: 8 * TS - 10 },
     exitAt: { px: 2 * TS + 2, py: 3 * TS - 10 } },
   hub: { name: 'PLANT PLAZA', accent: '#c8a04c', accent2: '#d07030',
-    doors: [{ x: 12, y: 4, id: 'hw' }, { x: 4, y: 8, id: 'carnot' }, { x: 2, y: 2, id: 'cave', screen: 'cave' }],
+    doors: [{ x: 12, y: 4, id: 'hw' }, { x: 4, y: 8, id: 'carnot' }, { x: 12, y: 8, id: 'cycles' }, { x: 2, y: 2, id: 'cave', screen: 'cave' }],
     npc: { x: 10, y: 7, who: 'pip' }, exits: { n: 'north', s: 'lecture', e: 'east', w: 'west' } },
   east: { name: 'BOILER HOUSE', accent: '#c8503f', accent2: '#a03828',
     doors: [{ x: 6, y: 4, id: 'dome' }], npc: { x: 8, y: 6, who: 'ollie' },
@@ -1203,7 +1277,8 @@ const STATIONS = {
   fission: { name: 'REACTOR ISLE', mark: 'N', chapter: 'CH. 10', needs: 'dome', who: 'iso' },
   tank: { name: 'TANK FARM', mark: 'Q', chapter: 'HW 4 \u2014 CH. 4', needs: null, who: 'rusty' },
   nozzle: { name: 'NOZZLE ROW', mark: 'V', chapter: 'HW 5 \u2014 CH. 5', needs: null, who: 'dart' },
-  jet: { name: 'BRAYTON FIELD', mark: 'J', chapter: 'HW 8 \u2014 CH. 9', needs: null, who: 'blaze' }
+  jet: { name: 'BRAYTON FIELD', mark: 'J', chapter: 'HW 8 \u2014 CH. 9', needs: null, who: 'blaze' },
+  cycles: { name: 'CYCLE THEATER', mark: 'Y', chapter: 'CH. 9 / 10', needs: null }
 };
 const CHAIN = ['dome', 'diagram', 'entropy', 'chill', 'carnot'];
 const ITEMS = [
@@ -1212,6 +1287,155 @@ const ITEMS = [
   { key: 'conv', mark: 'C', label: 'CONVERSIONS' }
 ];
 const ALL_BADGES = CHAIN.concat(['hydro', 'solar', 'turbine', 'coal', 'fission', 'tank', 'nozzle', 'jet']);
+
+// ---- Cycle Theater: the two cycle-animation pages run in an iframe (cycles/),
+// report what they are showing, and these missions check it. Progress is
+// practice only: it lives under its own key and never touches badges or the
+// submission code.
+const CYC_KEY = 'thermoquest.cycles.v1';
+const CYC_PAGES = {
+  cycles: { src: './cycles/cycles.html', label: 'POWER CYCLES' },
+  engine: { src: './cycles/otto-diesel.html', label: 'ENGINE CLOSE-UP' }
+};
+const CYC_NAMES = { otto: 'World 1-1, Otto', diesel: 'World 1-2, Diesel', dual: 'World 1-3, Dual',
+  stirling: 'World 2-1, Stirling', ericsson: 'World 2-2, Ericsson', brayton: 'World 3-1, Brayton',
+  'brayton-regen': 'World 3-1, Brayton with REGEN', turbojet: 'World 3-2, Turbojet', rankine: 'World 4-1, Rankine',
+  'rankine-real': 'World 4-1, Rankine with the 85% turbine', 'carnot-vapor': 'World 4-0, Carnot vapor' };
+const CYC_PH = { intake: 'the intake stroke', lateintake: 'late intake (valve still open after BDC)',
+  compression: 'compression', advance: 'spark advance (burning before TDC)', delay: 'the ignition delay',
+  combustion: 'combustion', heatin: 'heat addition', expansion: 'expansion', blowdown: 'blowdown',
+  heatout: 'heat rejection', exhaust: 'the exhaust stroke', overlap: 'valve overlap',
+  scavenge: 'scavenging', spillback: 'spill-back (ports still open)' };
+// kind 'spot': pause the animation on the right moment, then CHECK.
+//   want: fields the live state must match (page and playing are checked too).
+// kind 'pick': explore first (need: seen keys), then answer.
+//   no: one line of feedback per wrong option, so a miss still teaches.
+const CYC_MISSIONS = [
+  { t: 'CATCH THE SPARK', page: 'cycles', go: { id: 'otto' }, kind: 'spot',
+    want: { id: 'otto', heat: 'in' },
+    ask: 'World 1-1, Otto. Pause the animation (A button) during the process where heat goes in.',
+    hint: 'B jumps one stage at a time. The STAGE box under the screen names the process you are on.',
+    why: '2→3 is constant volume. The model burns all the fuel at top dead center before the piston can move, so v stays put while P and T shoot straight up on the P-v diagram.' },
+  { t: 'SLOW BURN', page: 'cycles', go: { id: 'diesel' }, kind: 'spot',
+    want: { id: 'diesel', heat: 'in' },
+    ask: 'World 1-2, Diesel. Pause during heat addition, then check which property stays constant this time.',
+    hint: 'Watch the P-v plot while it runs: one heat-in line is vertical in Otto. What does it look like here?',
+    why: '2→3 is constant pressure. Fuel is sprayed in as the piston starts down, so volume grows while P holds steady: a flat line on the P-v diagram.' },
+  { t: 'TWO-PART BURN', page: 'cycles', go: { id: 'dual' }, kind: 'spot',
+    want: { id: 'dual', heat: 'in', kind: 'P' },
+    ask: 'World 1-3, Dual. It adds heat twice. Pause on the part that happens at constant pressure.',
+    hint: 'The dual cycle has two red (heat in) stages in a row. One is vertical on P-v, one is flat.',
+    why: 'x→3. The dual cycle burns first at constant v (2→x, like Otto), then at constant P (x→3, like Diesel). Real high-speed diesels sit closer to this model than to either pure one.' },
+  { t: 'WHO WINS?', page: 'cycles', go: { id: 'otto' }, kind: 'pick',
+    need: ['c:otto', 'c:diesel'], needText: 'open World 1-1 (Otto) and World 1-2 (Diesel) and read the STATS for each.',
+    ask: 'Here Diesel (η = 59.6%) beats Otto (η = 58.5%) with the same q_in. If both ran the SAME compression ratio, what would happen?',
+    opts: ['Diesel still wins: constant-pressure heat addition is always more efficient',
+      'Otto wins: Diesel only leads here because it runs r = 17 against Otto’s r = 9',
+      'They tie, because the same q_in gives the same η',
+      'Diesel wins because diesel fuel holds more energy'],
+    ans: 1,
+    no: ['At equal r it’s the other way around. In η_Diesel = 1 − (1/r^(k−1))·[(r_c^k − 1)/(k(r_c − 1))], the bracket is bigger than 1 whenever r_c > 1.',
+      '',
+      'η = w_net / q_in. Same q_in doesn’t mean same w_net: compare the w_net rows in the two STATS tables.',
+      'The model fixes q_in = 1500 kJ/kg for both, so fuel energy isn’t the difference. Look at the params line in each STATS box.'],
+    why: 'At the same r, Otto is more efficient: the Diesel cutoff factor is always greater than 1. Diesels win in practice because, with no fuel in the cylinder during compression, they can run a much higher r without knock.' },
+  { t: 'PASS IT BACK', page: 'cycles', go: { id: 'stirling' }, kind: 'spot',
+    want: { id: 'stirling', heat: 'regen' },
+    ask: 'World 2-1, Stirling. Pause while the regenerator is moving heat inside the cycle.',
+    hint: 'Lavender is regeneration: heat passed from one part of the cycle to another, not bought from outside.',
+    why: '2→3 and 4→1 run at constant volume. The regenerator stores heat during 4→1 and hands it back during 2→3, so all outside heat comes in at T_H and leaves at T_L. That’s how Stirling can match Carnot.' },
+  { t: 'CARNOT CLUB', page: 'cycles', go: { cmp: true }, kind: 'pick',
+    need: ['cmp'], needText: 'press COMPARE (the last button in the world list) and look at the efficiency bars.',
+    ask: 'Which cycles reach the Carnot efficiency between their own lowest and highest temperatures?',
+    opts: ['Otto and Diesel', 'Stirling and Ericsson', 'Brayton with regeneration', 'None. Nothing reaches Carnot.'],
+    ans: 1,
+    no: ['Their heat comes in over a range of temperatures, never all at T_max. The striped Carnot bars sit well above their green bars.',
+      '',
+      'Regeneration helps Brayton (48.2% → 53.7%) but its heat still comes in over a range of temperatures. Compare it with its Carnot bar (76%).',
+      'Look again at the bars: two of them fill their Carnot stripe completely, at 70%.'],
+    why: 'With a perfect regenerator, Stirling and Ericsson take in all outside heat at T_H and reject it all at T_L, exactly like Carnot: η = 1 − 300/1000 = 70%. Real regenerators aren’t perfect, so real Stirling engines fall short.' },
+  { t: 'FREE HEAT?', page: 'cycles', go: { id: 'brayton' }, kind: 'pick',
+    need: ['c:brayton', 'c:brayton-regen'], needText: 'open World 3-1 (Brayton), then press SELECT to switch on REGEN, and compare the STATS.',
+    ask: 'With REGEN, η rises from 48.2% to 53.7%, but w_net stays at 325 kJ/kg. Where does the gain come from?',
+    opts: ['The turbine produces more work',
+      'Hot exhaust preheats the compressed air, so the combustor adds less heat (q_in 674 → 606 kJ/kg)',
+      'The compressor needs less work',
+      'Regeneration raises the pressure ratio'],
+    ans: 1,
+    no: ['w_net didn’t change, and the turbine still expands from the same T3 and pressure ratio.',
+      '',
+      'Compression 1→2 is identical in both versions: same r_p, same inlet.',
+      'r_p = 10 in both. Check the params line.'],
+    why: 'η = w_net / q_in. Work is unchanged; q_in drops because exhaust at T4 warms air leaving the compressor at T2. That only works when T4 > T2. At high pressure ratios the compressor outlet is hotter than the exhaust and a regenerator would make things worse.' },
+  { t: 'THRUST', page: 'cycles', go: { id: 'turbojet' }, kind: 'spot',
+    want: { id: 'turbojet', dev: 'nozzle' },
+    ask: 'World 3-2, Turbojet. The turbine takes only enough work to drive the compressor. Pause on the process that turns what’s left into speed.',
+    hint: 'Six processes: diffuser, compressor, burner, turbine, ... the one that comes after the turbine.',
+    why: '5→6, the nozzle. Gas expands isentropically and its enthalpy drop becomes kinetic energy. The jump from inlet speed to exit speed is the thrust: 31,315 N here.' },
+  { t: 'WHY NOT CARNOT?', page: 'cycles', go: { id: 'carnot-vapor' }, kind: 'pick',
+    need: ['c:carnot-vapor'], needText: 'open World 4-0 (Carnot vapor) and watch the compressor.',
+    ask: 'World 4-0 runs a Carnot cycle inside the vapor dome. Why does nobody build one?',
+    opts: ['Its efficiency is lower than Rankine’s at the same pressures',
+      'Compressing a wet mixture takes about 50 times the pump work (194 vs. 4 kJ/kg), and droplets erode compressor and turbine blades',
+      'Water can’t boil at constant temperature',
+      'It needs a perfect regenerator'],
+    ans: 1,
+    no: ['Carnot vapor is actually higher: 37.5% against Rankine’s 34.8% between 4 MPa and 15 kPa. Efficiency isn’t the problem.',
+      '',
+      'Inside the dome, boiling at constant pressure IS constant temperature. That’s the one easy part (2→3).',
+      'Stirling and Ericsson need regenerators. The vapor Carnot gets its isothermal steps from boiling and condensing.'],
+    why: 'Carnot has the higher η here, but the hardware kills it: a compressor swallowing a liquid–vapor mix is huge and fragile, and wet steam erodes the turbine. Rankine fixes both: condense all the way and pump a liquid (4 kJ/kg), and superheat so the turbine exit is drier.' },
+  { t: 'REAL TURBINE', page: 'cycles', go: { id: 'rankine' }, kind: 'pick',
+    need: ['c:rankine', 'c:rankine-real'], needText: 'open World 4-1 (Rankine), then press SELECT for the 85% turbine, and compare.',
+    ask: 'With the 85% turbine, exit quality goes from x4 = 0.853 to 0.921 and η falls from 34.8% to 29.5%. Why is the exit steam DRIER?',
+    opts: ['Irreversibility generates entropy, so state 4a sits to the right of state 4 at the same pressure',
+      'The real turbine takes out more work, which dries the steam',
+      'The boiler adds more heat in the real cycle',
+      'Heat leaks into the turbine from outside'],
+    ans: 0,
+    no: ['',
+      'It takes out LESS work (h3 − h4a < h3 − h4s). Less energy leaves as work, so more stays in the steam.',
+      'q_in is 3101.2 kJ/kg in both. Check the STATS.',
+      'The model is still adiabatic. The extra entropy comes from inside the turbine (friction, mixing), not from heat.'],
+    why: 'Same P, larger s puts 4a further right inside the dome: higher quality and higher h4a. Higher h4a means less turbine work and more heat dumped in the condenser. Drier steam is kinder to the blades, but you paid for it in work.' },
+  { t: 'BLOWDOWN', page: 'engine', go: { cycle: 'otto', strokes: 4, model: 'real' }, kind: 'spot',
+    want: { cycle: 'otto', strokes: 4, model: 'real', ph: 'blowdown' },
+    ask: 'Engine close-up: Real, 4-stroke, Otto. Pause while the exhaust valve is open but the piston hasn’t reached bottom dead center yet.',
+    hint: 'Pause, then use ◀ 5 / 5 ▶, the slider, or click the timeline near the end of the power stroke. The text box under the engine names the phase.',
+    why: 'Real engines open the exhaust valve before BDC so cylinder pressure falls before the piston comes back up. You give up a little expansion work (the rounded corner on P-v) to save more pumping work on the exhaust stroke. The ideal cycle’s vertical 4→1 line stands in for this.' },
+  { t: 'IGNITION DELAY', page: 'engine', go: { cycle: 'diesel', strokes: 4, model: 'real' }, kind: 'spot',
+    want: { cycle: 'diesel', model: 'real', ph: 'delay' },
+    ask: 'Real Diesel. Pause during the ignition delay: fuel injection has started, but it hasn’t caught fire yet.',
+    hint: 'It lasts only about 10° of crank angle, just before TDC on the compression stroke. Pause, then step with ◀ 5 / 5 ▶ or the arrow keys.',
+    why: 'Injected fuel needs time to break up, evaporate, mix and heat before it self-ignites. Then everything that mixed during the delay burns at once, which is the pressure spike. The ideal constant-pressure 2→3 line hides all of this.' },
+  { t: 'WHERE DID THE AREA GO?', page: 'engine', go: { cycle: 'otto', strokes: 4, model: 'ideal' }, kind: 'pick',
+    need: ['e:otto4ideal', 'e:otto4real'], needText: 'look at Otto, 4-stroke in BOTH Ideal and Real, with “Show the other model on P-v” ticked.',
+    ask: 'The real loop encloses less area than the ideal one. Which of these does NOT shrink the loop on the P-v diagram?',
+    opts: ['Combustion takes time instead of happening instantly',
+      'Heat loss to the cylinder walls',
+      'Opening the exhaust valve early (blowdown)',
+      'Friction between the piston rings and the cylinder wall'],
+    ans: 3,
+    no: ['A finite burn rounds off the top-left corner of the loop: real pressure. It cuts area.',
+      'Heat loss lowers the gas pressure during expansion, so the real curve sags below the ideal one.',
+      'Blowdown drops pressure before BDC: that rounded bottom-right corner is lost area.',
+      ''],
+    why: 'The P-v loop is the work the gas does on the piston (indicated work). Friction takes its share after that, between the piston and the crankshaft, so it never shows on the P-v diagram. The other three all change gas pressure, so they all cut area.' },
+  { t: 'WHO BREATHES IT?', page: 'engine', go: { cycle: 'otto' }, kind: 'pick',
+    need: ['e:otto2'], needText: 'switch to Otto, 2-stroke and watch the ports. The “Beyond the numbers” box lights up.',
+    ask: 'Where does most of a small two-stroke engine’s unburned fuel come from?',
+    opts: ['The spark fires too late',
+      'While both ports are open, fresh fuel–air mix flows straight out the exhaust port',
+      'Fuel leaks out of the carburetor',
+      'The compression ratio is too high'],
+    ans: 1,
+    no: ['Late spark costs work and raises exhaust temperature, but the big source of raw fuel is something the ports do.',
+      '',
+      'Watch the animation near BDC instead: what is going out the exhaust port while the transfer port is open?',
+      'Small two-strokes run low compression ratios. Watch what leaves the cylinder near BDC.'],
+    why: 'Near BDC the transfer and exhaust ports are open together, so some incoming mixture short-circuits straight out. That is a big part of why small two-stroke equipment like leaf blowers puts out so much smog-forming pollution for its size.',
+    beyond: 'The person closest to that exhaust is the one holding the equipment, often all day. Who gets the benefit of a cheap, light engine, and who pays for it in what they breathe? What design or policy change would you propose?' }
+];
 
 // Badge faces, 16x16, drawn like the small boxed pickups on an NES subscreen.
 // `a` is the main stroke, `b` the accent; locked badges get a flat dark pair.
@@ -3140,7 +3364,8 @@ class Component extends DCLogic {
     pwOpen: false, pwDraft: '', announce: '', annDraft: '', muted: {}, setupOpen: false, histOk: null, histErr: '',
     bdTool: 'pen', bdCol: 0, bdSize: 1, bdCur: 0, bdN: 1, bdTcur: 0, bdOn: false, lecLive: false, bdFollow: true, bdBig: false, bdBusy: '', bdSure: false,
     vcMic: false, vcHand: false, vcFloor: '', vcSound: false, vcSpeaker: '', vcErr: '', hands: [],
-    rpOpen: false, rpList: [], rpErr: '', rpOn: '', rpPlay: false, rpT: 0, rpDur: 0
+    rpOpen: false, rpList: [], rpErr: '', rpOn: '', rpPlay: false, rpT: 0, rpDur: 0,
+    cycTab: 'cycles', cycM: 0, cycDone: {}, cycSeen: {}, cycLive: null, cycH: 1400, cycFb: null, cycHint: false, cycSel: null
   };
   setConvG = (nm) => () => this.setState({ convG: nm });
   setConvQ = (e) => this.setState({ convQ: e.target.value });
@@ -3193,6 +3418,7 @@ class Component extends DCLogic {
       }
     };
     this.netInit();
+    this.cycLoad();
     window.addEventListener('keydown', this.onKey);
     window.addEventListener('keyup', this.onKey);
     this.turnMq = window.matchMedia ? window.matchMedia(LANDSCAPE_PHONE) : null;
@@ -3229,6 +3455,8 @@ class Component extends DCLogic {
     const sig = s.view + '|' + s.tblTab + '|' + s.tblP + '|' + s.tblQ;
     if (sig !== this.tblSig) { this.tblSig = sig; this.centreTblHit(); }
     if (s.chat.length !== this.chatN) { this.chatN = s.chat.length; const el = this.chatListRef.current; if (el) el.scrollTop = el.scrollHeight; }
+    const cf = this.cycFrameRef.current;
+    if (cf && s.view === 'cycles' && cf.getAttribute('data-page') !== s.cycTab) { cf.setAttribute('data-page', s.cycTab); cf.src = CYC_PAGES[s.cycTab].src; }
     const fit = s.hero ? s.view : '';
     if (fit !== this.fitSig) { this.fitSig = fit; this.fitLandscape(); }
   }
@@ -3246,9 +3474,155 @@ class Component extends DCLogic {
   componentWillUnmount() {
     window.removeEventListener('keydown', this.onKey);
     window.removeEventListener('keyup', this.onKey);
+    if (this.onCycMsg) window.removeEventListener('message', this.onCycMsg);
     if (this.turnMq && this.turnMq.removeEventListener) this.turnMq.removeEventListener('change', this.onTurn);
     window.cancelAnimationFrame(this.raf);
     if (this.net) this.net.close();
+  }
+
+  // ---- Cycle Theater (CYC_MISSIONS). The iframe pages post 'tq-cycle' with
+  // what they are showing and 'tq-height' with their height; we post 'tq-go'.
+  cycFrameRef = React.createRef();
+  cycPending = null;
+  cycLoad() {
+    try {
+      const raw = window.localStorage.getItem(CYC_KEY);
+      if (raw) { const c = JSON.parse(raw); this.setState({ cycDone: c.done || {}, cycSeen: c.seen || {} }); }
+    } catch (e) {}
+    this.onCycMsg = (e) => {
+      const f = this.cycFrameRef.current, d = e.data || {};
+      if (!f || e.source !== f.contentWindow || typeof d.type !== 'string') return;
+      if (d.type === 'tq-height') {
+        const h = Math.max(420, Math.min(6000, Math.round(Number(d.h) || 0)));
+        if (Math.abs(h - this.state.cycH) > 2) this.setState({ cycH: h });
+        return;
+      }
+      if (d.type !== 'tq-cycle') return;
+      if (this.cycPending) { const go = this.cycPending; this.cycPending = null; this.cycPost(go); }
+      const keys = d.page === 'cycles' ? [d.cmp ? 'cmp' : 'c:' + d.id] : ['e:' + d.cycle + d.strokes + d.model, 'e:' + d.cycle + d.strokes];
+      const seen = this.state.cycSeen;
+      if (keys.some((k) => !seen[k])) {
+        const next = Object.assign({}, seen);
+        keys.forEach((k) => { next[k] = 1; });
+        this.cycSave(this.state.cycDone, next);
+      }
+      this.setState({ cycLive: d });
+    };
+    window.addEventListener('message', this.onCycMsg);
+  }
+  cycSave(done, seen) {
+    try { window.localStorage.setItem(CYC_KEY, JSON.stringify({ done: done, seen: seen })); } catch (e) {}
+    this.setState({ cycDone: done, cycSeen: seen });
+  }
+  cycPost(go) {
+    const f = this.cycFrameRef.current;
+    if (!f || !f.contentWindow) return;
+    try { f.contentWindow.postMessage(Object.assign({ type: 'tq-go' }, go), window.location.origin && window.location.origin !== 'null' ? window.location.origin : '*'); } catch (e) {}
+  }
+  // Open a mission: switch to its page if needed, then point the animation at it.
+  cycOpen(i) {
+    const m = CYC_MISSIONS[i], s = this.state;
+    const patch = { cycM: i, cycFb: null, cycHint: false, cycSel: null };
+    if (m.page !== s.cycTab) {
+      Object.assign(patch, { cycTab: m.page, cycLive: null, cycH: 1400 });
+      this.cycPending = m.go || null;
+    } else if (m.go) this.cycPost(m.go);
+    this.setState(patch);
+  }
+  cycTabCycles = () => { if (this.state.cycTab !== 'cycles') { this.cycPending = null; this.setState({ cycTab: 'cycles', cycLive: null, cycH: 1400 }); } };
+  cycTabEngine = () => { if (this.state.cycTab !== 'engine') { this.cycPending = null; this.setState({ cycTab: 'engine', cycLive: null, cycH: 1400 }); } };
+  cycPrev = () => this.cycOpen((this.state.cycM + CYC_MISSIONS.length - 1) % CYC_MISSIONS.length);
+  cycNext = () => this.cycOpen((this.state.cycM + 1) % CYC_MISSIONS.length);
+  cycJump = (i) => () => this.cycOpen(i);
+  cycSetUp = () => { const m = CYC_MISSIONS[this.state.cycM]; if (m.page !== this.state.cycTab) this.cycOpen(this.state.cycM); else if (m.go) this.cycPost(m.go); };
+  cycShowHint = () => this.setState({ cycHint: true });
+  cycWin(i, extra) {
+    const done = Object.assign({}, this.state.cycDone, { [i]: 1 });
+    const all = CYC_MISSIONS.every((m, k) => done[k]);
+    const first = !this.state.cycDone[i];
+    this.cycSave(done, this.state.cycSeen);
+    this.setState({ cycFb: Object.assign({ ok: true, title: first ? 'STAR EARNED' : 'STILL RIGHT', text: CYC_MISSIONS[i].why }, extra || {}) });
+    if (all && first) {
+      this.setState({ toast: 'CYCLE THEATER CLEARED! Every cycle mission has a star.' });
+      window.setTimeout(() => this.setState({ toast: '' }), 4000);
+    }
+  }
+  cycMiss(text) { this.setState({ cycFb: { ok: false, title: 'NOT YET', text: text } }); }
+  // Spot missions grade the frame the student stopped on, field by field, so
+  // the feedback says what to change rather than just "wrong".
+  cycCheck = () => {
+    const i = this.state.cycM, m = CYC_MISSIONS[i], L = this.state.cycLive, w = m.want;
+    if (m.kind !== 'spot') return;
+    if (!L) return this.cycMiss('The animation is still loading. Give it a second and check again.');
+    if (L.page !== m.page) return this.cycMiss('This one happens in the ' + CYC_PAGES[m.page].label + ' tab. Press SET UP to switch.');
+    if (m.page === 'cycles') {
+      if (L.cmp) return this.cycMiss('You are on the COMPARE screen. Open ' + CYC_NAMES[w.id] + ' instead (or press SET UP).');
+      if (L.id !== w.id) return this.cycMiss('You are on ' + (CYC_NAMES[L.id] || L.name) + '. This mission needs ' + CYC_NAMES[w.id] + '. Press SET UP to jump there.');
+      if (L.playing) return this.cycMiss('Pause first (the A button). The check grades the frame you stop on.');
+      const here = 'You stopped on ' + L.a + '→' + L.b + ': ' + L.title + '.';
+      if (w.heat && L.heat !== w.heat) return this.cycMiss(here + (L.heat === 'none' ? ' No heat crosses the boundary there.' : '') + ' Not the one. Try again; B steps to the next stage.');
+      if (w.kind && L.kind !== w.kind) return this.cycMiss(here + ' Right idea: heat is going in. But this part is at constant ' + (L.kind === 'v' ? 'volume' : 'pressure') + '. Find the other one.');
+      if (w.dev && L.dev !== w.dev) return this.cycMiss(here + ' Not the one. Try again; B steps to the next stage.');
+      return this.cycWin(i);
+    }
+    const set = [];
+    if (w.model && L.model !== w.model) set.push(w.model === 'real' ? 'Real' : 'Ideal');
+    if (w.strokes && L.strokes !== w.strokes) set.push(w.strokes + '-stroke');
+    if (w.cycle && L.cycle !== w.cycle) set.push(w.cycle === 'otto' ? 'Otto' : 'Diesel');
+    if (set.length) return this.cycMiss('Set the engine to ' + set.join(', ') + ' first (or press SET UP).');
+    if (L.playing) return this.cycMiss('Pause first. The check grades the frame you stop on.');
+    if (L.ph !== w.ph) return this.cycMiss('You stopped in ' + (CYC_PH[L.ph] || L.ph) + ' (' + L.stroke + ', crank angle ' + L.th + '°). Not quite. Step with ◀ 5 / 5 ▶ and check again.');
+    return this.cycWin(i);
+  };
+  cycPick = (k) => () => {
+    const i = this.state.cycM, m = CYC_MISSIONS[i];
+    const missing = (m.need || []).filter((n) => !this.state.cycSeen[n]);
+    if (missing.length) return this.cycMiss('Explore first: ' + m.needText);
+    this.setState({ cycSel: k });
+    if (k === m.ans) return this.cycWin(i);
+    return this.cycMiss(m.no[k] || 'Not that one. Look again and try another.');
+  };
+  cycVals() {
+    const s = this.state, on = !!s.hero && s.view === 'cycles';
+    if (!on) return { isCyc: false };
+    const i = s.cycM, m = CYC_MISSIONS[i], L = s.cycLive;
+    const tab = (b) => b ? { bg: '#f8c020', br: '#fcfcfc', ink: '#241a2b' } : { bg: '#1d1730', br: '#322a4a', ink: '#8b83a8' };
+    const ta = tab(s.cycTab === 'cycles'), te = tab(s.cycTab === 'engine');
+    const stars = CYC_MISSIONS.filter((x, k) => s.cycDone[k]).length;
+    const missing = (m.need || []).filter((n) => !s.cycSeen[n]);
+    let live = 'LOADING THE ANIMATION...';
+    if (L && L.page === 'cycles') live = L.cmp ? 'COMPARE SCREEN' : 'WORLD ' + L.world + ' ' + L.name.toUpperCase() + ' · ' + L.a + '→' + L.b + ' ' + L.title + (L.playing ? '' : ' · PAUSED');
+    else if (L && L.page === 'engine') live = (L.cycle === 'otto' ? 'OTTO' : 'DIESEL') + ' · ' + L.strokes + '-STROKE · ' + L.model.toUpperCase() + ' · ' + (CYC_PH[L.ph] || L.ph) + ' · ' + L.th + '°' + (L.playing ? '' : ' · PAUSED');
+    const fb = s.cycFb;
+    return {
+      isCyc: true, cycFrameRef: this.cycFrameRef,
+      cycFrameH: s.cycH + 'px',
+      cycTabCycles: this.cycTabCycles, cycTabEngine: this.cycTabEngine,
+      cycTaBg: ta.bg, cycTaBr: ta.br, cycTaInk: ta.ink, cycTeBg: te.bg, cycTeBr: te.br, cycTeInk: te.ink,
+      cycStars: '★ ' + stars + ' / ' + CYC_MISSIONS.length,
+      cycChips: CYC_MISSIONS.map((x, k) => ({ n: String(k + 1), onPick: this.cycJump(k),
+        bg: k === i ? '#f8c020' : s.cycDone[k] ? '#4a3d10' : '#1d1730',
+        br: k === i ? '#fcfcfc' : s.cycDone[k] ? '#f8c020' : '#322a4a',
+        ink: k === i ? '#241a2b' : s.cycDone[k] ? '#f8c020' : '#8b83a8' })),
+      cycNum: 'MISSION ' + (i + 1) + ' · ' + CYC_PAGES[m.page].label + (s.cycDone[i] ? ' · ★' : ''),
+      cycTitle: m.t, cycAsk: m.ask,
+      cycPrev: this.cycPrev, cycNext: this.cycNext, cycSetUp: this.cycSetUp,
+      cycIsSpot: m.kind === 'spot', cycIsPick: m.kind === 'pick', cycCheck: this.cycCheck,
+      cycHasHint: m.kind === 'spot' && !!s.cycHint, cycHintBtn: m.kind === 'spot' && !s.cycHint,
+      cycHint: m.hint || '', cycShowHint: this.cycShowHint,
+      cycLocked: m.kind === 'pick' && missing.length > 0, cycNeed: 'Explore first: ' + (m.needText || ''),
+      cycOpts: m.kind === 'pick' ? m.opts.map((t, k) => {
+        const picked = s.cycSel === k && !!fb;
+        const right = picked && fb.ok, wrong = picked && !fb.ok;
+        return { t: String.fromCharCode(65 + k) + '. ' + t, onPick: this.cycPick(k),
+          bg: right ? '#14301c' : wrong ? '#2c1418' : '#0c0a14',
+          br: right ? '#6cc33f' : wrong ? '#e04050' : '#4a3d6b', ink: missing.length ? '#5d5578' : '#f4ecd8' };
+      }) : [],
+      cycHasFb: !!fb, cycFbTitle: fb ? fb.title : '', cycFbText: fb ? fb.text : '',
+      cycFbInk: fb && fb.ok ? '#6cc33f' : '#f8c020', cycFbBr: fb && fb.ok ? '#6cc33f' : '#4a3d6b',
+      cycHasBeyond: !!(fb && fb.ok && m.beyond), cycBeyond: m.beyond || '',
+      cycLive: live
+    };
   }
 
   starterSet() {
@@ -5181,7 +5555,7 @@ class Component extends DCLogic {
     const vdCol = vd ? (vd.kind === 'win' ? { br: '#3f9b2c', ink: '#6cc33f' } : vd.kind === 'hint' ? { br: '#3f6fb5', ink: '#5cc0fc' } : { br: '#a03828', ink: '#e04050' }) : { br: '#241d38', ink: '#6f6690' };
 
     const REF = { tables: 1, zchart: 1, conv: 1 };
-    const stub = view !== 'world' && view !== 'dome' && view !== 'hw' && !RIGS[view] && !REF[view] ? STATIONS[view] : null;
+    const stub = view !== 'world' && view !== 'dome' && view !== 'hw' && view !== 'cycles' && !RIGS[view] && !REF[view] ? STATIONS[view] : null;
 
     const rigId = RIGS[view] ? view : null;
     const RG = rigId ? RIGS[rigId] : null;
@@ -5352,7 +5726,7 @@ class Component extends DCLogic {
         br: s.look[rd[0]] === cx ? '#fcfcfc' : '#241d38', onPick: this.setOpt(rd[0], cx) }))
     }));
 
-    return {
+    return Object.assign(this.cycVals(), {
       isPick: !s.hero,
       isWorld: !!s.hero && view === 'world', isDome: !!s.hero && view === 'dome',
       isHw: !!s.hero && view === 'hw', isStub: !!s.hero && !!stub,
@@ -5597,7 +5971,7 @@ class Component extends DCLogic {
       chatDraft: s.chatDraft, setChatDraft: this.setChatDraft, chatKey: this.chatKey, sendChat: this.sendChat,
       chatPlaceholder: s.muted[this.net ? this.net.id : 'me'] ? 'You are muted' : 'Say something... (T)',
       emoteWave: this.emote('wave'), emoteBang: this.emote('!'), emoteQ: this.emote('?')
-    };
+    });
   }
 }
 
