@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <title>Thermo Cycle Quest</title>
 <style>
 /* Press Start 2P and VT323, SIL Open Font License, embedded */
@@ -80,20 +82,87 @@ th:first-child,td:first-child{text-align:left}
 footer{color:var(--dim);font-size:19px}
 footer a{color:var(--sky)}
 [hidden]{display:none!important}
+/* STANDARD VIEW (Nov 24; restyled Nov 30 to match the Otto and Diesel page, Matthew): gray ground, white cards, IBM Plex,
+   ink buttons, and smooth drawings. The script redraws the game screen at full resolution using the --cv-* colors below,
+   keyed by the retro palette letter. Retro stays the default. */
+.stylebtn{font:9px/1.8 "Press Start 2P",monospace;background:none;border:2px solid var(--gold);color:var(--gold);padding:4px 10px;cursor:pointer;margin-left:auto}
+.lv,.card b{text-transform:uppercase}
+html.plain{color-scheme:light;--bg:#f3f4f6;--panel:#fff;--ink:#1c2230;--dim:#5d6676;--mid:#d3d8e0;--line:#d3d8e0;--ideal:#2a64ad;--real:#c00000;--fire:#d9822b;
+--band-a:#e7ebf2;--band-b:#f4f6f9;--red:var(--real);--hot:var(--fire);--sky:var(--ideal);--grn:#2f8f4e;--gold:var(--ink);--lav:#7b5cc4;
+--fd:"IBM Plex Sans Condensed","Arial Narrow",Arial,sans-serif;--fb:"IBM Plex Sans","Segoe UI",Arial,sans-serif;--fm:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+--cv-K:#ffffff;--cv-bg:#ffffff;--cv-e:#e7ebf2;--cv-d:#c3cad5;--cv-D:#9aa3b2;--cv-G:#6f7888;--cv-W:#1c2230;--cv-r:#c00000;--cv-R:#9e1b1b;--cv-O:#d9822b;
+--cv-Y:#d6a100;--cv-y:#f0c75e;--cv-B:#1d4f91;--cv-b:#2a64ad;--cv-c:#7fb3e6;--cv-U:#1d3f8a;--cv-S:#5b8fd6;--cv-N:#2f8f4e;--cv-n:#2f8f4e;--cv-P:#5b3fd1;
+--cv-p:#7b5cc4;--cv-M:#8a2b88;--cv-k:#c2449f;--cv-T:#8a6400;--cv-t:#5a3a10;--cv-E:#c0674a;--cv-s:#ecd3b8;--cv-sky:#dce9f7;--cv-cloud:#ffffff;
+--cv-grid:#dde1e8;--cv-axis:#9aa3b2;--cv-gas:#7dcfa5}
+@media (prefers-color-scheme:dark){html.plain{color-scheme:dark;--bg:#12151b;--panel:#1b2029;--ink:#e8ebf1;--dim:#9ba4b4;--mid:#2f3744;--line:#2f3744;
+--ideal:#6ea8f0;--real:#ff6b6b;--fire:#f0a24a;--band-a:#252c38;--band-b:#1f252f;--grn:#5cc98a;--lav:#a993f0;
+--cv-K:#1b2029;--cv-bg:#1b2029;--cv-e:#252c38;--cv-d:#3a4352;--cv-D:#5a6474;--cv-G:#9ba4b4;--cv-W:#e8ebf1;--cv-r:#ff6b6b;--cv-R:#e05252;--cv-O:#f0a24a;
+--cv-Y:#f5c542;--cv-y:#f7d98a;--cv-B:#4f8fe0;--cv-b:#6ea8f0;--cv-c:#9cc8f5;--cv-U:#5f86d6;--cv-S:#7ba7e8;--cv-N:#5cc98a;--cv-n:#5cc98a;--cv-P:#9d85f2;
+--cv-p:#a993f0;--cv-M:#c86cc6;--cv-k:#e07bc4;--cv-T:#c99a2e;--cv-t:#8a6a3a;--cv-E:#c97a5c;--cv-s:#7a6a58;--cv-sky:#1f2c40;--cv-cloud:#3a4658;
+--cv-grid:#2c3340;--cv-axis:#5a6474;--cv-gas:#3f9a6e}}
+html.plain body{font:15px/1.5 var(--fb);background:var(--bg);color:var(--ink)}
+html.plain .px,html.plain .site,html.plain .lv,html.plain .pill,html.plain .box h2,html.plain .tag,html.plain th,html.plain .metrics b,html.plain .card b,html.plain .ab span,html.plain .dpad .btn,html.plain .ab .btn,html.plain .stylebtn{font-family:var(--fb);letter-spacing:0}
+html.plain .wrap{max-width:1180px}
+html.plain header.band{background:none;color:var(--ink);padding-bottom:4px}
+html.plain h1{font:700 30px/1.15 var(--fd);color:var(--ink);text-shadow:none;letter-spacing:.2px}
+html.plain header p{color:var(--dim);max-width:72ch;margin-top:6px}
+html.plain .site{font:14px/1.5 var(--fb);margin-bottom:12px}html.plain .site a{color:var(--real)}
+html.plain .stylebtn{font:600 14px var(--fb);color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:7px 14px}
+html.plain .lv{font:600 14px/1.3 var(--fb);text-transform:none;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:7px 12px}
+html.plain .lv b{font:600 11px/1.4 var(--fb);letter-spacing:.08em;color:var(--dim);margin-bottom:2px}
+html.plain .lv[aria-pressed=true]{background:var(--ink);color:var(--panel);border-color:var(--ink)}html.plain .lv[aria-pressed=true] b{color:var(--panel);opacity:.75}
+html.plain .lv.cmp{color:var(--ideal);border-color:var(--ideal)}html.plain .lv.cmp[aria-pressed=true]{background:var(--ideal);color:#fff}html.plain .lv.cmp b{color:inherit}
+html.plain .lv:focus-visible,html.plain .btn:focus-visible,html.plain .pill:focus-visible,html.plain .stylebtn:focus-visible,html.plain .card:focus-visible{outline:3px solid var(--fire);outline-offset:2px}
+html.plain .console{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;box-shadow:none}
+html.plain .bezel{background:none;padding:0}
+html.plain .screen{background:var(--panel)}
+html.plain .screen canvas{image-rendering:auto}
+html.plain .screen.crt::after,html.plain #crt{display:none}
+html.plain .pad{border-top:1px solid var(--line);padding-top:12px}
+html.plain .dpad{display:flex;flex-wrap:wrap;gap:8px}html.plain .dpad i{display:none}
+html.plain .dpad .btn,html.plain .pill,html.plain .ab .btn{font:600 14px var(--fb);color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:7px 14px;min-height:40px;width:auto;height:auto;box-shadow:none}
+html.plain .pill[aria-pressed=true]{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+html.plain .ab{gap:8px}html.plain .ab span{display:none}
+html.plain #abtn{background:var(--ink);color:var(--panel);border-color:var(--ink);min-width:74px}
+html.plain .box{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+html.plain .box h2{font:700 15px/1.2 var(--fd);letter-spacing:.04em;color:var(--dim);margin:0 0 8px}
+html.plain .box p{max-width:72ch}
+html.plain .eq{font:500 14px/1.5 var(--fm);color:var(--ideal)}
+html.plain .tag{font:600 11px/1.5 var(--fb);letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+html.plain .beyond{border-left:4px solid var(--fire)}
+html.plain table{font-size:14px}html.plain th,html.plain td{padding:6px 8px;border-bottom:1px solid var(--line)}
+html.plain th{font:600 12px/1.4 var(--fb);letter-spacing:.02em;text-transform:none;color:var(--dim)}html.plain td{font-variant-numeric:tabular-nums}
+html.plain .metrics{grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}
+html.plain .metrics div{border:0;background:var(--bg);border-radius:8px;padding:6px 10px}
+html.plain .metrics b{font:600 12px/1.4 var(--fb);letter-spacing:.02em;color:var(--dim)}
+html.plain .metrics span{font:500 16px var(--fm);font-variant-numeric:tabular-nums}html.plain .metrics small{font-size:13px;color:var(--dim)}
+html.plain .note,html.plain footer{font-size:13px;color:var(--dim)}
+html.plain .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px;font:14px/1.4 var(--fb);color:var(--dim)}
+html.plain .card:hover{border-color:var(--ink)}
+html.plain .card canvas{image-rendering:auto;background:var(--panel)}
+html.plain .card b{font:700 16px/1.3 var(--fd);color:var(--ink);text-transform:none}
+html.plain .bar .t{background:var(--band-a);border-radius:4px;overflow:hidden}html.plain .bar .c{background:repeating-linear-gradient(90deg,var(--cv-axis) 0 4px,var(--band-a) 4px 8px)}
+html.plain .legend span:nth-child(1) i{background:var(--cv-r)!important}html.plain .legend span:nth-child(2) i{background:var(--cv-b)!important}
+html.plain .legend span:nth-child(3) i{background:var(--cv-n)!important}html.plain .legend span:nth-child(4) i{background:var(--cv-p)!important}
+html.plain .stack tr{border-bottom-color:var(--line)}
+html.plain footer a,html.plain .beyond a{color:var(--ideal)}
+@media(max-width:640px){html.plain .console{padding:10px}html.plain .pad{display:flex;flex-direction:column;align-items:stretch;gap:10px}html.plain .mid,html.plain .ab{justify-content:flex-start}html.plain h1{font-size:26px}}
+
 @media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid #303050}.stack td{display:flow-root;border:0;padding:2px 0;padding-inline-start:7.5em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--dim)}body{font-size:20px}.pad{grid-template-columns:1fr 1fr}.mid{grid-column:1/3;order:3}.ab{justify-content:flex-end}
 .lv{font-size:9px;padding:8px}.bar{grid-template-columns:6.5em minmax(0,1fr) 3.6em}table{font-size:17px}}
 @media(prefers-reduced-motion:reduce){.screen.crt::after{display:none}}
 .stack td{white-space:normal}#ctab th,#ctab td{text-align:left}
 </style>
+<script>try{const q=new URLSearchParams(location.search).get("style");const v=q||localStorage.getItem("cq-style");if(v==="plain"||v==="standard")document.documentElement.classList.add("plain")}catch(e){}</script>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <script>if (window.parent !== window) document.documentElement.classList.add("tq");</script>
-<style>.tq nav[aria-label="Site"]{display:none!important}.tq header.band{padding-top:10px}</style>
+<style>.tq nav[aria-label="Site"] a{display:none!important}.tq header.band{padding-top:10px}</style>
 </head>
 <body>
 <header class="band"><div class="wrap">
-  <nav class="site" aria-label="Site"><a href="./">← Exam prep</a><a href="otto-diesel.html">Otto and Diesel with real-engine models →</a></nav>
-  <h1>THERMO CYCLE QUEST</h1>
+  <nav class="site" aria-label="Site"><a href="../">← Thermo Quest</a><a href="otto-diesel.html">Otto and Diesel with real-engine models →</a><button class="stylebtn" id="stylebtn" type="button" aria-pressed="false">STANDARD PAGE</button></nav>
+  <h1 id="ttl">THERMO CYCLE QUEST</h1>
   <p>Every power cycle in ENGR&amp;224, in motion. Each device runs in step with its state point on the P-v and T-s diagrams. Pick a world, or press COMPARE to see them all at once. World 4-0 shows why nobody builds a Carnot cycle with steam.</p>
 </div></header>
 
@@ -185,9 +254,15 @@ let tracks = null, Wtot = 1;
 // ---------------------------------------------------------------- pixel drawing
 const cv = $("scr"), g = cv.getContext("2d");
 const W = 384, H = 216;
-function rect(x, y, w, h, c) { g.fillStyle = c; g.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h)); }
+// Standard view: PL holds the canvas palette read from the --cv-* CSS colors (null = retro); S is canvas pixels per game pixel.
+let PL = null, S = 1, PORT = false, CW = W, CH = H;   // PORT: phone layout in the standard view (device, then P-v, then T-s, stacked)
+function col(c) { return PL && typeof c === "string" ? (PL[c.toUpperCase()] || c) : c; }
+const FB = '"IBM Plex Sans", "Segoe UI", Arial, sans-serif', FD = '"IBM Plex Sans Condensed", "Arial Narrow", Arial, sans-serif', FM = '"IBM Plex Mono", ui-monospace, Menlo, monospace';
+function rect(x, y, w, h, c) { g.fillStyle = col(c); if (PL) g.fillRect(x, y, w, h); else g.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h)); }
 function line(x0, y0, x1, y1, c, dash, ctx) {
-  ctx = ctx || g; x0 = Math.round(x0); y0 = Math.round(y0); x1 = Math.round(x1); y1 = Math.round(y1);
+  ctx = ctx || g;
+  if (PL) { ctx.strokeStyle = col(c); ctx.lineWidth = 0.7; ctx.lineCap = "round"; ctx.setLineDash(dash ? [2, 2] : []); ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke(); ctx.setLineDash([]); return; }
+  x0 = Math.round(x0); y0 = Math.round(y0); x1 = Math.round(x1); y1 = Math.round(y1);
   const dx = Math.abs(x1 - x0), sx = x0 < x1 ? 1 : -1, dy = -Math.abs(y1 - y0), sy = y0 < y1 ? 1 : -1;
   let e = dx + dy, i = 0; ctx.fillStyle = c;
   for (let n = 0; n < 2000; n++) {
@@ -196,21 +271,39 @@ function line(x0, y0, x1, y1, c, dash, ctx) {
     const e2 = 2 * e; if (e2 >= dy) { e += dy; x0 += sx; } if (e2 <= dx) { e += dx; y0 += sy; }
   }
 }
-function poly(p, c, dash, ctx) { for (let i = 1; i < p.length; i++) line(p[i - 1][0], p[i - 1][1], p[i][0], p[i][1], c, dash, ctx); }
-function txt(s, x, y, c, ctx) { ctx = ctx || g; ctx.fillStyle = c; ctx.font = '8px "Press Start 2P", monospace'; ctx.textBaseline = "top"; ctx.fillText(s, Math.round(x), Math.round(y)); }
+function poly(p, c, dash, ctx) {
+  if (PL) { ctx = ctx || g; if (p.length < 2) return; ctx.strokeStyle = col(c); ctx.lineWidth = 0.7; ctx.lineJoin = ctx.lineCap = "round"; ctx.setLineDash(dash ? [2, 2] : []);
+    ctx.beginPath(); ctx.moveTo(p[0][0], p[0][1]); for (let i = 1; i < p.length; i++) ctx.lineTo(p[i][0], p[i][1]); ctx.stroke(); ctx.setLineDash([]); return; }
+  for (let i = 1; i < p.length; i++) line(p[i - 1][0], p[i - 1][1], p[i][0], p[i][1], c, dash, ctx); }
+function txt(s, x, y, c, ctx) { ctx = ctx || g;
+  if (PL) { ctx.fillStyle = col(c); ctx.font = "600 " + (PORT && ctx === g ? 6.4 : 5) + "px " + FB; ctx.textAlign = "left"; ctx.textBaseline = "top"; ctx.fillText(s, x, y + 1); return; }
+  ctx.fillStyle = c; ctx.font = '8px "Press Start 2P", monospace'; ctx.textBaseline = "top"; ctx.fillText(s, Math.round(x), Math.round(y)); }
 const F3 = {"0":"111101101101111","1":"010110010010111","2":"111001111100111","3":"111001111001111","4":"101101111001001","5":"111100111001111",
   "6":"111100111101111","7":"111001001001001","8":"111101111101111","9":"111101111001111","a":"000011101101011","x":"000101010101101",
   "s":"000011110011110","v":"000101101101010","P":"110101110100100","T":"111010010010010","-":"000000111000000","%":"101001010100101",".":"000000000000010"};
-function t3(s, x, y, c, ctx) { ctx = ctx || g; ctx.fillStyle = c; for (const ch of String(s)) { const m = F3[ch]; if (m) for (let i = 0; i < 15; i++) if (m[i] === "1") ctx.fillRect(Math.round(x) + i % 3, Math.round(y) + ((i / 3) | 0), 1, 1); x += 4; } }
-function sprite(rows, x, y, flip) { for (let j = 0; j < rows.length; j++) for (let i = 0; i < rows[j].length; i++) { const ch = rows[j][flip ? rows[j].length - 1 - i : i]; if (ch !== ".") rect(x + i, y + j, 1, 1, C[ch]); } }
+function t3(s, x, y, c, ctx) { ctx = ctx || g;
+  if (PL) { ctx.fillStyle = col(c); ctx.font = "700 " + (PORT && ctx === g ? 6.4 : 5) + "px " + FD; ctx.textAlign = "left"; ctx.textBaseline = "top"; ctx.fillText(String(s), x, y - 0.5); return; }
+  ctx.fillStyle = c; for (const ch of String(s)) { const m = F3[ch]; if (m) for (let i = 0; i < 15; i++) if (m[i] === "1") ctx.fillRect(Math.round(x) + i % 3, Math.round(y) + ((i / 3) | 0), 1, 1); x += 4; } }
+function sprite(rows, x, y, flip) {
+  if (PL) { if (rows === BUN) return; const cx = x + rows[0].length / 2, cy = y + rows.length / 2; g.strokeStyle = col(C.Y); g.lineWidth = 0.6; g.lineCap = "round"; g.beginPath();
+    for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4, r0 = 1.2, r1 = k % 2 ? 2.4 : 3.6; g.moveTo(cx + Math.cos(a) * r0, cy + Math.sin(a) * r0); g.lineTo(cx + Math.cos(a) * r1, cy + Math.sin(a) * r1); }
+    g.stroke(); g.fillStyle = col(C.y); g.beginPath(); g.arc(cx, cy, 1.1, 0, 7); g.fill(); return; }
+  for (let j = 0; j < rows.length; j++) for (let i = 0; i < rows[j].length; i++) { const ch = rows[j][flip ? rows[j].length - 1 - i : i]; if (ch !== ".") rect(x + i, y + j, 1, 1, C[ch]); } }
 const BUN = ["....WW..WW....", "....Wk..Wk....", "....Wk..Wk....", "...BWBWBWBW...", "..BWBWBWBWBW..", "...WWWWWWWW...",
   "...WKWWWWKW...", "...WWWkkWWW...", "....WWWWWW....", "...rrrrrrrr...", "..WWWWWWWWWW..", "..WWWWWWWWWW..", "..WW.WWWW.WW..",
   "...WW....WW...", "..GGG....GGG.."];
-function bunny(x, y, hop) { sprite(BUN, x, y - (hop ? 2 : 0)); }
+function bunny(x, y, hop) { if (PL) return; sprite(BUN, x, y - (hop ? 2 : 0)); }
 function tcol(T) { return T < 330 ? C.B : T < 500 ? C.S : T < 750 ? C.p : T < 1000 ? C.k : T < 1300 ? C.r : T < 1800 ? C.O : T < 2300 ? C.Y : C.y; }
-function dither(x, y, w, h, c1, c2) { rect(x, y, w, h, c1); g.fillStyle = c2; for (let j = 0; j < h; j++) for (let i = (j & 1); i < w; i += 2) g.fillRect(Math.round(x) + i, Math.round(y) + j, 1, 1); }
-function flame(x, y, w, t, big) { for (let i = 0; i < w; i += 2) { const hh = (big ? 6 : 3) + ((Math.sin(t * 13 + i * 1.7) + 1) * (big ? 3 : 1.5)); rect(x + i, y - hh, 2, hh, C.r); rect(x + i, y - hh * 0.6, 2, hh * 0.6, C.O); rect(x + i, y - hh * 0.25, 2, hh * 0.25, C.Y); } }
-function heatArrow(x, y, dir, c, t) { const o = Math.round((t * 8) % 6); const d = {l: [-1, 0], r: [1, 0], u: [0, -1], dn: [0, 1]}[dir]; for (let k = 0; k < 3; k++) { const px = x + d[0] * (o + k * 4), py = y + d[1] * (o + k * 4); rect(px - 1, py - 1, 3, 3, c); } }
+function dither(x, y, w, h, c1, c2) { if (PL) { g.globalAlpha = 0.5; rect(x, y, w, h, c1); g.globalAlpha = 1; return; } rect(x, y, w, h, c1); g.fillStyle = c2; for (let j = 0; j < h; j++) for (let i = (j & 1); i < w; i += 2) g.fillRect(Math.round(x) + i, Math.round(y) + j, 1, 1); }
+function flame(x, y, w, t, big) {
+  if (PL) { const tongue = (i, hh, c) => { g.fillStyle = col(c); g.beginPath(); g.moveTo(x + i - 0.6, y); g.quadraticCurveTo(x + i + 0.2, y - hh * 0.7, x + i + 1, y - hh); g.quadraticCurveTo(x + i + 2, y - hh * 0.5, x + i + 2.6, y); g.closePath(); g.fill(); };
+    for (let i = 0; i < w; i += 2) { const hh = (big ? 6 : 3) + ((Math.sin(t * 13 + i * 1.7) + 1) * (big ? 3 : 1.5)); tongue(i, hh, C.r); tongue(i + 0.4, hh * 0.62, C.O); tongue(i + 0.7, hh * 0.3, C.Y); } return; }
+  for (let i = 0; i < w; i += 2) { const hh = (big ? 6 : 3) + ((Math.sin(t * 13 + i * 1.7) + 1) * (big ? 3 : 1.5)); rect(x + i, y - hh, 2, hh, C.r); rect(x + i, y - hh * 0.6, 2, hh * 0.6, C.O); rect(x + i, y - hh * 0.25, 2, hh * 0.25, C.Y); } }
+function heatArrow(x, y, dir, c, t) {
+  if (PL) { const o = (t * 8) % 6, d = {l: [-1, 0], r: [1, 0], u: [0, -1], dn: [0, 1]}[dir]; g.fillStyle = col(c);
+    for (let k = 0; k < 3; k++) { const px = x + d[0] * (o + k * 4), py = y + d[1] * (o + k * 4); g.beginPath(); g.moveTo(px + d[0] * 1.8, py + d[1] * 1.8);
+      g.lineTo(px - d[0] * 1.2 - d[1] * 1.6, py - d[1] * 1.2 + d[0] * 1.6); g.lineTo(px - d[0] * 1.2 + d[1] * 1.6, py - d[1] * 1.2 - d[0] * 1.6); g.closePath(); g.fill(); } return; }
+  const o = Math.round((t * 8) % 6); const d = {l: [-1, 0], r: [1, 0], u: [0, -1], dn: [0, 1]}[dir]; for (let k = 0; k < 3; k++) { const px = x + d[0] * (o + k * 4), py = y + d[1] * (o + k * 4); rect(px - 1, py - 1, 3, 3, c); } }
 
 // ---------------------------------------------------------------- cycle math
 function setup() {
@@ -298,6 +391,8 @@ function drawFlow(t, i, f) {
 
 // ---------------------------------------------------------------- scenes
 function trapezoid(x0, x1, yc, h0, h1, fill, edge) {
+  if (PL) { g.beginPath(); g.moveTo(x0, yc - h0 / 2); g.lineTo(x1, yc - h1 / 2); g.lineTo(x1, yc + h1 / 2); g.lineTo(x0, yc + h0 / 2); g.closePath();
+    g.fillStyle = col(fill); g.fill(); g.strokeStyle = col(edge); g.lineWidth = 0.7; g.lineJoin = "round"; g.stroke(); return; }
   for (let x = x0; x <= x1; x++) { const h = h0 + (h1 - h0) * (x - x0) / (x1 - x0); rect(x, yc - h / 2, 1, h, fill); rect(x, yc - h / 2, 1, 1, edge); rect(x, yc + h / 2, 1, 1, edge); }
   line(x0, yc - h0 / 2, x0, yc + h0 / 2, edge); line(x1, yc - h1 / 2, x1, yc + h1 / 2, edge);
 }
@@ -332,10 +427,10 @@ function sceneLoop(t, i, f) { // Ericsson and Brayton
 
 function sceneJet(t, i, f) {
   rect(0, 14, 236, 172, "#1C3C8C");
-  for (let k = 0; k < 6; k++) { const cx = ((k * 61 - t * 40) % 300 + 300) % 300 - 40, cy = 26 + (k * 37) % 140; rect(cx, cy, 22, 5, C.S); rect(cx + 4, cy - 3, 12, 3, C.S); }
+  for (let k = 0; k < 6; k++) { const cx = ((k * 61 - t * 40) % 300 + 300) % 300 - 40, cy = 26 + (k * 37) % 140; const cl = PL ? PL.cloud : C.S; rect(cx, cy, 22, 5, cl); rect(cx + 4, cy - 3, 12, 3, cl); }
   const top = [[8, 82], [44, 74], [96, 70], [136, 74], [164, 74], [196, 77], [226, 84]];
   const ac = cyc.procs[i].dev;
-  for (let k = 1; k < top.length; k++) for (let x = top[k - 1][0]; x <= top[k][0]; x++) { const yy = top[k - 1][1] + (top[k][1] - top[k - 1][1]) * (x - top[k - 1][0]) / (top[k][0] - top[k - 1][0]); rect(x, yy, 1, 2 * (100 - yy), C.G); }
+  for (let k = 1; k < top.length; k++) for (let x = top[k - 1][0]; x <= top[k][0]; x++) { const yy = top[k - 1][1] + (top[k][1] - top[k - 1][1]) * (x - top[k - 1][0]) / (top[k][0] - top[k - 1][0]); rect(x, yy, 1, 2 * (100 - yy), PL ? C.D : C.G); }
   poly(top, C.W); poly(top.map(p => [p[0], 200 - p[1]]), C.W);
   [[44, 96, "compressor"], [136, 164, "turbine"]].forEach(([a, b, d]) => { for (let x = a + 3; x < b - 2; x += 4) line(x, 84, x, 116, ac === d ? C.D : "#9C9C9C"); });
   rect(96, 88, 40, 24, C.e); flame(100, 110, 32, t, ac === "burner");
@@ -361,7 +456,7 @@ function sceneRankine(t, i, f) {
     rect(18 + sh, 106, 24, 28, ac === "wet compressor" ? C.D : C.d); line(18 + sh, 106, 42 + sh, 106, C.G); line(18 + sh, 134, 42 + sh, 134, C.G);
     lab("COMP?", 44, 112, ac === "wet compressor" ? C.r : C.G);
     if (ac === "wet compressor" && blink) { lab("CLANK!", 44, 123, C.Y); lab("WET MIX!", 44, 133, C.b); } }
-  else { g.fillStyle = ac === "pump" ? C.D : C.d; g.beginPath(); g.arc(30, 120, 11, 0, 7); g.fill(); line(19, 120, 41, 120, C.G); lab("PUMP", 40, 116, C.G); }
+  else { g.fillStyle = col(ac === "pump" ? C.D : C.d); g.beginPath(); g.arc(30, 120, 11, 0, 7); g.fill(); line(19, 120, 41, 120, C.G); lab("PUMP", 40, 116, C.G); }
   // turbine and generator
   for (let y = 72; y <= 132; y++) { const hw = 8 + (y - 72) * 10 / 60; rect(190 - hw, y, 2 * hw, 1, ac === "turbine" ? C.D : C.d); }
   blades(176, 204, 102, 50, 50, t, playing); line(204, 102, 212, 102, C.D); rect(212, 92, 22, 20, C.e); line(212, 92, 234, 92, C.G); line(212, 112, 234, 112, C.G);
@@ -374,9 +469,9 @@ function sceneRankine(t, i, f) {
   if (cv && ac === "partial condense" && blink) lab("STOP AT X=0.28?", 52, 132, C.Y);
   if (cv && ac === "boil" && blink) lab("TH = BOILING T", 64, 74, C.O);
   // the engineer shovels coal during 2-3
-  rect(36, 80, 10, 4, C.K); rect(38, 78, 6, 2, C.d);
-  const shovel = ac === "boiler" && playing ? (t * 4 | 0) % 2 : 0;
-  bunny(44, 70, shovel); line(56, 80, 62 + shovel * 2, 70 - shovel * 4, C.T);
+  if (!PL) { rect(36, 80, 10, 4, C.K); rect(38, 78, 6, 2, C.d);
+    const shovel = ac === "boiler" && playing ? (t * 4 | 0) % 2 : 0;
+    bunny(44, 70, shovel); line(56, 80, 62 + shovel * 2, 70 - shovel * 4, C.T); }
   drawFlow(t, i, f);
 }
 
@@ -419,7 +514,7 @@ function scenePiston(t, i, f) {
   dither(x0, top, w, h, tcol(pt[2]), C.K);
   rect(x0, top + h, w, 16, C.G); line(x0, top + h, x0 + w, top + h, C.W); rect(x0, top + h + 5, w, 1, C.D);
   const pin = [cx, top + h + 8], crank = [cx + R * Math.sin(th), cy - R * Math.cos(th)];
-  g.fillStyle = C.d; g.beginPath(); g.arc(cx, cy, R + 3, 0, 7); g.fill(); rect(cx - 2, cy - 2, 4, 4, C.G);
+  g.fillStyle = col(C.d); g.beginPath(); g.arc(cx, cy, R + 3, 0, 7); g.fill(); rect(cx - 2, cy - 2, 4, 4, C.G);
   for (let k = -1; k <= 1; k++) line(pin[0] + k, pin[1], crank[0] + k, crank[1], C.G); rect(crank[0] - 2, crank[1] - 2, 5, 5, C.W);
   // spark plug, injector, effects
   rect(cx - 2, top - 14, 4, 8, C.W); rect(cx - 4, top - 18, 8, 4, C.G);
@@ -437,6 +532,7 @@ function scenePiston(t, i, f) {
 
 // ---------------------------------------------------------------- diagrams
 function plot(ctx, box, kind, c, i, f, opt) {
+  if (PL) return plotStd(ctx, box, kind, c, i, f, opt);
   const [X, Y, Wd, Ht] = box, r = c._rng, lg = kind === "Pv" && (opt.log);
   const xr = kind === "Pv" ? (lg ? r.vlog : r.v) : r.s, yr = kind === "Pv" ? (lg ? r.Plog : r.P) : r.T;
   const mx = val => X + 8 + (lg ? Math.log(val / xr[0]) / Math.log(xr[1] / xr[0]) : (val - xr[0]) / (xr[1] - xr[0])) * (Wd - 12);
@@ -453,6 +549,50 @@ function plot(ctx, box, kind, c, i, f, opt) {
   const [x, y] = P2(ptAt(c, i, f)); ctx.fillStyle = C.K; ctx.fillRect(Math.round(x) - 3, Math.round(y) - 3, 7, 7); ctx.fillStyle = C.W; ctx.fillRect(Math.round(x) - 2, Math.round(y) - 2, 5, 5); ctx.fillStyle = HC[c.procs[i].heat]; ctx.fillRect(Math.round(x) - 1, Math.round(y) - 1, 3, 3);
 }
 
+
+// Standard-view diagram, in the Otto and Diesel page's style: grid, tick numbers, units, shaded loop, numbered states.
+function niceTicks(lo, hi, n) { const st0 = (hi - lo) / n, mag = Math.pow(10, Math.floor(Math.log10(st0))), r = st0 / mag, st = (r < 1.5 ? 1 : r < 3 ? 2 : r < 7 ? 5 : 10) * mag, out = [];
+  for (let v = Math.ceil(lo / st) * st; v <= hi + st * 1e-6; v += st) out.push(+v.toPrecision(10)); return out; }
+function decTicks(lo, hi) { const out = []; for (let e = Math.ceil(Math.log10(lo)); e <= Math.floor(Math.log10(hi)); e++) out.push(Math.pow(10, e)); return out; }
+function fmtTick(v) { const a = Math.abs(v); return a === 0 ? "0" : a >= 100 ? v.toFixed(0) : a >= 1 ? String(+v.toFixed(2)) : String(+v.toPrecision(2)); }
+function plotStd(ctx, box, kind, c, i, f, opt) {
+  const [X, Y, Wd, Ht] = box, r = c._rng, lg = kind === "Pv" && opt.log, z = opt.z || 1;
+  const xr = kind === "Pv" ? (lg ? r.vlog : r.v) : r.s, yr = kind === "Pv" ? (lg ? r.Plog : r.P) : r.T;
+  const L = X + 21 * z, R = X + Wd - 3 * z, Tp = Y + 4 * z, B = Y + Ht - 11 * z;
+  const fx = v => lg ? Math.log(v / xr[0]) / Math.log(xr[1] / xr[0]) : (v - xr[0]) / (xr[1] - xr[0]);
+  const fy = v => lg ? Math.log(v / yr[0]) / Math.log(yr[1] / yr[0]) : (v - yr[0]) / (yr[1] - yr[0]);
+  const mx = v => L + fx(v) * (R - L), my = v => B - fy(v) * (B - Tp);
+  const P2 = p => kind === "Pv" ? [mx(p[1]), my(p[0])] : [mx(p[3]), my(p[2])];
+  ctx.setLineDash([]); ctx.fillStyle = PL.panel; ctx.fillRect(X, Y, Wd, Ht);
+  const xt = lg ? decTicks(xr[0], xr[1]) : niceTicks(xr[0], xr[1], 4), yt = lg ? decTicks(yr[0], yr[1]) : niceTicks(yr[0], yr[1], 4);
+  ctx.lineWidth = 0.35; ctx.strokeStyle = PL.grid; ctx.font = "400 " + 3.6 * z + "px " + FM; ctx.fillStyle = PL.muted;
+  ctx.textAlign = "center"; ctx.textBaseline = "top";
+  xt.forEach(v => { const x = mx(v); if (x < L - 0.1 || x > R + 0.1) return; ctx.beginPath(); ctx.moveTo(x, Tp); ctx.lineTo(x, B); ctx.stroke(); ctx.fillText(fmtTick(v), x, B + 1.2 * z); });
+  ctx.textAlign = "right"; ctx.textBaseline = "middle";
+  yt.forEach(v => { const y = my(v); if (y < Tp - 0.1 || y > B + 0.1) return; ctx.beginPath(); ctx.moveTo(L, y); ctx.lineTo(R, y); ctx.stroke(); ctx.fillText(fmtTick(v), L - 1.2 * z, y); });
+  ctx.strokeStyle = PL.axis; ctx.lineWidth = 0.5; ctx.strokeRect(L, Tp, R - L, B - Tp);
+  ctx.fillStyle = PL.ink; ctx.font = "600 " + 3.8 * z + "px " + FB; ctx.textAlign = "center"; ctx.textBaseline = "top";
+  ctx.fillText(kind === "Pv" ? "Specific volume, v (m³/kg)" : "Entropy, s (kJ/kg·K)", (L + R) / 2, B + 5.6 * z);
+  ctx.save(); ctx.translate(X + 1.2 * z, (Tp + B) / 2); ctx.rotate(-Math.PI / 2); ctx.textBaseline = "top";
+  ctx.fillText(kind === "Pv" ? "Pressure, P (kPa)" : "Temperature, T (K)", 0, 0); ctx.restore();
+  if (lg && opt.label) { ctx.fillStyle = PL.muted; ctx.font = "600 " + 3.4 * z + "px " + FB; ctx.textAlign = "right"; ctx.textBaseline = "top"; ctx.fillText("LOG SCALES", R - 1.5 * z, Tp + 1.5 * z); }
+  ctx.save(); ctx.beginPath(); ctx.rect(L, Tp, R - L, B - Tp); ctx.clip();
+  if (c.dome) { const d = c.dome; const Lp = d.T.map((T, k) => kind === "Pv" ? [mx(d.vf[k]), my(d.P[k])] : [mx(d.sf[k]), my(T)]);
+    const Rp = d.T.map((T, k) => kind === "Pv" ? [mx(d.vg[k]), my(d.P[k])] : [mx(d.sg[k]), my(T)]); const dp = Lp.concat(Rp.reverse());
+    ctx.strokeStyle = PL.muted; ctx.lineWidth = 0.5 * z; ctx.setLineDash([1.6 * z, 1.2 * z]); ctx.beginPath(); dp.forEach((q, k) => k ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1])); ctx.stroke(); ctx.setLineDash([]); }
+  const all = c.procs.flatMap(p => p.pts.map(P2));
+  if (c.kind !== "jet") { ctx.fillStyle = PL.ideal; ctx.globalAlpha = 0.08; ctx.beginPath(); all.forEach((q, k) => k ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1])); ctx.closePath(); ctx.fill(); ctx.globalAlpha = 1; }
+  ctx.lineJoin = ctx.lineCap = "round";
+  c.procs.forEach((p, k) => { const q = p.pts.map(P2); ctx.strokeStyle = col(HC[p.heat]); ctx.lineWidth = (k === i ? 1.5 : 1.1) * z; ctx.setLineDash(c.kind === "jet" && k === 5 ? [2.2 * z, 1.8 * z] : []);
+    ctx.beginPath(); q.forEach((pt, j) => j ? ctx.lineTo(pt[0], pt[1]) : ctx.moveTo(pt[0], pt[1])); ctx.stroke(); });
+  ctx.setLineDash([]); ctx.restore();
+  if (opt.label) { ctx.font = "700 " + 4.6 * z + "px " + FD; ctx.textAlign = "left"; ctx.textBaseline = "bottom";
+    c.states.forEach(st => { const [x, y] = P2([st.P, st.v, st.T, st.s]); ctx.fillStyle = PL.ink; ctx.beginPath(); ctx.arc(x, y, 0.75 * z, 0, 7); ctx.fill();
+      ctx.fillStyle = PL.ideal; ctx.fillText(st.n, x + 1.6 * z, y - 0.8 * z); }); }
+  const [x, y] = P2(ptAt(c, i, f)); ctx.fillStyle = col(HC[c.procs[i].heat]); ctx.strokeStyle = PL.panel; ctx.lineWidth = 0.7 * z;
+  ctx.beginPath(); ctx.arc(x, y, 2 * z, 0, 7); ctx.fill(); ctx.stroke();
+}
+
 // ---------------------------------------------------------------- frame
 const SHORT = {"piston up": "COMPRESSION", spark: "SPARK! HEAT IN", spray: "FUEL SPRAY: HEAT IN", "piston down": "POWER STROKE", exhaust: "HEAT OUT",
   "cold piston in": "COMPRESS AT TL", "transfer to hot": "REGEN: TO HOT SIDE", "hot piston out": "EXPAND AT TH", "transfer to cold": "REGEN: TO COLD SIDE",
@@ -460,23 +600,51 @@ const SHORT = {"piston up": "COMPRESSION", spark: "SPARK! HEAT IN", spray: "FUEL
   burner: "BURNER: HEAT IN", nozzle: "NOZZLE: JET!", pump: "PUMP", boiler: "BOILER: HEAT IN", condenser: "CONDENSER: HEAT OUT",
   "wet compressor": "WET COMPRESSOR?!", boil: "BOIL AT TH: HEAT IN", "wet turbine": "WET TURBINE!", "partial condense": "CONDENSE... STOP?"};
 const CONST = {s: "S CONST", v: "V CONST", P: "P CONST", T: "T CONST"};
+const SHORTP = {"piston up": "Compression", spark: "Spark: heat in", spray: "Fuel spray: heat in", "piston down": "Power stroke", exhaust: "Heat out",
+  "cold piston in": "Compress at low T", "transfer to hot": "Regenerator: to the hot side", "hot piston out": "Expand at high T", "transfer to cold": "Regenerator: to the cold side",
+  compressor: "Compressor", regenerator: "Regenerator", turbine: "Turbine", combustor: "Combustor: heat in", diffuser: "Diffuser: ram compression",
+  burner: "Burner: heat in", nozzle: "Nozzle: the jet", pump: "Pump", boiler: "Boiler: heat in", condenser: "Condenser: heat out",
+  "wet compressor": "Compressor fed a wet mixture", boil: "Boil at high T: heat in", "wet turbine": "Wet turbine", "partial condense": "Condense part way"};
+const CONSTP = {s: "Isentropic (s = constant)", v: "Constant volume", P: "Constant pressure", T: "Isothermal (T = constant)"};
+// Layout: wide = device left, diagrams right, stage bar under both. PORT (phones) = one column of device, P-v, T-s, stage bar.
+const PLOTS = () => PORT ? [[2, 190, 236, 96, 1.6], [2, 288, 236, 96, 1.6]] : [[240, 14, 144, 86, 1], [240, 102, 144, 86, 1]];
+function chromeStd(i, f) {
+  const by = PORT ? 388 : 191, ty = PORT ? 405 : 208, k = PORT ? 1.3 : 1;
+  g.fillStyle = PL.panel; g.fillRect(0, 0, CW, 13); g.fillRect(0, by - 3, CW, CH - by + 3);
+  g.textBaseline = "middle"; g.textAlign = "left"; g.fillStyle = PL.ink; g.font = "700 " + 7.5 * k + "px " + FD;
+  const nm = cyc.name; g.fillText(nm, 3, 7.5); const wN = g.measureText(nm).width;
+  g.fillStyle = PL.muted; g.font = "600 " + 4 * k + "px " + FB; const wl = "WORLD " + cyc.world + (playing ? (speed !== 1 ? " · SPEED ×" + speed : "") : " · PAUSED"); g.fillText(wl, 3 + wN + 4, 8);
+  g.textAlign = "right"; g.fillStyle = PL.ink; g.font = "500 " + 5 * k + "px " + FM; g.fillText("η = " + cyc.m.eta.toFixed(1) + "%", CW - 4, 7.5);
+  g.strokeStyle = PL.line; g.lineWidth = 0.4; g.beginPath();
+  if (!PORT) { g.moveTo(238, 15); g.lineTo(238, 186); }
+  g.moveTo(0, by - 2.5); g.lineTo(CW, by - 2.5); g.stroke();
+  const n = cyc.procs.length, sw = 236 / n;
+  cyc.procs.forEach((p, k) => { const x = 2 + k * sw, on = k === i, hc = col(HC[p.heat]);
+    g.fillStyle = on ? hc : PL.bandA; g.globalAlpha = on ? 0.16 : 1; g.beginPath(); g.roundRect ? g.roundRect(x, by, sw - 3, 9, 1.5) : g.rect(x, by, sw - 3, 9); g.fill(); g.globalAlpha = 1;
+    if (on) { g.strokeStyle = hc; g.lineWidth = 0.6; g.stroke(); g.fillStyle = hc; g.fillRect(x + 1, by + 7.4, (sw - 5) * f, 0.9); }
+    g.fillStyle = on ? hc : PL.muted; g.font = "600 " + 4.2 * k + "px " + FB; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(p.a + " → " + p.b, x + (sw - 3) / 2, by + 4.2); });
+  g.textAlign = "left"; g.textBaseline = "middle"; g.fillStyle = col(HC[cyc.procs[i].heat]); g.font = "700 " + 6 * k + "px " + FD; g.fillText(SHORTP[cyc.procs[i].dev] || "", 3, ty);
+  g.fillStyle = PL.muted; g.font = "600 " + 4.4 * k + "px " + FB;
+  if (PORT) { g.textAlign = "right"; g.fillText(CONSTP[cyc.procs[i].kind] || "", CW - 3, ty); } else g.fillText(CONSTP[cyc.procs[i].kind] || "", 242, ty);
+}
 let t0 = performance.now(), T = 0;
 function frame(now) {
   const dt = Math.min(0.05, (now - t0) / 1000); t0 = now; T += dt;
   if (!$("play").hidden) {
     if (playing) u += dt * speed * 0.34;
     const [i, f] = at(u);
-    g.imageSmoothingEnabled = false; rect(0, 0, W, H, C.K);
+    g.setTransform(S, 0, 0, S, 0, 0); g.imageSmoothingEnabled = !PL ? false : true; rect(0, 0, CW, CH, C.K);
     rect(0, 14, 236, 174, "#04040C");
     ({piston: scenePiston, stirling: sceneStirling, ericsson: sceneLoop, flow: sceneLoop, jet: sceneJet, rankine: sceneRankine})[cyc.kind](T, i, f);
-    rect(0, 0, W, 13, C.K); txt("W" + cyc.world + " " + cyc.name.toUpperCase().replace(", 85% TURBINE", " REAL"), 2, 3, C.W);
+    if (PL) { const [a, b] = PLOTS(); plot(g, a.slice(0, 4), "Pv", cyc, i, f, {log: logPv, label: true, z: a[4]}); plot(g, b.slice(0, 4), "Ts", cyc, i, f, {label: true, z: b[4]}); chromeStd(i, f); }
+    else { rect(0, 0, W, 13, C.K); txt("W" + cyc.world + " " + cyc.name.toUpperCase().replace(", 85% TURBINE", " REAL"), 2, 3, C.W);
     txt("η " + cyc.m.eta.toFixed(1) + "%", 312, 3, C.Y);
     plot(g, [240, 14, 144, 86], "Pv", cyc, i, f, {log: logPv, label: true}); plot(g, [240, 102, 144, 86], "Ts", cyc, i, f, {label: true});
     // stage bar
     rect(0, 189, W, 27, C.K); const n = cyc.procs.length, sw = Math.floor(236 / n);
     cyc.procs.forEach((p, k) => { const x = 2 + k * sw; rect(x, 191, sw - 3, 9, k === i ? HC[p.heat] : C.e); t3(p.a + "-" + p.b, x + 3, 193, k === i ? C.K : C.D); if (k === i) rect(x, 199, Math.round((sw - 3) * f), 1, C.W); });
     txt(SHORT[cyc.procs[i].dev] || "", 2, 204, HC[cyc.procs[i].heat]); txt(CONST[cyc.procs[i].kind], 240, 204, C.G);
-    txt(playing ? (speed > 1 ? "x" + speed : "") : "PAUSE", 240, 192, C.G);
+    txt(playing ? (speed > 1 ? "x" + speed : "") : "PAUSE", 240, 192, C.G); }
     if (i !== lastStage) { lastStage = i; stageText(i); beep(i); }
   } else drawCards();
   requestAnimationFrame(frame);
@@ -489,7 +657,8 @@ function stageText(i) {
   $("dh").textContent = "STAGE " + p.a + "→" + p.b + " · " + p.title.toUpperCase();
   $("dt").textContent = p.text + (["flow", "jet", "rankine", "ericsson"].includes(cyc.kind) && i === 0 ? " Steady flow: every device runs at once; the white block follows one kilogram around." : "");
   $("de").textContent = p.eq;
-  $("dd").textContent = ({in: "HEAT IN", out: "HEAT OUT", none: "NO HEAT: WORK ONLY", regen: "REGENERATION: HEAT STAYS INSIDE"})[p.heat] + " · " + CONST[p.kind];
+  $("dd").textContent = PL ? ({in: "Heat in", out: "Heat out", none: "No heat: work only", regen: "Regeneration: heat stays inside"})[p.heat] + " · " + CONSTP[p.kind]
+    : ({in: "HEAT IN", out: "HEAT OUT", none: "NO HEAT: WORK ONLY", regen: "REGENERATION: HEAT STAYS INSIDE"})[p.heat] + " · " + CONST[p.kind];
   cv.setAttribute("aria-label", cyc.name + " cycle, stage " + p.a + " to " + p.b + ": " + p.title);
 }
 function renderStats() {
@@ -514,7 +683,7 @@ function renderBeyond() {
 }
 function renderLevels() {
   const cmp = !$("cmp").hidden;
-  $("levels").innerHTML = BASE.map((id, k) => { const c = byId[id]; return "<button class='lv' data-k='" + k + "' aria-pressed='" + (!cmp && k === lvl) + "'><b>" + esc(c.world) + "</b>" + esc(c.name.toUpperCase()) + "</button>"; }).join("") +
+  $("levels").innerHTML = BASE.map((id, k) => { const c = byId[id]; return "<button class='lv' data-k='" + k + "' aria-pressed='" + (!cmp && k === lvl) + "'><b>" + esc(c.world) + "</b>" + esc(c.name) + "</button>"; }).join("") +
     "<button class='lv cmp' id='cmpb' aria-pressed='" + cmp + "'><b>ALL</b>COMPARE</button>";
 }
 
@@ -522,7 +691,7 @@ function renderLevels() {
 let cards = [];
 function buildCompare() {
   const list = CMPL.map(id => byId[id]);
-  $("cards").innerHTML = list.map((c, k) => "<button class='card' data-k='" + BASE.indexOf(c.id) + "'><canvas width='160' height='100'></canvas><b>" + esc(c.world + " " + c.name.toUpperCase()) +
+  $("cards").innerHTML = list.map((c, k) => "<button class='card' data-k='" + BASE.indexOf(c.id) + "'><canvas width='160' height='100'></canvas><b>" + esc(c.world + " " + c.name) +
     "</b>η " + c.m.eta.toFixed(1) + "% · heat in at " + esc(c.heatin) + "</button>").join("");
   cards = [...$("cards").querySelectorAll("canvas")].map((el, k) => { const c = list[k]; const pts = c.procs.flatMap(p => p.pts), rk = c.kind === "rankine";
     c._rng = c._rng || {s: rk ? [0, 9.2] : [Math.min(...pts.map(p => p[3])) - 0.08, Math.max(...pts.map(p => p[3])) + 0.08], T: rk ? [273, 760] : [Math.min(...pts.map(p => p[2])) * 0.85, Math.max(...pts.map(p => p[2])) * 1.06]};
@@ -537,10 +706,11 @@ let cu = 0;
 function drawCards() {
   cu += 0.006;
   cards.forEach(o => { const c = o.c; let w = (cu * o.W) % o.W, i = 0; while (i < c.procs.length - 1 && w >= c.procs[i].w) { w -= c.procs[i].w; i++; }
-    plot(o.ctx, [0, 0, 160, 100], "Ts", c, i, Math.min(1, w / c.procs[i].w), {label: true}); });
+    const k = o.el.width / 160; o.ctx.setTransform(k, 0, 0, k, 0, 0);
+    plot(o.ctx, [0, 0, 160, 100], "Ts", c, i, Math.min(1, w / c.procs[i].w), {label: true, z: 1.7}); });
 }
 function showCompare(on) {
-  $("cmp").hidden = !on; $("play").hidden = on; renderLevels();
+  $("cmp").hidden = !on; $("play").hidden = on; renderLevels(); if (on) applyMode();
   history.replaceState(null, "", on ? "#compare" : "#" + BASE[lvl]);
 }
 
@@ -556,7 +726,29 @@ function beep(i) {
 // ---------------------------------------------------------------- controls
 function go(k) { lvl = (k + BASE.length) % BASE.length; alt = false; if (!$("cmp").hidden) showCompare(false); setup(); }
 function stage() { const [i] = at(u); let w = 0; for (let k = 0; k <= i; k++) w += cyc.procs[k].w; u = Math.floor(u / Wtot) * Wtot + w + 1e-6; }
-function setPlay(p) { playing = p; $("alab").textContent = p ? "PAUSE" : "PLAY"; }
+const PLAIN = () => document.documentElement.classList.contains("plain");
+const LAB = {ttl:["THERMO CYCLE QUEST", "Power cycles in motion"], sel:["SELECT", "Variant"], start:["START", "Restart"], log:["LOG P-v", "Log P-v"], snd:["SOUND", "Sound"],
+  bbtn:["B", "Next stage"], stylebtn:["STANDARD PAGE", "Retro style"], prev:["◀", "◀ Previous"], next:["▶", "Next ▶"], up:["▲", "Faster"], down:["▼", "Slower"]};
+function labels() { const k = PLAIN() ? 1 : 0; for (const id in LAB) $(id).textContent = LAB[id][k]; $("stylebtn").setAttribute("aria-pressed", k === 1);
+  $("abtn").textContent = k ? (playing ? "Pause" : "Play") : "A"; $("alab").textContent = k ? "" : (playing ? "PAUSE" : "PLAY"); $("bbtn").nextElementSibling.textContent = k ? "" : "STAGE"; }
+function setPlay(p) { playing = p; labels(); }
+function applyMode() {
+  if (PLAIN()) { const cs = getComputedStyle(document.documentElement), v = k => cs.getPropertyValue(k).trim(), m = {};
+    for (const k in C) m[C[k].toUpperCase()] = v("--cv-" + k) || C[k];
+    m["#04040C"] = v("--cv-bg"); m["#1C3C8C"] = v("--cv-sky"); m["#9C9C9C"] = v("--cv-d");
+    Object.assign(m, {panel: v("--panel"), ink: v("--ink"), muted: v("--dim"), line: v("--line"), bandA: v("--band-a"), ideal: v("--ideal"), grid: v("--cv-grid"), axis: v("--cv-axis"), cloud: v("--cv-cloud")});
+    PL = m; const box = $("screen").parentElement.clientWidth || 1000; PORT = box < 640; CW = PORT ? 240 : W; CH = PORT ? 412 : H;
+    const dpr = window.devicePixelRatio || 1; S = Math.max(2, Math.min(6, Math.ceil(box * dpr / CW)));
+    if (document.fonts && document.fonts.load) ["600 5px", "700 5px"].forEach(w => [FB, FD].forEach(fm => document.fonts.load(w + " " + fm).catch(() => {}))), document.fonts.load("400 5px " + FM).catch(() => {});
+  } else { PL = null; S = 1; PORT = false; CW = W; CH = H; }
+  if (cv.width !== CW * S || cv.height !== CH * S) { cv.width = CW * S; cv.height = CH * S; }
+  $("screen").style.aspectRatio = PL ? CW + " / " + CH : "";
+  cards.forEach(o => { const k = PL ? Math.max(2, Math.min(4, Math.ceil((o.el.clientWidth || 240) * (window.devicePixelRatio || 1) / 160))) : 1; if (o.el.width !== 160 * k) { o.el.width = 160 * k; o.el.height = 100 * k; } });
+  lastStage = -1;
+}
+let rz = 0; window.addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(applyMode, 150); });
+if (window.matchMedia) { const mq = matchMedia("(prefers-color-scheme: dark)"); (mq.addEventListener ? mq.addEventListener("change", applyMode) : mq.addListener && mq.addListener(applyMode)); }
+$("stylebtn").onclick = () => { const on = document.documentElement.classList.toggle("plain"); try { localStorage.setItem("cq-style", on ? "plain" : "retro"); } catch (e) {} labels(); applyMode(); };
 $("levels").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; if (b.id === "cmpb") showCompare(true); else go(+b.dataset.k); });
 $("cards").addEventListener("click", e => { const b = e.target.closest(".card"); if (b) { go(+b.dataset.k); window.scrollTo({top: 0}); } });
 $("prev").onclick = () => go(lvl - 1); $("next").onclick = () => go(lvl + 1);
@@ -577,7 +769,7 @@ window.addEventListener("hashchange", route);
 $("srcs").textContent = "";
 buildCompare();
 if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) setPlay(false);
-lvl = 0; route();
+labels(); applyMode(); lvl = 0; route();
 (document.fonts && document.fonts.load ? document.fonts.load('8px "Press Start 2P"') : Promise.resolve()).catch(() => {}).finally(() => requestAnimationFrame(frame));
 // ---- Thermo Quest bridge (only inside the game's iframe)
 if (window.parent !== window) {
@@ -605,6 +797,7 @@ if (window.parent !== window) {
     if (k >= 0) { go(k); if (ALT[BASE[k]] && ALT[BASE[k]] === d.id) { alt = true; setup(); } }
   });
 }
+
 }
 
 </script>
