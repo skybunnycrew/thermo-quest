@@ -45,18 +45,20 @@ const server = http.createServer((req, res) => {
   if (url === '/recordings/index.json') {
     let list = '[]';
     try { list = fs.readFileSync(path.join(REC_DIR, 'index.json'), 'utf8'); } catch (e) {}
-    res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+    res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', 'Access-Control-Allow-Origin': '*' });
     return res.end(list);
   }
   const rm = /^\/recordings\/([A-Za-z0-9_-]+\.(wav|jsonl))$/.exec(url);
-  if (rm) return sendFile(req, res, path.join(REC_DIR, rm[1]), rm[2] === 'wav' ? 'audio/wav' : 'application/x-ndjson');
+  if (rm) return sendFile(req, res, path.join(REC_DIR, rm[1]), rm[2] === 'wav' ? 'audio/wav' : 'application/x-ndjson', CORS);
   if (url === '/') url = '/Thermo Quest.dc.html';
   const file = path.resolve(ROOT, '.' + url), rel = path.relative(ROOT, file), parts = rel.split(path.sep);
   if (!rel || rel.startsWith('..') || path.isAbsolute(rel) || parts[0] === 'server' || parts.some((p) => p.startsWith('.'))) { res.writeHead(404); return res.end('Not found'); }
   sendFile(req, res, file, TYPES[path.extname(file).toLowerCase()] || 'application/octet-stream');
 });
+// Recordings may be read by a copy of the game hosted elsewhere (GitHub Pages); they were already public by URL.
+const CORS = { 'Access-Control-Allow-Origin': '*' };
 // Range requests let the replay player seek inside long lecture recordings.
-function sendFile(req, res, file, type) {
+function sendFile(req, res, file, type, extra) {
   fs.stat(file, (err, st) => {
     if (err || !st.isFile()) { res.writeHead(404); return res.end('Not found'); }
     const m = /bytes=(\d*)-(\d*)/.exec(req.headers.range || '');
@@ -64,10 +66,10 @@ function sendFile(req, res, file, type) {
       let a = m[1] ? parseInt(m[1], 10) : st.size - parseInt(m[2], 10), b = m[1] && m[2] ? parseInt(m[2], 10) : st.size - 1;
       a = Math.max(0, a); b = Math.min(b, st.size - 1);
       if (a > b) { res.writeHead(416, { 'Content-Range': 'bytes */' + st.size }); return res.end(); }
-      res.writeHead(206, { 'Content-Type': type, 'Content-Range': 'bytes ' + a + '-' + b + '/' + st.size, 'Content-Length': b - a + 1, 'Accept-Ranges': 'bytes' });
+      res.writeHead(206, { ...(extra || {}), 'Content-Type': type, 'Content-Range': 'bytes ' + a + '-' + b + '/' + st.size, 'Content-Length': b - a + 1, 'Accept-Ranges': 'bytes' });
       return fs.createReadStream(file, { start: a, end: b }).pipe(res);
     }
-    res.writeHead(200, { 'Content-Type': type, 'Content-Length': st.size, 'Accept-Ranges': 'bytes', 'Cache-Control': 'no-cache' });
+    res.writeHead(200, { ...(extra || {}), 'Content-Type': type, 'Content-Length': st.size, 'Accept-Ranges': 'bytes', 'Cache-Control': 'no-cache' });
     fs.createReadStream(file).pipe(res);
   });
 }

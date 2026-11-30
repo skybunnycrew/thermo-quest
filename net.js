@@ -21,7 +21,7 @@ export async function createNet(cfg, h) {
   if (cfg.RELAY_URL) {
     try { return await relayNet(cfg, room, id, h); }
     catch (e) {
-      const n = localNet(room, id, h);
+      const n = localNet(room, id, h); n.fallback = true;
       h.onStatus('error', 'Could not reach the class server (' + String(e && e.message || e) + '). Running in demo mode.');
       return n;
     }
@@ -29,7 +29,7 @@ export async function createNet(cfg, h) {
   if (cfg.SUPABASE_URL && cfg.SUPABASE_ANON_KEY) {
     try { return await supaNet(cfg, room, id, h); }
     catch (e) {
-      const n = localNet(room, id, h);
+      const n = localNet(room, id, h); n.fallback = true;
       h.onStatus('error', 'Could not reach Supabase (' + String(e && e.message || e) + '). Running in demo mode.');
       return n;
     }

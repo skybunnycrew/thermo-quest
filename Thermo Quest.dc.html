@@ -3856,7 +3856,8 @@ class Component extends DCLogic {
     return st;
   }
   netTick() {
-    if (this.net && this.net.mode === 'local') this.botTick();
+    // Demo classmates only when no class server is set up at all, never when a configured server is down.
+    if (this.net && this.net.mode === 'local' && !this.net.fallback) this.botTick();
     this.bdMiniTick();
     this.vcTick();
     if (!this.net || this.t % 15) return;
@@ -3979,6 +3980,12 @@ class Component extends DCLogic {
     const p = this.peers[id]; this.pushChat(this.sysLine((on ? 'Muted ' : 'Unmuted ') + (p ? p.name : id) + '.'));
     if (this.net) this.net.send('mute', { target: id, on: on });
   };
+  // Lecture replays live on the class server. When the game is hosted elsewhere (GitHub Pages), fetch them from the relay's host.
+  recBase() {
+    const u = String((this.cfg && this.cfg.RELAY_URL) || '');
+    const m = /^wss?:\/\/([^\/]+)/i.exec(u);
+    return m ? (u.slice(0, 4).toLowerCase() === 'wss:' ? 'https://' : 'http://') + m[1] + '/' : '';
+  }
   toggleSetup = () => this.setState({ setupOpen: !this.state.setupOpen });
   copySql = () => { const el = this.sqlRef.current; if (el && navigator.clipboard) navigator.clipboard.writeText(el.textContent).then(() => this.pushChat(this.sysLine('SQL copied. Paste it into the Supabase SQL editor.'))).catch(() => {}); };
 
@@ -4548,7 +4555,7 @@ class Component extends DCLogic {
   // ---- Replays of recorded lectures (served by your own server) ----
   rpOpenList = () => {
     this.setState({ rpOpen: true, rpErr: '' });
-    fetch('recordings/index.json', { cache: 'no-store' }).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    fetch(this.recBase() + 'recordings/index.json', { cache: 'no-store' }).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then((list) => this.setState({ rpList: Array.isArray(list) ? list : [], rpErr: list && list.length ? '' : 'No recordings yet. Every lecture you take live is recorded automatically.' }))
       .catch(() => this.setState({ rpList: [], rpErr: 'Recordings live on your own class server (SERVER-SETUP.md). None found here.' }));
   };
@@ -4556,12 +4563,12 @@ class Component extends DCLogic {
   rpFresh() { return { ses: 'replay', live: false, pages: [{ id: 'p0', kind: 'blank' }], cur: 0, tcur: 0, ink: {}, imgs: this.rp.imgs, urls: {}, undo: [], act: {}, laser: null, synced: {} }; }
   rpStart = (id) => () => {
     this.setState({ rpErr: 'Loading lecture\u2026' });
-    fetch('recordings/' + id + '.jsonl').then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); }).then((txt) => {
+    fetch(this.recBase() + 'recordings/' + id + '.jsonl').then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); }).then((txt) => {
       const evs = [];
       txt.split('\n').forEach((ln) => { if (!ln) return; try { evs.push(JSON.parse(ln)); } catch (e) {} });
       if (this.rp) this.rpExit();
       this.bdSaved = this.bd;
-      this.rp = { id: id, evs: evs, idx: 0, t: 0, imgs: {}, dur: evs.length ? evs[evs.length - 1].t / 1000 : 0, audio: new Audio('recordings/' + id + '.wav') };
+      this.rp = { id: id, evs: evs, idx: 0, t: 0, imgs: {}, dur: evs.length ? evs[evs.length - 1].t / 1000 : 0, audio: new Audio(this.recBase() + 'recordings/' + id + '.wav') };
       this.bd = this.rp.b = this.rpFresh();
       this.rp.audio.play().catch(() => {});
       this.bdTouch();
