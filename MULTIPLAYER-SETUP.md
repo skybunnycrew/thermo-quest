@@ -10,7 +10,7 @@ Without a class server the game runs in **demo mode**: two demo classmates wande
 2. **New project**: name it `thermo-quest`, set any database password (not needed by the game), pick the region nearest your school, **Create**. Wait about a minute.
 3. Left sidebar, **Project Settings** (gear icon).
    - **Data API** shows the **Project URL** (looks like `https://abcdefgh.supabase.co`).
-   - **API Keys** shows the key. Copy the one labelled **publishable** (or the legacy **anon public** key; either works). Never use the service_role / secret key.
+   - **API Keys** shows the key. Copy the one labeled **publishable** (or the legacy **anon public** key; either works). Never use the service_role / secret key.
 4. Open `multiplayer-config.js` in any text editor and paste both values between the quotes:
 
    ```js
