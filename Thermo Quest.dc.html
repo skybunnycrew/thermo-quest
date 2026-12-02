@@ -163,7 +163,7 @@
                 <button type="button" onClick="{{ row.onPrev }}" aria-label="Previous {{ row.label }}" style="font-family: 'Press Start 2P', monospace; font-size: 9px; padding: 6px 9px; color: #f4ecd8; background: #2a2140; border: 3px solid #4a3d6b; cursor: pointer;" style-hover="background: #3a2f5a;">&#9664;</button>
                 <div style="flex: 1; display: flex; flex-wrap: wrap; gap: 4px;">
                   <sc-for list="{{ row.swatches }}" as="sw" hint-placeholder-count="8">
-                    <button type="button" onClick="{{ sw.onPick }}" aria-label="{{ sw.aria }}" aria-pressed="{{ sw.pressed }}" style="width: 24px; height: 24px; cursor: pointer; background: {{ sw.col }}; border: 3px solid {{ sw.br }}; padding: 0;"></button>
+                    <button type="button" onClick="{{ sw.onPick }}" aria-label="{{ sw.aria }}" aria-pressed="{{ sw.pressed }}" sc-camel-tab-index="-1" style="width: 24px; height: 24px; cursor: pointer; background: {{ sw.col }}; border: 3px solid {{ sw.br }}; padding: 0;"></button>
                   </sc-for>
                 </div>
                 <button type="button" onClick="{{ row.onNext }}" aria-label="Next {{ row.label }}" style="font-family: 'Press Start 2P', monospace; font-size: 9px; padding: 6px 9px; color: #f4ecd8; background: #2a2140; border: 3px solid #4a3d6b; cursor: pointer;" style-hover="background: #3a2f5a;">&#9654;</button>
