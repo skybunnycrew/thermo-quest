@@ -37,6 +37,8 @@
 html, body { margin: 0; }
 body { background: var(--bg); color: var(--ink); font: 15px/1.5 var(--font-body); }
 .wrap { max-width: 1180px; margin: 0 auto; padding: 20px 20px 40px; display: grid; gap: 16px; }
+.wrap > * { min-width: 0; }
+@media (max-width: 400px) { .wrap { padding: 12px 10px 32px; } }
 h1 { font: 700 30px/1.15 var(--font-display); margin: 0; text-wrap: balance; letter-spacing: 0.2px; }
 h2 { font: 700 18px/1.2 var(--font-display); margin: 0 0 8px; text-wrap: balance; }
 .lede { margin: 6px 0 0; color: var(--muted); max-width: 72ch; }
@@ -48,14 +50,14 @@ h2 { font: 700 18px/1.2 var(--font-display); margin: 0 0 8px; text-wrap: balance
 .seg button { font: 600 14px var(--font-body); color: var(--ink); background: var(--panel); border: 0; padding: 7px 14px; cursor: pointer; }
 .seg button + button { border-left: 1px solid var(--line); }
 .seg button[aria-pressed="true"] { background: var(--ink); color: var(--panel); }
-#gModel button[data-v="ideal"][aria-pressed="true"] { background: var(--ideal); color: #fff; }
-#gModel button[data-v="real"][aria-pressed="true"] { background: var(--real); color: #fff; }
+#gModel button[data-v="ideal"][aria-pressed="true"] { background: var(--ideal); color: var(--panel); }
+#gModel button[data-v="real"][aria-pressed="true"] { background: var(--real); color: var(--panel); }
 .checks { display: flex; flex-direction: column; gap: 4px; font-size: 14px; }
 .checks label { display: flex; gap: 6px; align-items: center; cursor: pointer; }
 .transport { display: flex; gap: 8px; align-items: center; margin-left: auto; flex-wrap: wrap; }
 .btn { font: 600 14px var(--font-body); padding: 7px 14px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; }
 .btn.primary { background: var(--ink); color: var(--panel); min-width: 74px; }
-select { font: 14px var(--font-body); padding: 6px 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); }
+select { font: 14px var(--font-body); padding: 6px 8px; border-radius: 8px; border: 1px solid var(--muted); background: var(--panel); color: var(--ink); }
 button:focus-visible, select:focus-visible, input:focus-visible, canvas:focus-visible { outline: 3px solid var(--fire); outline-offset: 2px; }
 .stage { display: grid; grid-template-columns: minmax(260px, 420px) minmax(0, 1fr); gap: 16px; align-items: start; }
 .stage canvas { width: 100%; display: block; }

@@ -67,7 +67,7 @@ window.THERMO = (function () {
   });
 
   // Generalized compressibility from Redlich-Kwong in reduced form. Newton on
-  // Z^3 - Z^2 + (A - B - B^2) Z - A B = 0, started from the vapour root.
+  // Z^3 - Z^2 + (A - B - B^2) Z - A B = 0, started from the vapor root.
   function zRK(Tr, Pr) {
     if (Tr <= 0 || Pr < 0) return NaN;
     var A = 0.42748 * Pr / Math.pow(Tr, 2.5), B = 0.08664 * Pr / Tr;
@@ -100,7 +100,7 @@ window.THERMO = (function () {
 
   // Table A-6, superheated water: one block per pressure. Rows are
   // [T C, v m3/kg, u kJ/kg, h kJ/kg, s kJ/kg.K], first row the saturated
-  // vapour state at that pressure. A working excerpt, not the whole table.
+  // vapor state at that pressure. A working excerpt, not the whole table.
   var SUP = [
     { P: 10, Tsat: 45.81, rows: [
       [45.81, 14.670, 2437.2, 2583.9, 8.1488], [50, 14.867, 2443.3, 2592.0, 8.1741],

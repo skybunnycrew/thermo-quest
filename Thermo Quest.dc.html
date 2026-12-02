@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thermo Quest · ENGR&amp;224</title>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -68,6 +69,7 @@
   }
 </style>
 </helmet>
+<div aria-live="polite" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;">{{ srLive }}</div>
 <div data-m="page" style="min-height: 100vh; padding: 18px; display: flex; flex-direction: column; align-items: safe center; gap: 10px; background: #0a0910; font-family: 'VT323', monospace; color: #f4ecd8;">
 <div style="display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 12px; max-width: 100%;">
 <div style="width: 800px; max-width: 100%; min-width: 0; display: flex; flex-direction: column; gap: 10px;">
@@ -80,6 +82,7 @@
     <div style="display: flex; align-items: center; gap: 8px;">
       <button type="button" onClick="{{ openPicker }}" style="font-family: 'Press Start 2P', monospace; font-size: 8px; padding: 9px 11px; color: #f8c020; background: #2a2140; border: 3px solid #4a3d6b; cursor: pointer;" style-hover="background: #3a2f5a;">{{ heroLabel }}</button>
       <button type="button" onClick="{{ toggleUnits }}" style="font-family: 'Press Start 2P', monospace; font-size: 8px; padding: 9px 11px; color: #f4ecd8; background: #2a2140; border: 3px solid #4a3d6b; cursor: pointer;" style-hover="background: #3a2f5a;">{{ unitLabel }}</button>
+      <button type="button" onClick="{{ toggleLetterKeys }}" aria-pressed="{{ letterKeysOn }}" title="Turn the single-letter shortcuts (WASD, E, Z, X, C, T, B, 1 to 3) on or off. Arrow keys, Space, Enter, and Esc always work." style="font-family: 'Press Start 2P', monospace; font-size: 8px; padding: 9px 11px; color: #f4ecd8; background: #2a2140; border: 3px solid #4a3d6b; cursor: pointer;" style-hover="background: #3a2f5a;">{{ letterKeysLabel }}</button>
       <button type="button" onClick="{{ resetSave }}" style="font-family: 'Press Start 2P', monospace; font-size: 8px; padding: 9px 11px; color: #8b83a8; background: #1d1730; border: 3px solid #322a4a; cursor: pointer;" style-hover="color: #f4ecd8;">RESET</button>
     </div>
   </div>
@@ -108,16 +111,16 @@
         </sc-for>
       </div>
       <div style="display: flex; flex-direction: column; gap: 5px;">
-        <span style="font-family: 'Press Start 2P', monospace; font-size: 7px; color: #6f6690;">LOCATION</span>
+        <span style="font-family: 'Press Start 2P', monospace; font-size: 7px; color: #9a90c0;">LOCATION</span>
         <span style="font-family: 'Press Start 2P', monospace; font-size: 11px; color: #f4ecd8;">{{ locName }}</span>
       </div>
       <div style="flex: 1;"></div>
       <div data-m="badges" style="display: flex; align-items: center; gap: 8px;">
-        <span style="font-family: 'Press Start 2P', monospace; font-size: 7px; color: #6f6690;">BADGES</span>
+        <span style="font-family: 'Press Start 2P', monospace; font-size: 7px; color: #9a90c0;">BADGES</span>
         <div data-m="badgerow" style="display: flex; gap: 3px;">
           <sc-for list="{{ badgeList }}" as="b" hint-placeholder-count="13">
-            <div title="{{ b.label }}" style="width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; background: {{ b.bg }}; border: 2px solid {{ b.br }};">
-              <canvas width="16" height="16" ref="{{ b.ref }}" style="width: 20px; height: 20px; image-rendering: pixelated;"></canvas>
+            <div role="img" aria-label="{{ b.aria }}" title="{{ b.label }}" style="width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; background: {{ b.bg }}; border: 2px solid {{ b.br }};">
+              <canvas aria-hidden="true" width="16" height="16" ref="{{ b.ref }}" style="width: 20px; height: 20px; image-rendering: pixelated;"></canvas>
             </div>
           </sc-for>
         </div>
@@ -132,16 +135,16 @@
         </div>
         <div data-m="stack" style="display: grid; grid-template-columns: 232px 1fr; gap: 14px;">
           <div style="display: flex; flex-direction: column; gap: 10px;">
-            <canvas width="232" height="196" ref="{{ previewRef }}" style="width: 232px; height: 196px; image-rendering: pixelated; background: #12101c; border: 3px solid #4a3d6b;"></canvas>
-            <button type="button" onClick="{{ randomLook }}" style="font-family: 'Press Start 2P', monospace; font-size: 9px; padding: 11px; color: #f4ecd8; background: #2a2140; border: 3px solid #4a3d6b; cursor: pointer;" style-hover="background: #3a2f5a;">&#9166; RANDOMISE</button>
+            <canvas aria-hidden="true" width="232" height="196" ref="{{ previewRef }}" style="width: 232px; height: 196px; image-rendering: pixelated; background: #12101c; border: 3px solid #4a3d6b;"></canvas>
+            <button type="button" onClick="{{ randomLook }}" style="font-family: 'Press Start 2P', monospace; font-size: 9px; padding: 11px; color: #f4ecd8; background: #2a2140; border: 3px solid #4a3d6b; cursor: pointer;" style-hover="background: #3a2f5a;">&#9166; RANDOMIZE</button>
             <div style="display: flex; flex-direction: column; gap: 5px;">
-              <span style="font-family: 'Press Start 2P', monospace; font-size: 7px; color: #6f6690;">START FROM A PRESET</span>
+              <span style="font-family: 'Press Start 2P', monospace; font-size: 7px; color: #9a90c0;">START FROM A PRESET</span>
               <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px;">
                 <sc-for list="{{ presets }}" as="ch" hint-placeholder-count="6">
-                  <div onClick="{{ ch.onPick }}" style="padding: 4px; background: {{ ch.bg }}; border: 3px solid {{ ch.br }}; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px;">
-                    <canvas width="44" height="56" ref="{{ ch.ref }}" style="width: 44px; height: 56px; image-rendering: pixelated;"></canvas>
+                  <button type="button" onClick="{{ ch.onPick }}" aria-label="{{ ch.aria }}" aria-pressed="{{ ch.pressed }}" style="padding: 4px; background: {{ ch.bg }}; border: 3px solid {{ ch.br }}; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px; font: inherit; color: inherit;">
+                    <canvas aria-hidden="true" width="44" height="56" ref="{{ ch.ref }}" style="width: 44px; height: 56px; image-rendering: pixelated;"></canvas>
                     <span style="font-family: 'Press Start 2P', monospace; font-size: 6px; color: {{ ch.ink }};">{{ ch.name }}</span>
-                  </div>
+                  </button>
                 </sc-for>
               </div>
             </div>
@@ -149,40 +152,40 @@
 
           <div style="display: flex; flex-direction: column; gap: 7px;">
             <div style="display: flex; align-items: center; gap: 8px; padding: 8px 10px; background: #0c0a14; border: 3px solid #4a3d6b;">
-              <span style="width: 108px; font-family: 'Press Start 2P', monospace; font-size: 7px; color: #6f6690;">HAIR STYLE</span>
-              <button type="button" onClick="{{ stylePrev }}" style="font-family: 'Press Start 2P', monospace; font-size: 9px; padding: 6px 9px; color: #f4ecd8; background: #2a2140; border: 3px solid #4a3d6b; cursor: pointer;" style-hover="background: #3a2f5a;">&#9664;</button>
+              <span style="width: 108px; font-family: 'Press Start 2P', monospace; font-size: 7px; color: #9a90c0;">HAIR STYLE</span>
+              <button type="button" onClick="{{ stylePrev }}" aria-label="Previous style" style="font-family: 'Press Start 2P', monospace; font-size: 9px; padding: 6px 9px; color: #f4ecd8; background: #2a2140; border: 3px solid #4a3d6b; cursor: pointer;" style-hover="background: #3a2f5a;">&#9664;</button>
               <span style="flex: 1; text-align: center; font-family: 'Press Start 2P', monospace; font-size: 9px; color: #f8c020;">{{ styleLabel }}</span>
-              <button type="button" onClick="{{ styleNext }}" style="font-family: 'Press Start 2P', monospace; font-size: 9px; padding: 6px 9px; color: #f4ecd8; background: #2a2140; border: 3px solid #4a3d6b; cursor: pointer;" style-hover="background: #3a2f5a;">&#9654;</button>
+              <button type="button" onClick="{{ styleNext }}" aria-label="Next style" style="font-family: 'Press Start 2P', monospace; font-size: 9px; padding: 6px 9px; color: #f4ecd8; background: #2a2140; border: 3px solid #4a3d6b; cursor: pointer;" style-hover="background: #3a2f5a;">&#9654;</button>
             </div>
             <sc-for list="{{ lookRows }}" as="row" hint-placeholder-count="5">
               <div style="display: flex; align-items: center; gap: 8px; padding: 8px 10px; background: #0c0a14; border: 3px solid #322a4a;">
-                <span style="width: 108px; font-family: 'Press Start 2P', monospace; font-size: 7px; color: #6f6690;">{{ row.label }}</span>
-                <button type="button" onClick="{{ row.onPrev }}" style="font-family: 'Press Start 2P', monospace; font-size: 9px; padding: 6px 9px; color: #f4ecd8; background: #2a2140; border: 3px solid #4a3d6b; cursor: pointer;" style-hover="background: #3a2f5a;">&#9664;</button>
+                <span style="width: 108px; font-family: 'Press Start 2P', monospace; font-size: 7px; color: #9a90c0;">{{ row.label }}</span>
+                <button type="button" onClick="{{ row.onPrev }}" aria-label="Previous {{ row.label }}" style="font-family: 'Press Start 2P', monospace; font-size: 9px; padding: 6px 9px; color: #f4ecd8; background: #2a2140; border: 3px solid #4a3d6b; cursor: pointer;" style-hover="background: #3a2f5a;">&#9664;</button>
                 <div style="flex: 1; display: flex; flex-wrap: wrap; gap: 4px;">
                   <sc-for list="{{ row.swatches }}" as="sw" hint-placeholder-count="8">
-                    <div onClick="{{ sw.onPick }}" style="width: 24px; height: 24px; cursor: pointer; background: {{ sw.col }}; border: 3px solid {{ sw.br }};"></div>
+                    <button type="button" onClick="{{ sw.onPick }}" aria-label="{{ sw.aria }}" aria-pressed="{{ sw.pressed }}" sc-camel-tab-index="-1" style="width: 24px; height: 24px; cursor: pointer; background: {{ sw.col }}; border: 3px solid {{ sw.br }}; padding: 0;"></button>
                   </sc-for>
                 </div>
-                <button type="button" onClick="{{ row.onNext }}" style="font-family: 'Press Start 2P', monospace; font-size: 9px; padding: 6px 9px; color: #f4ecd8; background: #2a2140; border: 3px solid #4a3d6b; cursor: pointer;" style-hover="background: #3a2f5a;">&#9654;</button>
+                <button type="button" onClick="{{ row.onNext }}" aria-label="Next {{ row.label }}" style="font-family: 'Press Start 2P', monospace; font-size: 9px; padding: 6px 9px; color: #f4ecd8; background: #2a2140; border: 3px solid #4a3d6b; cursor: pointer;" style-hover="background: #3a2f5a;">&#9654;</button>
               </div>
             </sc-for>
           </div>
         </div>
         <div data-m="wrap" style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; background: #0c0a14; border: 3px solid #4a3d6b;">
-          <span style="font-family: 'Press Start 2P', monospace; font-size: 9px; color: #6f6690;">YOUR NAME</span>
-          <input type="text" value="{{ nameDraft }}" onChange="{{ setName }}" maxLength="14" data-m="grow" placeholder="ENGINEER" style="flex: 1; font-size: 22px; padding: 7px 10px; color: #f8c020; background: #17121f; border: 3px solid #4a3d6b; outline: none;">
-          <span style="font-size: 18px; color: #5d5578;">Goes on your badge and submission code.</span>
+          <span style="font-family: 'Press Start 2P', monospace; font-size: 9px; color: #9a90c0;">YOUR NAME</span>
+          <input type="text" value="{{ nameDraft }}" aria-label="Your engineer name" onChange="{{ setName }}" maxLength="14" data-m="grow" placeholder="ENGINEER" style="flex: 1; font-size: 22px; padding: 7px 10px; color: #f8c020; background: #17121f; border: 3px solid #8f86b8;">
+          <span style="font-size: 18px; color: #9a90c0;">Goes on your badge and submission code.</span>
         </div>
         <div data-m="wrap" style="display: flex; align-items: center; gap: 12px;">
           <button type="button" data-m="grow" onClick="{{ startGame }}" style="flex: 1; font-family: 'Press Start 2P', monospace; font-size: 12px; padding: 16px; color: #241a2b; background: #f8c020; border: 4px solid #fcfcfc; cursor: pointer;" style-hover="background: #fcd450;">START AS {{ startLabel }} &#9654;</button>
-          <span style="font-size: 19px; color: #5d5578; max-width: 230px; line-height: 1.2;">Re-open the creator any time from the header.</span>
+          <span style="font-size: 19px; color: #9a90c0; max-width: 230px; line-height: 1.2;">Re-open the creator any time from the header.</span>
         </div>
       </div>
     </sc-if>
 
     <sc-if value="{{ isWorld }}" hint-placeholder-val="{{ false }}">
       <div data-m="world" style="position: relative; width: 100%; aspect-ratio: 768 / 528; background: #000000; overflow: hidden;">
-        <canvas width="384" height="264" ref="{{ worldRef }}" style="display: block; width: 100%; height: 100%; image-rendering: pixelated;"></canvas>
+        <canvas role="img" aria-label="{{ worldAria }}" width="384" height="264" ref="{{ worldRef }}" style="display: block; width: 100%; height: 100%; image-rendering: pixelated;"></canvas>
 
         <sc-if value="{{ showPrompt }}" hint-placeholder-val="{{ false }}">
           <div style="position: absolute; left: 0; right: 0; top: 12px; display: flex; justify-content: center;">
@@ -195,7 +198,7 @@
 
         <sc-if value="{{ showDialog }}" hint-placeholder-val="{{ false }}">
           <div data-m="dlg" style="position: absolute; left: 20px; right: 20px; bottom: 20px; padding: 14px 16px; background: #000000; border: 4px solid #f4ecd8; display: flex; gap: 14px; align-items: flex-start;">
-            <canvas data-m="dlgface" width="60" height="50" ref="{{ dlgFaceRef }}" style="width: 60px; height: 50px; image-rendering: pixelated; background: #1d1730; border: 3px solid #4a3d6b;"></canvas>
+            <canvas aria-hidden="true" data-m="dlgface" width="60" height="50" ref="{{ dlgFaceRef }}" style="width: 60px; height: 50px; image-rendering: pixelated; background: #1d1730; border: 3px solid #4a3d6b;"></canvas>
             <div style="flex: 1; display: flex; flex-direction: column; gap: 8px;">
               <span style="font-family: 'Press Start 2P', monospace; font-size: 10px; color: #f8c020;">{{ dlgName }}</span>
               <span data-m="dlgtext" style="font-size: 23px; line-height: 1.15; color: #f4ecd8; text-wrap: pretty;">{{ dlgText }}</span>
@@ -211,22 +214,22 @@
         <div data-m="ctlin" style="display: flex; align-items: center; gap: 12px;">
           <div data-m="dpad" style="display: grid; grid-template-columns: repeat(3, 38px); grid-template-rows: repeat(2, 32px); gap: 3px;">
             <div></div>
-            <button type="button" onPointerDown="{{ padUp }}" onPointerUp="{{ padStop }}" onPointerLeave="{{ padStop }}" onPointerCancel="{{ padStop }}" style="font-size: 19px; color: #17121f; background: #cfc7b4; border: 3px solid #f4ecd8; cursor: pointer;" style-active="background: #f8c020;">&#9650;</button>
+            <button type="button" aria-label="Walk up" sc-camel-tab-index="-1" onPointerDown="{{ padUp }}" onPointerUp="{{ padStop }}" onPointerLeave="{{ padStop }}" onPointerCancel="{{ padStop }}" style="font-size: 19px; color: #17121f; background: #cfc7b4; border: 3px solid #f4ecd8; cursor: pointer;" style-active="background: #f8c020;">&#9650;</button>
             <div></div>
-            <button type="button" onPointerDown="{{ padLeft }}" onPointerUp="{{ padStop }}" onPointerLeave="{{ padStop }}" onPointerCancel="{{ padStop }}" style="font-size: 19px; color: #17121f; background: #cfc7b4; border: 3px solid #f4ecd8; cursor: pointer;" style-active="background: #f8c020;">&#9664;</button>
-            <button type="button" onPointerDown="{{ padDown }}" onPointerUp="{{ padStop }}" onPointerLeave="{{ padStop }}" onPointerCancel="{{ padStop }}" style="font-size: 19px; color: #17121f; background: #cfc7b4; border: 3px solid #f4ecd8; cursor: pointer;" style-active="background: #f8c020;">&#9660;</button>
-            <button type="button" onPointerDown="{{ padRight }}" onPointerUp="{{ padStop }}" onPointerLeave="{{ padStop }}" onPointerCancel="{{ padStop }}" style="font-size: 19px; color: #17121f; background: #cfc7b4; border: 3px solid #f4ecd8; cursor: pointer;" style-active="background: #f8c020;">&#9654;</button>
+            <button type="button" aria-label="Walk left" sc-camel-tab-index="-1" onPointerDown="{{ padLeft }}" onPointerUp="{{ padStop }}" onPointerLeave="{{ padStop }}" onPointerCancel="{{ padStop }}" style="font-size: 19px; color: #17121f; background: #cfc7b4; border: 3px solid #f4ecd8; cursor: pointer;" style-active="background: #f8c020;">&#9664;</button>
+            <button type="button" aria-label="Walk down" sc-camel-tab-index="-1" onPointerDown="{{ padDown }}" onPointerUp="{{ padStop }}" onPointerLeave="{{ padStop }}" onPointerCancel="{{ padStop }}" style="font-size: 19px; color: #17121f; background: #cfc7b4; border: 3px solid #f4ecd8; cursor: pointer;" style-active="background: #f8c020;">&#9660;</button>
+            <button type="button" aria-label="Walk right" sc-camel-tab-index="-1" onPointerDown="{{ padRight }}" onPointerUp="{{ padStop }}" onPointerLeave="{{ padStop }}" onPointerCancel="{{ padStop }}" style="font-size: 19px; color: #17121f; background: #cfc7b4; border: 3px solid #f4ecd8; cursor: pointer;" style-active="background: #f8c020;">&#9654;</button>
           </div>
           <div data-m="items" style="display: flex; align-items: center; gap: 6px; padding: 5px 7px; background: #17121f; border: 3px solid #322a4a;">
             <sc-for list="{{ items }}" as="it" hint-placeholder-count="3">
-              <div onClick="{{ it.onPick }}" title="{{ it.label }}" style="width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; cursor: pointer; background: {{ it.bg }}; border: 3px solid {{ it.br }};">
-                <canvas width="16" height="16" ref="{{ it.ref }}" style="width: 28px; height: 28px; image-rendering: pixelated;"></canvas>
-              </div>
+              <button type="button" onClick="{{ it.onPick }}" title="{{ it.label }}" aria-label="{{ it.aria }}" style="width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; cursor: pointer; background: {{ it.bg }}; border: 3px solid {{ it.br }}; padding: 0;">
+                <canvas aria-hidden="true" width="16" height="16" ref="{{ it.ref }}" style="width: 28px; height: 28px; image-rendering: pixelated;"></canvas>
+              </button>
             </sc-for>
           </div>
           <div data-m="ab" style="display: flex; align-items: center; gap: 12px;">
-          <button type="button" onClick="{{ openSlot }}" style="font-family: 'Press Start 2P', monospace; font-size: 11px; width: 58px; height: 58px; border-radius: 50%; color: #101a2a; background: #5cc0fc; border: 4px solid #f4ecd8; cursor: pointer;" style-active="background: #9adcff;">B</button>
-          <button type="button" onClick="{{ interact }}" style="font-family: 'Press Start 2P', monospace; font-size: 11px; width: 58px; height: 58px; border-radius: 50%; color: #2a0f14; background: #e04050; border: 4px solid #f4ecd8; cursor: pointer;" style-active="background: #f87080;">A</button>
+          <button type="button" aria-label="B, use the selected item" onClick="{{ openSlot }}" style="font-family: 'Press Start 2P', monospace; font-size: 11px; width: 58px; height: 58px; border-radius: 50%; color: #101a2a; background: #5cc0fc; border: 4px solid #f4ecd8; cursor: pointer;" style-active="background: #9adcff;">B</button>
+          <button type="button" aria-label="A, talk or act" onClick="{{ interact }}" style="font-family: 'Press Start 2P', monospace; font-size: 11px; width: 58px; height: 58px; border-radius: 50%; color: #2a0f14; background: #e04050; border: 4px solid #f4ecd8; cursor: pointer;" style-active="background: #f87080;">A</button>
           </div>
         </div>
         <div data-m="hint" style="font-size: 19px; color: #8b83a8; text-align: right; line-height: 1.25; max-width: 420px;">{{ hint }}</div>
@@ -238,7 +241,7 @@
         <div data-m="wrap" style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; background: #1d1730; border-bottom: 3px solid #322a4a;">
           <button type="button" onClick="{{ leave }}" style="font-family: 'Press Start 2P', monospace; font-size: 8px; padding: 8px 10px; color: #f4ecd8; background: #2a2140; border: 3px solid #4a3d6b; cursor: pointer;" style-hover="background: #3a2f5a;">&#9664; EXIT</button>
           <span style="font-family: 'Press Start 2P', monospace; font-size: 11px; color: #f8c020;">STEAM DOME LAB</span>
-          <span style="font-size: 18px; color: #6f6690;">Quality &amp; the two-phase dome</span>
+          <span style="font-size: 18px; color: #9a90c0;">Quality &amp; the two-phase dome</span>
           <div style="flex: 1;"></div>
           <div style="display: flex; gap: 4px;">
             <button type="button" onClick="{{ goLearn }}" style="font-family: 'Press Start 2P', monospace; font-size: 8px; padding: 8px 10px; cursor: pointer; color: {{ tabLearnInk }}; background: {{ tabLearnBg }}; border: 3px solid {{ tabLearnBr }};">1 LEARN</button>
@@ -252,14 +255,14 @@
             <div style="padding: 8px; background: #0c0a14; border: 3px solid #322a4a; display: flex; gap: 8px;">
               <canvas width="96" height="176" ref="{{ glassRef }}" style="width: 96px; height: 176px; image-rendering: pixelated;"></canvas>
               <div style="flex: 1; display: flex; flex-direction: column; gap: 6px; padding: 2px;">
-                <span style="font-family: 'Press Start 2P', monospace; font-size: 8px; color: #6f6690;">SIGHT GLASS</span>
+                <span style="font-family: 'Press Start 2P', monospace; font-size: 8px; color: #9a90c0;">SIGHT GLASS</span>
                 <span style="font-size: 19px; color: #8b83a8; line-height: 1.2;">Liquid is <span style="color: #5cc0fc;">{{ liqMassPct }}%</span> of the <span style="color: #f4ecd8;">mass</span> but only <span style="color: #5cc0fc;">{{ levelPct }}%</span> of the <span style="color: #f4ecd8;">volume</span>.</span>
                 <div style="height: 3px; background: #241d38;"></div>
-                <span style="font-size: 18px; color: #6f6690; line-height: 1.2;">That gap is the whole lesson: <span style="color: #f4ecd8;">v<sub>g</sub> is ~{{ ratio }}&times; v<sub>f</sub></span> at this pressure.</span>
+                <span style="font-size: 18px; color: #9a90c0; line-height: 1.2;">That gap is the whole lesson: <span style="color: #f4ecd8;">v<sub>g</sub> is ~{{ ratio }}&times; v<sub>f</sub></span> at this pressure.</span>
               </div>
             </div>
             <div style="padding: 8px; background: #0c0a14; border: 3px solid #322a4a; display: flex; flex-direction: column; gap: 6px;">
-              <span style="font-family: 'Press Start 2P', monospace; font-size: 8px; color: #6f6690;">T &ndash; v DOME</span>
+              <span style="font-family: 'Press Start 2P', monospace; font-size: 8px; color: #9a90c0;">T &ndash; v DOME</span>
               <canvas width="330" height="188" data-m="fitcv" ref="{{ domeRef }}" style="width: 330px; height: 188px; image-rendering: pixelated;"></canvas>
             </div>
           </div>
@@ -269,7 +272,7 @@
             <sc-if value="{{ inLearn }}" hint-placeholder-val="{{ true }}">
               <div style="display: flex; flex-direction: column; gap: 10px;">
                 <div style="padding: 12px; background: #0c0a14; border: 3px solid #4a3d6b; display: flex; gap: 12px; align-items: flex-start; min-height: 150px;">
-                  <canvas width="54" height="45" ref="{{ ollieFaceRef }}" style="width: 54px; height: 45px; image-rendering: pixelated; background: #1d1730; border: 3px solid #4a3d6b;"></canvas>
+                  <canvas aria-hidden="true" width="54" height="45" ref="{{ ollieFaceRef }}" style="width: 54px; height: 45px; image-rendering: pixelated; background: #1d1730; border: 3px solid #4a3d6b;"></canvas>
                   <div style="flex: 1; display: flex; flex-direction: column; gap: 8px;">
                     <span style="font-family: 'Press Start 2P', monospace; font-size: 9px; color: #f8c020;">OLLIE &nbsp;<span style="color: #4a3d6b;">{{ learnCount }}</span></span>
                     <span style="font-size: 22px; line-height: 1.2; color: #f4ecd8; text-wrap: pretty;">{{ learnText }}</span>
@@ -281,7 +284,7 @@
                   <button type="button" onClick="{{ learnNext }}" style="flex: 1; font-family: 'Press Start 2P', monospace; font-size: 9px; padding: 11px 13px; color: #241a2b; background: #f8c020; border: 3px solid #fcfcfc; cursor: pointer;" style-hover="background: #fcd450;">{{ learnBtn }}</button>
                 </div>
                 <div style="padding: 10px 12px; background: #0c0a14; border: 3px solid #322a4a; display: flex; flex-direction: column; gap: 6px;">
-                  <span style="font-family: 'Press Start 2P', monospace; font-size: 8px; color: #6f6690;">WHY STUDENTS LOSE POINTS HERE</span>
+                  <span style="font-family: 'Press Start 2P', monospace; font-size: 8px; color: #9a90c0;">WHY STUDENTS LOSE POINTS HERE</span>
                   <span style="font-size: 19px; color: #8b83a8; line-height: 1.25;">Quality only exists inside the dome. Outside it, x is meaningless &mdash; and a table lookup with x in it is an automatic zero.</span>
                 </div>
               </div>
@@ -291,23 +294,23 @@
               <div style="display: flex; flex-direction: column; gap: 10px;">
                 <div style="padding: 10px 12px; background: #0c0a14; border: 3px solid #322a4a; display: flex; flex-direction: column; gap: 9px;">
                   <div style="display: flex; justify-content: space-between; align-items: baseline;">
-                    <span style="font-family: 'Press Start 2P', monospace; font-size: 8px; color: #6f6690;">PRESSURE</span>
-                    <span style="font-size: 22px; color: #f8c020;">{{ rigPShow }} <span style="color: #6f6690; font-size: 17px;">{{ uP }}</span></span>
+                    <span style="font-family: 'Press Start 2P', monospace; font-size: 8px; color: #9a90c0;">PRESSURE</span>
+                    <span style="font-size: 22px; color: #f8c020;">{{ rigPShow }} <span style="color: #9a90c0; font-size: 17px;">{{ uP }}</span></span>
                   </div>
-                  <input type="range" min="0" max="10" step="1" value="{{ rigPIdx }}" onChange="{{ setRigP }}" style="width: 100%;">
+                  <input type="range" min="0" max="10" step="1" value="{{ rigPIdx }}" aria-label="Pressure" onChange="{{ setRigP }}" style="width: 100%;">
                   <div style="display: flex; justify-content: space-between; align-items: baseline;">
-                    <span style="font-family: 'Press Start 2P', monospace; font-size: 8px; color: #6f6690;">QUALITY x</span>
+                    <span style="font-family: 'Press Start 2P', monospace; font-size: 8px; color: #9a90c0;">QUALITY x</span>
                     <span style="font-size: 22px; color: #f8c020;">{{ rigXShow }}</span>
                   </div>
-                  <input type="range" min="0" max="1000" step="5" value="{{ rigXSlider }}" onChange="{{ setRigX }}" style="width: 100%;">
-                  <span style="font-size: 18px; color: #6f6690;">T<sub>sat</sub> is locked to P inside the dome &mdash; that is why P and T cannot both be free here.</span>
+                  <input type="range" min="0" max="1000" step="5" value="{{ rigXSlider }}" aria-label="Quality x" onChange="{{ setRigX }}" style="width: 100%;">
+                  <span style="font-size: 18px; color: #9a90c0;">T<sub>sat</sub> is locked to P inside the dome &mdash; that is why P and T cannot both be free here.</span>
                 </div>
 
                 <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px;">
                   <sc-for list="{{ readout }}" as="r" hint-placeholder-count="6">
                     <div style="padding: 7px 9px; background: #0c0a14; border: 3px solid #241d38; display: flex; flex-direction: column; gap: 3px;">
-                      <span style="font-family: 'Press Start 2P', monospace; font-size: 7px; color: #6f6690;">{{ r.label }}</span>
-                      <span style="font-size: 21px; color: {{ r.ink }};">{{ r.value }} <span style="font-size: 15px; color: #5d5578;">{{ r.unit }}</span></span>
+                      <span style="font-family: 'Press Start 2P', monospace; font-size: 7px; color: #9a90c0;">{{ r.label }}</span>
+                      <span style="font-size: 21px; color: {{ r.ink }};">{{ r.value }} <span style="font-size: 15px; color: #9a90c0;">{{ r.unit }}</span></span>
                     </div>
                   </sc-for>
                 </div>
@@ -328,7 +331,7 @@
               <div style="display: flex; flex-direction: column; gap: 10px;">
                 <div style="padding: 11px 12px; background: #0c0a14; border: 3px solid #4a3d6b; display: flex; flex-direction: column; gap: 6px;">
                   <div style="display: flex; justify-content: space-between; align-items: center;">
-                    <span style="font-family: 'Press Start 2P', monospace; font-size: 8px; color: #6f6690;">TRIAL &nbsp;#{{ probSeed }}</span>
+                    <span style="font-family: 'Press Start 2P', monospace; font-size: 8px; color: #9a90c0;">TRIAL &nbsp;#{{ probSeed }}</span>
                     <button type="button" onClick="{{ newProblem }}" style="font-family: 'Press Start 2P', monospace; font-size: 8px; padding: 7px 9px; color: #8b83a8; background: #1d1730; border: 3px solid #322a4a; cursor: pointer;" style-hover="color: #f4ecd8;">NEW DRAW</button>
                   </div>
                   <span style="font-size: 21px; line-height: 1.3; color: #f4ecd8; text-wrap: pretty;">{{ probText }}</span>
@@ -338,8 +341,8 @@
                   <sc-for list="{{ fields }}" as="f" hint-placeholder-count="4">
                     <div style="display: flex; align-items: center; gap: 8px; padding: 7px 9px; background: #0c0a14; border: 3px solid {{ f.br }};">
                       <span style="width: 132px; font-size: 19px; color: #8b83a8; line-height: 1.1;">{{ f.label }}</span>
-                      <input type="text" value="{{ f.value }}" onChange="{{ f.onChange }}" placeholder="?" style="width: 96px; font-size: 21px; padding: 5px 7px; color: #f4ecd8; background: #17121f; border: 3px solid #4a3d6b; outline: none;">
-                      <span style="width: 62px; font-size: 16px; color: #5d5578;">{{ f.unit }}</span>
+                      <input type="text" value="{{ f.value }}" onChange="{{ f.onChange }}" aria-label="{{ f.label }}" placeholder="?" style="width: 96px; font-size: 21px; padding: 5px 7px; color: #f4ecd8; background: #17121f; border: 3px solid #8f86b8;">
+                      <span style="width: 62px; font-size: 16px; color: #9a90c0;">{{ f.unit }}</span>
                       <span style="flex: 1; font-size: 19px; color: {{ f.ink }}; line-height: 1.1;">{{ f.note }}</span>
                     </div>
                   </sc-for>
@@ -378,12 +381,12 @@
             <div style="display: flex; flex-direction: column; gap: 8px;">
               <div data-m="fitbox" style="position: relative; width: 400px; height: 320px; background: #000000; border: 3px solid #4a3d6b;">
                 <canvas width="200" height="160" data-m="fitcv" ref="{{ cutRef }}" style="display: block; width: 400px; height: 320px; image-rendering: pixelated;"></canvas>
-                <span style="position: absolute; left: 6px; top: 6px; font-family: 'Press Start 2P', monospace; font-size: 8px; color: #6f6690; background: #000000; padding: 4px 5px;">CUTAWAY &mdash; 400 kPa</span>
+                <span style="position: absolute; left: 6px; top: 6px; font-family: 'Press Start 2P', monospace; font-size: 8px; color: #9a90c0; background: #000000; padding: 4px 5px;">CUTAWAY &mdash; 400 kPa</span>
               </div>
               <div style="display: flex; gap: 6px;">
                 <div style="flex: 1; display: flex; align-items: center; gap: 6px; padding: 6px 8px; background: #0c0a14; border: 3px solid #322a4a;">
                   <span style="width: 14px; height: 14px; background: #6b7ba8; border: 2px solid #d4dcf4;"></span>
-                  <span style="font-family: 'Press Start 2P', monospace; font-size: 8px; color: #d4dcf4;">VAPOUR v&#8339;</span>
+                  <span style="font-family: 'Press Start 2P', monospace; font-size: 8px; color: #d4dcf4;">VAPOR v&#8339;</span>
                 </div>
                 <div style="flex: 1; display: flex; align-items: center; gap: 6px; padding: 6px 8px; background: #0c0a14; border: 3px solid #322a4a;">
                   <span style="width: 14px; height: 14px; background: #2058e0; border: 2px solid #5cc0fc;"></span>
@@ -391,7 +394,7 @@
                 </div>
               </div>
               <div style="padding: 8px 10px; background: #0c0a14; border: 3px solid #322a4a;">
-                <span style="font-size: 18px; color: #6f6690; line-height: 1.25;">Schematic, like the figures in the book: the pool is drawn so you can see it. To real volume scale, that liquid would be a hairline.</span>
+                <span style="font-size: 18px; color: #9a90c0; line-height: 1.25;">Schematic, like the figures in the book: the pool is drawn so you can see it. To real volume scale, that liquid would be a hairline.</span>
               </div>
             </div>
 
@@ -408,7 +411,7 @@
               </div>
 
               <div style="padding: 11px 12px; background: #0c0a14; border: 3px solid #4a3d6b; display: flex; flex-direction: column; gap: 7px; min-height: 132px;">
-                <span style="font-family: 'Press Start 2P', monospace; font-size: 8px; color: #6f6690;">{{ tutCount }}</span>
+                <span style="font-family: 'Press Start 2P', monospace; font-size: 8px; color: #9a90c0;">{{ tutCount }}</span>
                 <span style="font-size: 21px; line-height: 1.22; color: #f4ecd8; text-wrap: pretty;">{{ tutText }}</span>
                 <span style="font-size: 19px; line-height: 1.2; color: #5cc0fc;">{{ tutMath }}</span>
               </div>
@@ -416,7 +419,7 @@
                 <button type="button" onClick="{{ tutBack }}" style="font-family: 'Press Start 2P', monospace; font-size: 9px; padding: 11px 13px; color: #8b83a8; background: #1d1730; border: 3px solid #322a4a; cursor: pointer;" style-hover="color: #f4ecd8;">BACK</button>
                 <button type="button" onClick="{{ tutNext }}" style="flex: 1; font-family: 'Press Start 2P', monospace; font-size: 9px; padding: 11px 13px; color: #241a2b; background: #f8c020; border: 3px solid #fcfcfc; cursor: pointer;" style-hover="background: #fcd450;">{{ tutBtn }}</button>
               </div>
-              <button type="button" onClick="{{ hwStudent }}" style="font-family: 'Press Start 2P', monospace; font-size: 8px; padding: 9px 11px; color: #6f6690; background: #17121f; border: 3px solid #322a4a; cursor: pointer;" style-hover="color: #f4ecd8;">SKIP TO THE PROBLEMS</button>
+              <button type="button" onClick="{{ hwStudent }}" style="font-family: 'Press Start 2P', monospace; font-size: 8px; padding: 9px 11px; color: #9a90c0; background: #17121f; border: 3px solid #322a4a; cursor: pointer;" style-hover="color: #f4ecd8;">SKIP TO THE PROBLEMS</button>
             </div>
           </div>
         </sc-if>
@@ -432,18 +435,18 @@
                 </div>
                 <span style="font-size: 21px; line-height: 1.25; color: #f4ecd8; text-wrap: pretty;">{{ q.prompt }}</span>
                 <div style="display: flex; align-items: center; gap: 8px;">
-                  <input type="text" value="{{ q.value }}" onChange="{{ q.onChange }}" placeholder="answer" style="width: 130px; font-size: 21px; padding: 6px 8px; color: #f4ecd8; background: #17121f; border: 3px solid #4a3d6b; outline: none;">
-                  <span style="font-size: 17px; color: #5d5578; width: 76px;">{{ q.unit }}</span>
+                  <input type="text" value="{{ q.value }}" aria-label="Answer: {{ q.prompt }}" onChange="{{ q.onChange }}" placeholder="answer" style="width: 130px; font-size: 21px; padding: 6px 8px; color: #f4ecd8; background: #17121f; border: 3px solid #8f86b8;">
+                  <span style="font-size: 17px; color: #9a90c0; width: 76px;">{{ q.unit }}</span>
                   <button type="button" onClick="{{ q.onCheck }}" style="font-family: 'Press Start 2P', monospace; font-size: 8px; padding: 9px 11px; color: #241a2b; background: #5cc0fc; border: 3px solid #fcfcfc; cursor: pointer;" style-hover="background: #90d8ff;">CHECK</button>
                   <span style="flex: 1; font-size: 19px; color: #8b83a8; line-height: 1.15;">{{ q.feedback }}</span>
                 </div>
               </div>
             </sc-for>
             <div style="padding: 11px 12px; background: #0c0a14; border: 3px solid #4a3d6b; display: flex; flex-direction: column; gap: 7px;">
-              <span style="font-family: 'Press Start 2P', monospace; font-size: 8px; color: #6f6690;">SUBMISSION CODE</span>
+              <span style="font-family: 'Press Start 2P', monospace; font-size: 8px; color: #9a90c0;">SUBMISSION CODE</span>
               <span style="font-size: 19px; color: #8b83a8; line-height: 1.25;">Paste this into your LMS. It carries your badges, scores, and hint count.</span>
               <div style="display: flex; gap: 8px; align-items: center;">
-                <input type="text" value="{{ subCode }}" readOnly="{{ true }}" style="flex: 1; font-size: 19px; padding: 7px 9px; color: #f8c020; background: #17121f; border: 3px solid #4a3d6b; outline: none;">
+                <input type="text" value="{{ subCode }}" aria-label="Your submission code" readOnly="{{ true }}" style="flex: 1; font-size: 19px; padding: 7px 9px; color: #f8c020; background: #17121f; border: 3px solid #8f86b8;">
                 <button type="button" onClick="{{ copyCode }}" style="font-family: 'Press Start 2P', monospace; font-size: 8px; padding: 9px 11px; color: #241a2b; background: #f8c020; border: 3px solid #fcfcfc; cursor: pointer;">COPY</button>
               </div>
             </div>
@@ -454,35 +457,35 @@
           <div data-m="stack" style="padding: 12px; display: grid; grid-template-columns: 1fr 300px; gap: 12px;">
             <div style="display: flex; flex-direction: column; gap: 9px;">
               <span style="font-family: 'Press Start 2P', monospace; font-size: 9px; color: #f8c020;">NEW QUESTION</span>
-              <textarea value="{{ qPrompt }}" onChange="{{ setQPrompt }}" placeholder="Steam in a rigid tank at 400 kPa has v = 0.2 m3/kg. Find the quality." style="height: 92px; font-size: 20px; line-height: 1.25; padding: 8px; color: #f4ecd8; background: #17121f; border: 3px solid #4a3d6b; outline: none; resize: vertical;"></textarea>
+              <textarea value="{{ qPrompt }}" aria-label="Problem prompt" onChange="{{ setQPrompt }}" placeholder="Steam in a rigid tank at 400 kPa has v = 0.2 m3/kg. Find the quality." style="height: 92px; font-size: 20px; line-height: 1.25; padding: 8px; color: #f4ecd8; background: #17121f; border: 3px solid #8f86b8; resize: vertical;"></textarea>
               <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px;">
                 <div style="display: flex; flex-direction: column; gap: 5px;">
-                  <span style="font-family: 'Press Start 2P', monospace; font-size: 7px; color: #6f6690;">ANSWER</span>
-                  <input type="text" value="{{ qAns }}" onChange="{{ setQAns }}" placeholder="0.42" style="font-size: 20px; padding: 7px; color: #f4ecd8; background: #17121f; border: 3px solid #4a3d6b; outline: none;">
+                  <span style="font-family: 'Press Start 2P', monospace; font-size: 7px; color: #9a90c0;">ANSWER</span>
+                  <input type="text" value="{{ qAns }}" aria-label="Answer" onChange="{{ setQAns }}" placeholder="0.42" style="font-size: 20px; padding: 7px; color: #f4ecd8; background: #17121f; border: 3px solid #8f86b8;">
                 </div>
                 <div style="display: flex; flex-direction: column; gap: 5px;">
-                  <span style="font-family: 'Press Start 2P', monospace; font-size: 7px; color: #6f6690;">UNIT</span>
-                  <input type="text" value="{{ qUnit }}" onChange="{{ setQUnit }}" placeholder="kJ/kg" style="font-size: 20px; padding: 7px; color: #f4ecd8; background: #17121f; border: 3px solid #4a3d6b; outline: none;">
+                  <span style="font-family: 'Press Start 2P', monospace; font-size: 7px; color: #9a90c0;">UNIT</span>
+                  <input type="text" value="{{ qUnit }}" aria-label="Unit" onChange="{{ setQUnit }}" placeholder="kJ/kg" style="font-size: 20px; padding: 7px; color: #f4ecd8; background: #17121f; border: 3px solid #8f86b8;">
                 </div>
                 <div style="display: flex; flex-direction: column; gap: 5px;">
-                  <span style="font-family: 'Press Start 2P', monospace; font-size: 7px; color: #6f6690;">TOL %</span>
-                  <input type="text" value="{{ qTol }}" onChange="{{ setQTol }}" placeholder="2" style="font-size: 20px; padding: 7px; color: #f4ecd8; background: #17121f; border: 3px solid #4a3d6b; outline: none;">
+                  <span style="font-family: 'Press Start 2P', monospace; font-size: 7px; color: #9a90c0;">TOL %</span>
+                  <input type="text" value="{{ qTol }}" aria-label="Tolerance in percent" onChange="{{ setQTol }}" placeholder="2" style="font-size: 20px; padding: 7px; color: #f4ecd8; background: #17121f; border: 3px solid #8f86b8;">
                 </div>
               </div>
               <div style="display: flex; gap: 8px;">
                 <button type="button" onClick="{{ addQ }}" style="flex: 1; font-family: 'Press Start 2P', monospace; font-size: 9px; padding: 11px; color: #241a2b; background: #f8c020; border: 3px solid #fcfcfc; cursor: pointer;" style-hover="background: #fcd450;">ADD TO SET</button>
                 <button type="button" onClick="{{ seedQ }}" style="font-family: 'Press Start 2P', monospace; font-size: 9px; padding: 11px; color: #241a2b; background: #5cc0fc; border: 3px solid #fcfcfc; cursor: pointer;" style-hover="background: #90d8ff;">GENERATE ONE</button>
               </div>
-              <span style="font-size: 18px; color: #5d5578; line-height: 1.25;">GENERATE ONE draws a fresh dome problem from the table and fills the fields, answer included.</span>
+              <span style="font-size: 18px; color: #9a90c0; line-height: 1.25;">GENERATE ONE draws a fresh dome problem from the table and fills the fields, answer included.</span>
 
               <div style="height: 3px; background: #241d38; margin-top: 2px;"></div>
               <span style="font-family: 'Press Start 2P', monospace; font-size: 9px; color: #f8c020;">PROBLEM SET ({{ qCount }})</span>
               <sc-for list="{{ qList }}" as="q" hint-placeholder-count="2">
                 <div style="display: flex; align-items: flex-start; gap: 8px; padding: 8px 9px; background: #0c0a14; border: 3px solid #241d38;">
-                  <span style="font-family: 'Press Start 2P', monospace; font-size: 8px; color: #6f6690; padding-top: 3px;">{{ q.n }}</span>
+                  <span style="font-family: 'Press Start 2P', monospace; font-size: 8px; color: #9a90c0; padding-top: 3px;">{{ q.n }}</span>
                   <span style="flex: 1; font-size: 19px; color: #f4ecd8; line-height: 1.2;">{{ q.prompt }}</span>
                   <span style="font-size: 18px; color: #5cc0fc; white-space: nowrap;">{{ q.ans }}</span>
-                  <button type="button" onClick="{{ q.onDelete }}" style="font-family: 'Press Start 2P', monospace; font-size: 8px; padding: 5px 7px; color: #e04050; background: #1d1730; border: 3px solid #322a4a; cursor: pointer;">X</button>
+                  <button type="button" onClick="{{ q.onDelete }}" aria-label="Delete question {{ q.n }}" style="font-family: 'Press Start 2P', monospace; font-size: 8px; padding: 5px 7px; color: #e04050; background: #1d1730; border: 3px solid #322a4a; cursor: pointer;">X</button>
                 </div>
               </sc-for>
             </div>
@@ -490,10 +493,10 @@
             <div style="display: flex; flex-direction: column; gap: 9px;">
               <span style="font-family: 'Press Start 2P', monospace; font-size: 9px; color: #f8c020;">SET FILE</span>
               <span style="font-size: 19px; color: #8b83a8; line-height: 1.25;">The set lives in this browser. Copy the JSON to move it to another machine, or paste a colleague's set in and load it.</span>
-              <textarea value="{{ setJson }}" onChange="{{ setSetJson }}" style="height: 210px; font-size: 16px; line-height: 1.3; padding: 8px; color: #5cc0fc; background: #17121f; border: 3px solid #4a3d6b; outline: none; resize: vertical;"></textarea>
+              <textarea value="{{ setJson }}" aria-label="Problem set as JSON" onChange="{{ setSetJson }}" style="height: 210px; font-size: 16px; line-height: 1.3; padding: 8px; color: #5cc0fc; background: #17121f; border: 3px solid #8f86b8; resize: vertical;"></textarea>
               <button type="button" onClick="{{ loadJson }}" style="font-family: 'Press Start 2P', monospace; font-size: 9px; padding: 11px; color: #f4ecd8; background: #2a2140; border: 3px solid #4a3d6b; cursor: pointer;" style-hover="background: #3a2f5a;">LOAD PASTED SET</button>
               <div style="padding: 9px 10px; background: #0c0a14; border: 3px solid #322a4a; display: flex; flex-direction: column; gap: 5px;">
-                <span style="font-family: 'Press Start 2P', monospace; font-size: 8px; color: #6f6690;">SELF-HOST NOTE</span>
+                <span style="font-family: 'Press Start 2P', monospace; font-size: 8px; color: #9a90c0;">SELF-HOST NOTE</span>
                 <span style="font-size: 18px; color: #8b83a8; line-height: 1.25;">Drop this folder on your server. To collect work centrally, POST the submission code to your own endpoint &mdash; nothing here phones home.</span>
               </div>
             </div>
@@ -507,7 +510,7 @@
         <div data-m="wrap" style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; background: #1d1730; border-bottom: 3px solid #322a4a;">
           <button type="button" onClick="{{ leave }}" style="font-family: 'Press Start 2P', monospace; font-size: 8px; padding: 8px 10px; color: #f4ecd8; background: #2a2140; border: 3px solid #4a3d6b; cursor: pointer;" style-hover="background: #3a2f5a;">&#9664; CLOSE</button>
           <span style="font-family: 'Press Start 2P', monospace; font-size: 11px; color: #f8c020;">STEAM TABLES</span>
-          <span style="font-size: 18px; color: #6f6690;">{{ tblTitle }}</span>
+          <span style="font-size: 18px; color: #9a90c0;">{{ tblTitle }}</span>
           <div style="flex: 1;"></div>
           <div style="display: flex; gap: 4px;">
             <button type="button" onClick="{{ tblOnT }}" style="font-family: 'Press Start 2P', monospace; font-size: 8px; padding: 8px 9px; cursor: pointer; color: {{ tblTInk }}; background: {{ tblTBg }}; border: 3px solid {{ tblTBr }};">A-4</button>
@@ -519,7 +522,7 @@
         <div style="padding: 12px; display: flex; flex-direction: column; gap: 10px;">
           <sc-if value="{{ tblIsBlock }}" hint-placeholder-val="{{ false }}">
             <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-              <span style="font-family: 'Press Start 2P', monospace; font-size: 7px; color: #6f6690;">PRESSURE</span>
+              <span style="font-family: 'Press Start 2P', monospace; font-size: 7px; color: #9a90c0;">PRESSURE</span>
               <sc-for list="{{ blkChips }}" as="cp" hint-placeholder-count="10">
                 <button type="button" onClick="{{ cp.onPick }}" style="font-family: 'Press Start 2P', monospace; font-size: 8px; padding: 7px 9px; cursor: pointer; color: {{ cp.ink }}; background: {{ cp.bg }}; border: 3px solid {{ cp.br }};">{{ cp.label }}</button>
               </sc-for>
@@ -566,13 +569,13 @@
             </div>
           </sc-if>
           <div style="display: flex; align-items: center; gap: 9px; padding: 9px 11px; background: #0c0a14; border: 3px solid #4a3d6b;">
-            <span style="font-family: 'Press Start 2P', monospace; font-size: 8px; color: #6f6690;">{{ tblQLabel }}</span>
-            <input type="text" value="{{ tblQ }}" onChange="{{ setTblQ }}" placeholder="?" style="width: 96px; font-size: 21px; padding: 5px 7px; color: #f8c020; background: #17121f; border: 3px solid #4a3d6b; outline: none;">
-            <span style="font-size: 17px; color: #5d5578;">{{ tblQUnit }}</span>
+            <span style="font-family: 'Press Start 2P', monospace; font-size: 8px; color: #9a90c0;">{{ tblQLabel }}</span>
+            <input type="text" value="{{ tblQ }}" aria-label="{{ tblQLabel }}" onChange="{{ setTblQ }}" placeholder="?" style="width: 96px; font-size: 21px; padding: 5px 7px; color: #f8c020; background: #17121f; border: 3px solid #8f86b8;">
+            <span style="font-size: 17px; color: #9a90c0;">{{ tblQUnit }}</span>
             <div style="flex: 1; display: flex; flex-wrap: wrap; gap: 5px;">
               <sc-for list="{{ tblOut }}" as="o" hint-placeholder-count="0">
                 <div style="padding: 4px 7px; background: #17121f; border: 3px solid #241d38; display: flex; align-items: baseline; gap: 5px;">
-                  <span style="font-family: 'Press Start 2P', monospace; font-size: 6px; color: #6f6690;">{{ o.label }}</span>
+                  <span style="font-family: 'Press Start 2P', monospace; font-size: 6px; color: #9a90c0;">{{ o.label }}</span>
                   <span style="font-size: 18px; color: #f4ecd8;">{{ o.value }}</span>
                 </div>
               </sc-for>
@@ -588,14 +591,14 @@
         <div data-m="wrap" style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; background: #1d1730; border-bottom: 3px solid #322a4a;">
           <button type="button" onClick="{{ leave }}" style="font-family: 'Press Start 2P', monospace; font-size: 8px; padding: 8px 10px; color: #f4ecd8; background: #2a2140; border: 3px solid #4a3d6b; cursor: pointer;" style-hover="background: #3a2f5a;">&#9664; CLOSE</button>
           <span style="font-family: 'Press Start 2P', monospace; font-size: 11px; color: #f8c020;">COMPRESSIBILITY CHART</span>
-          <span style="font-size: 18px; color: #6f6690;">Generalized Z against reduced pressure</span>
+          <span style="font-size: 18px; color: #9a90c0;">Generalized Z against reduced pressure</span>
         </div>
         <div data-m="stack" style="display: grid; grid-template-columns: 1fr 236px; gap: 12px; padding: 12px;">
           <canvas width="480" height="320" data-m="fitcv" ref="{{ zRef }}" style="width: 480px; height: 320px; background: #0c0a14; border: 3px solid #322a4a;"></canvas>
           <div style="display: flex; flex-direction: column; gap: 8px;">
             <div style="display: flex; flex-direction: column; gap: 4px;">
-              <span style="font-family: 'Press Start 2P', monospace; font-size: 7px; color: #6f6690;">SUBSTANCE</span>
-              <select value="{{ zGas }}" onChange="{{ setZGas }}" style="font-size: 19px; padding: 6px; color: #f4ecd8; background: #17121f; border: 3px solid #4a3d6b; outline: none;">
+              <span style="font-family: 'Press Start 2P', monospace; font-size: 7px; color: #9a90c0;">SUBSTANCE</span>
+              <select value="{{ zGas }}" onChange="{{ setZGas }}" style="font-size: 19px; padding: 6px; color: #f4ecd8; background: #17121f; border: 3px solid #8f86b8;">
                 <sc-for list="{{ zGasList }}" as="gg" hint-placeholder-count="10">
                   <option value="{{ gg.idx }}">{{ gg.name }}</option>
                 </sc-for>
@@ -603,19 +606,19 @@
             </div>
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px;">
               <div style="min-width: 0; display: flex; flex-direction: column; gap: 4px;">
-                <span style="font-family: 'Press Start 2P', monospace; font-size: 7px; color: #6f6690;">T (K)</span>
-                <input type="text" value="{{ zT }}" onChange="{{ setZT }}" style="width: 100%; box-sizing: border-box; font-size: 19px; padding: 6px; color: #f8c020; background: #17121f; border: 3px solid #4a3d6b; outline: none;">
+                <span style="font-family: 'Press Start 2P', monospace; font-size: 7px; color: #9a90c0;">T (K)</span>
+                <input type="text" value="{{ zT }}" aria-label="Temperature in kelvins" onChange="{{ setZT }}" style="width: 100%; box-sizing: border-box; font-size: 19px; padding: 6px; color: #f8c020; background: #17121f; border: 3px solid #8f86b8;">
               </div>
               <div style="min-width: 0; display: flex; flex-direction: column; gap: 4px;">
-                <span style="font-family: 'Press Start 2P', monospace; font-size: 7px; color: #6f6690;">P (kPa)</span>
-                <input type="text" value="{{ zP }}" onChange="{{ setZP }}" style="width: 100%; box-sizing: border-box; font-size: 19px; padding: 6px; color: #f8c020; background: #17121f; border: 3px solid #4a3d6b; outline: none;">
+                <span style="font-family: 'Press Start 2P', monospace; font-size: 7px; color: #9a90c0;">P (kPa)</span>
+                <input type="text" value="{{ zP }}" aria-label="Pressure in kPa" onChange="{{ setZP }}" style="width: 100%; box-sizing: border-box; font-size: 19px; padding: 6px; color: #f8c020; background: #17121f; border: 3px solid #8f86b8;">
               </div>
             </div>
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 5px;">
               <sc-for list="{{ zOut }}" as="o" hint-placeholder-count="8">
                 <div style="padding: 5px 7px; background: #0c0a14; border: 3px solid #241d38; display: flex; flex-direction: column;">
-                  <span style="font-family: 'Press Start 2P', monospace; font-size: 6px; color: #6f6690;">{{ o.label }}</span>
-                  <span style="font-size: 18px; color: #f4ecd8;">{{ o.value }} <span style="font-size: 13px; color: #5d5578;">{{ o.unit }}</span></span>
+                  <span style="font-family: 'Press Start 2P', monospace; font-size: 6px; color: #9a90c0;">{{ o.label }}</span>
+                  <span style="font-size: 18px; color: #f4ecd8;">{{ o.value }} <span style="font-size: 13px; color: #9a90c0;">{{ o.unit }}</span></span>
                 </div>
               </sc-for>
             </div>
@@ -631,7 +634,7 @@
           <button type="button" onClick="{{ leave }}" style="font-family: 'Press Start 2P', monospace; font-size: 8px; padding: 8px 10px; color: #f4ecd8; background: #2a2140; border: 3px solid #4a3d6b; cursor: pointer;" style-hover="background: #3a2f5a;">&#9664; CLOSE</button>
           <span style="font-family: 'Press Start 2P', monospace; font-size: 11px; color: #f8c020;">CONVERSION FACTORS</span>
           <div style="flex: 1;"></div>
-          <input type="text" value="{{ convQ }}" onChange="{{ setConvQ }}" placeholder="search: btu, psia, kg..." style="width: 210px; font-size: 21px; padding: 6px 9px; color: #f4ecd8; background: #17121f; border: 3px solid #4a3d6b; outline: none;">
+          <input type="text" value="{{ convQ }}" aria-label="Search the conversions" onChange="{{ setConvQ }}" placeholder="search: btu, psia, kg..." style="width: 210px; font-size: 21px; padding: 6px 9px; color: #f4ecd8; background: #17121f; border: 3px solid #8f86b8;">
         </div>
         <div style="display: flex; flex-wrap: wrap; gap: 4px; padding: 9px 12px; background: #17121f; border-bottom: 3px solid #322a4a;">
           <sc-for list="{{ convChips }}" as="cp" hint-placeholder-count="10">
@@ -648,7 +651,7 @@
                 <sc-for list="{{ cg.rows }}" as="rr" hint-placeholder-count="3">
                   <div style="display: flex; gap: 10px; align-items: baseline; padding: 6px 11px; background: {{ rr.bg }};">
                     <span style="width: 122px; flex: none; font-size: 24px; color: #f8c020; text-align: right;">{{ rr.a }}</span>
-                    <span style="font-size: 22px; color: #5d5578;">=</span>
+                    <span style="font-size: 22px; color: #9a90c0;">=</span>
                     <span style="flex: 1; font-size: 24px; color: #f4ecd8; line-height: 1.15;">{{ rr.b }}</span>
                   </div>
                 </sc-for>
@@ -677,7 +680,7 @@
         <div data-m="wrap" style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; background: #1d1730; border-bottom: 3px solid #322a4a;">
           <button type="button" onClick="{{ leave }}" style="font-family: 'Press Start 2P', monospace; font-size: 8px; padding: 8px 10px; color: #f4ecd8; background: #2a2140; border: 3px solid #4a3d6b; cursor: pointer;" style-hover="background: #3a2f5a;">&#9664; EXIT</button>
           <span style="font-family: 'Press Start 2P', monospace; font-size: 11px; color: #f8c020;">{{ rigName }}</span>
-          <span style="font-size: 18px; color: #6f6690;">{{ rigChapter }}</span>
+          <span style="font-size: 18px; color: #9a90c0;">{{ rigChapter }}</span>
           <div style="flex: 1;"></div>
           <div style="display: flex; gap: 4px;">
             <button type="button" onClick="{{ rigGoBench }}" style="font-family: 'Press Start 2P', monospace; font-size: 8px; padding: 8px 10px; cursor: pointer; color: {{ rigTabBenchInk }}; background: {{ rigTabBenchBg }}; border: 3px solid {{ rigTabBenchBr }};">1 BENCH</button>
@@ -689,10 +692,10 @@
           <div style="display: flex; flex-direction: column; gap: 10px;">
             <div style="position: relative; background: #0c0a14; border: 3px solid #322a4a;">
               <canvas width="176" height="132" data-m="fitcv" ref="{{ rigRef }}" style="display: block; width: 352px; height: 264px; image-rendering: pixelated;"></canvas>
-              <span style="position: absolute; left: 6px; top: 6px; font-family: 'Press Start 2P', monospace; font-size: 8px; color: #6f6690; background: #000000; padding: 4px 5px;">CUTAWAY</span>
+              <span style="position: absolute; left: 6px; top: 6px; font-family: 'Press Start 2P', monospace; font-size: 8px; color: #9a90c0; background: #000000; padding: 4px 5px;">CUTAWAY</span>
             </div>
             <div style="padding: 10px; background: #0c0a14; border: 3px solid #4a3d6b; display: flex; gap: 10px; align-items: flex-start;">
-              <canvas width="54" height="45" ref="{{ rigFaceRef }}" style="width: 54px; height: 45px; image-rendering: pixelated; background: #1d1730; border: 3px solid #4a3d6b;"></canvas>
+              <canvas aria-hidden="true" width="54" height="45" ref="{{ rigFaceRef }}" style="width: 54px; height: 45px; image-rendering: pixelated; background: #1d1730; border: 3px solid #4a3d6b;"></canvas>
               <div style="flex: 1; display: flex; flex-direction: column; gap: 6px;">
                 <span style="font-family: 'Press Start 2P', monospace; font-size: 9px; color: #f8c020;">{{ rigWho }}</span>
                 <span style="font-size: 20px; line-height: 1.2; color: #f4ecd8; text-wrap: pretty;">{{ rigBrief }}</span>
@@ -708,18 +711,18 @@
                   <sc-for list="{{ rigSliders }}" as="sl" hint-placeholder-count="4">
                     <div style="display: flex; flex-direction: column; gap: 3px;">
                       <div style="display: flex; justify-content: space-between; align-items: baseline;">
-                        <span style="font-family: 'Press Start 2P', monospace; font-size: 7px; color: #6f6690;">{{ sl.label }}</span>
-                        <span style="font-size: 20px; color: #f8c020;">{{ sl.show }} <span style="font-size: 15px; color: #6f6690;">{{ sl.unit }}</span></span>
+                        <span style="font-family: 'Press Start 2P', monospace; font-size: 7px; color: #9a90c0;">{{ sl.label }}</span>
+                        <span style="font-size: 20px; color: #f8c020;">{{ sl.show }} <span style="font-size: 15px; color: #9a90c0;">{{ sl.unit }}</span></span>
                       </div>
-                      <input type="range" min="{{ sl.min }}" max="{{ sl.max }}" step="{{ sl.step }}" value="{{ sl.value }}" onChange="{{ sl.onChange }}" style="width: 100%;">
+                      <input type="range" min="{{ sl.min }}" max="{{ sl.max }}" step="{{ sl.step }}" value="{{ sl.value }}" aria-label="{{ sl.label }}" onChange="{{ sl.onChange }}" style="width: 100%;">
                     </div>
                   </sc-for>
                 </div>
                 <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px;">
                   <sc-for list="{{ rigOut }}" as="o" hint-placeholder-count="8">
                     <div style="padding: 6px 8px; background: #0c0a14; border: 3px solid #241d38; display: flex; flex-direction: column; gap: 2px;">
-                      <span style="font-family: 'Press Start 2P', monospace; font-size: 7px; color: #6f6690;">{{ o.label }}</span>
-                      <span style="font-size: 20px; color: {{ o.ink }};">{{ o.value }} <span style="font-size: 14px; color: #5d5578;">{{ o.unit }}</span></span>
+                      <span style="font-family: 'Press Start 2P', monospace; font-size: 7px; color: #9a90c0;">{{ o.label }}</span>
+                      <span style="font-size: 20px; color: {{ o.ink }};">{{ o.value }} <span style="font-size: 14px; color: #9a90c0;">{{ o.unit }}</span></span>
                     </div>
                   </sc-for>
                 </div>
@@ -733,7 +736,7 @@
               <div style="display: flex; flex-direction: column; gap: 10px;">
                 <div style="padding: 11px 12px; background: #0c0a14; border: 3px solid #4a3d6b; display: flex; flex-direction: column; gap: 6px;">
                   <div style="display: flex; justify-content: space-between; align-items: center;">
-                    <span style="font-family: 'Press Start 2P', monospace; font-size: 8px; color: #6f6690;">JOB TICKET &nbsp;#{{ rigSeed }}</span>
+                    <span style="font-family: 'Press Start 2P', monospace; font-size: 8px; color: #9a90c0;">JOB TICKET &nbsp;#{{ rigSeed }}</span>
                     <button type="button" onClick="{{ rigNew }}" style="font-family: 'Press Start 2P', monospace; font-size: 8px; padding: 7px 9px; color: #8b83a8; background: #1d1730; border: 3px solid #322a4a; cursor: pointer;" style-hover="color: #f4ecd8;">NEW DRAW</button>
                   </div>
                   <span style="font-size: 20px; line-height: 1.3; color: #f4ecd8; text-wrap: pretty;">{{ rigProbText }}</span>
@@ -742,8 +745,8 @@
                   <sc-for list="{{ rigFields }}" as="f" hint-placeholder-count="3">
                     <div style="display: flex; align-items: center; gap: 8px; padding: 7px 9px; background: #0c0a14; border: 3px solid {{ f.br }};">
                       <span style="width: 116px; font-size: 19px; color: #8b83a8; line-height: 1.1;">{{ f.label }}</span>
-                      <input type="text" value="{{ f.value }}" onChange="{{ f.onChange }}" placeholder="?" style="width: 92px; font-size: 21px; padding: 5px 7px; color: #f4ecd8; background: #17121f; border: 3px solid #4a3d6b; outline: none;">
-                      <span style="width: 50px; font-size: 16px; color: #5d5578;">{{ f.unit }}</span>
+                      <input type="text" value="{{ f.value }}" onChange="{{ f.onChange }}" aria-label="{{ f.label }}" placeholder="?" style="width: 92px; font-size: 21px; padding: 5px 7px; color: #f4ecd8; background: #17121f; border: 3px solid #8f86b8;">
+                      <span style="width: 50px; font-size: 16px; color: #9a90c0;">{{ f.unit }}</span>
                       <span style="flex: 1; font-size: 19px; color: {{ f.ink }}; line-height: 1.1;">{{ f.note }}</span>
                     </div>
                   </sc-for>
@@ -776,9 +779,9 @@
         <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 6px 8px; background: #17121f; border: 3px solid #322a4a;">
           <sc-if value="{{ bdTeacher }}" hint-placeholder-val="{{ false }}">
             <button type="button" onClick="{{ vcMicToggle }}" style="font-family: 'Press Start 2P', monospace; font-size: 8px; padding: 9px 12px; color: #fcfcfc; background: {{ vcMicBg }}; border: 3px solid #fcfcfc; cursor: pointer; white-space: nowrap;">{{ vcMicLabel }}</button>
-            <span style="font-family: 'Press Start 2P', monospace; font-size: 7px; color: #6f6690;">HANDS</span>
+            <span style="font-family: 'Press Start 2P', monospace; font-size: 7px; color: #9a90c0;">HANDS</span>
             <sc-if value="{{ vcNoHands }}" hint-placeholder-val="{{ true }}">
-              <span style="font-size: 18px; color: #6f6690;">none up</span>
+              <span style="font-size: 18px; color: #9a90c0;">none up</span>
             </sc-if>
             <sc-for list="{{ vcHands }}" as="h" hint-placeholder-count="0">
               <button type="button" onClick="{{ h.onClick }}" style="font-family: 'Press Start 2P', monospace; font-size: 7px; padding: 8px 9px; color: {{ h.ink }}; background: {{ h.bg }}; border: 3px solid #4a3d6b; cursor: pointer; white-space: nowrap;">{{ h.label }}</button>
@@ -822,7 +825,7 @@
           <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 6px 8px; background: #17121f; border: 3px solid #f8c020;">
             <span style="font-family: 'Press Start 2P', monospace; font-size: 7px; color: #f8c020;">REPLAY</span>
             <button type="button" onClick="{{ rpToggle }}" style="font-family: 'Press Start 2P', monospace; font-size: 8px; padding: 9px 12px; color: #241a2b; background: #f8c020; border: 3px solid #fcfcfc; cursor: pointer; white-space: nowrap;">{{ rpPlayLabel }}</button>
-            <input type="range" min="0" max="{{ rpDur }}" step="1" value="{{ rpT }}" onChange="{{ rpSeek }}" style="flex: 1; min-width: 140px; accent-color: #f8c020; cursor: pointer;">
+            <input type="range" min="0" max="{{ rpDur }}" step="1" value="{{ rpT }}" aria-label="Replay position" onChange="{{ rpSeek }}" style="flex: 1; min-width: 140px; accent-color: #f8c020; cursor: pointer;">
             <span style="font-size: 20px; color: #b8b0c4; white-space: nowrap;">{{ rpTime }}</span>
             <button type="button" onClick="{{ rpExit }}" style="font-family: 'Press Start 2P', monospace; font-size: 7px; padding: 8px 9px; color: #f4ecd8; background: #2a2140; border: 3px solid #4a3d6b; cursor: pointer; white-space: nowrap;">{{ rpExitLabel }}</button>
           </div>
@@ -834,7 +837,7 @@
             </sc-for>
             <span style="width: 3px; height: 26px; background: #322a4a;"></span>
             <sc-for list="{{ bdColors }}" as="c" hint-placeholder-count="6">
-              <button type="button" onClick="{{ c.onClick }}" style="width: 26px; height: 26px; padding: 0; background: {{ c.c }}; border: 3px solid {{ c.br }}; cursor: pointer;"></button>
+              <button type="button" onClick="{{ c.onClick }}" aria-label="{{ c.name }}" aria-pressed="{{ c.pressed }}" style="width: 26px; height: 26px; padding: 0; background: {{ c.c }}; border: 3px solid {{ c.br }}; cursor: pointer;"></button>
             </sc-for>
             <span style="width: 3px; height: 26px; background: #322a4a;"></span>
             <sc-for list="{{ bdSizes }}" as="z" hint-placeholder-count="3">
@@ -845,9 +848,9 @@
             <button type="button" onClick="{{ bdClear }}" style="font-family: 'Press Start 2P', monospace; font-size: 7px; padding: 8px 9px; color: #f4ecd8; background: #2a2140; border: 3px solid #4a3d6b; cursor: pointer; white-space: nowrap;" style-hover="background: #3a2f5a;">CLEAR PAGE</button>
           </div>
           <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 6px 8px; background: #17121f; border: 3px solid #322a4a;">
-            <button type="button" onClick="{{ bdPrev }}" style="font-family: 'Press Start 2P', monospace; font-size: 7px; padding: 8px 9px; color: #f4ecd8; background: #2a2140; border: 3px solid #4a3d6b; cursor: pointer; white-space: nowrap;" style-hover="background: #3a2f5a;">&#9664;</button>
+            <button type="button" onClick="{{ bdPrev }}" aria-label="Previous page" style="font-family: 'Press Start 2P', monospace; font-size: 7px; padding: 8px 9px; color: #f4ecd8; background: #2a2140; border: 3px solid #4a3d6b; cursor: pointer; white-space: nowrap;" style-hover="background: #3a2f5a;">&#9664;</button>
             <span style="font-family: 'Press Start 2P', monospace; font-size: 7px; color: #f4ecd8; white-space: nowrap;">{{ bdPageLabel }}</span>
-            <button type="button" onClick="{{ bdNext }}" style="font-family: 'Press Start 2P', monospace; font-size: 7px; padding: 8px 9px; color: #f4ecd8; background: #2a2140; border: 3px solid #4a3d6b; cursor: pointer; white-space: nowrap;" style-hover="background: #3a2f5a;">&#9654;</button>
+            <button type="button" onClick="{{ bdNext }}" aria-label="Next page" style="font-family: 'Press Start 2P', monospace; font-size: 7px; padding: 8px 9px; color: #f4ecd8; background: #2a2140; border: 3px solid #4a3d6b; cursor: pointer; white-space: nowrap;" style-hover="background: #3a2f5a;">&#9654;</button>
             <span style="width: 3px; height: 26px; background: #322a4a;"></span>
             <button type="button" onClick="{{ bdAddBlank }}" style="font-family: 'Press Start 2P', monospace; font-size: 7px; padding: 8px 9px; color: #f4ecd8; background: #2a2140; border: 3px solid #4a3d6b; cursor: pointer; white-space: nowrap;" style-hover="background: #3a2f5a;">+ PAPER</button>
             <button type="button" onClick="{{ bdAddGrid }}" style="font-family: 'Press Start 2P', monospace; font-size: 7px; padding: 8px 9px; color: #f4ecd8; background: #2a2140; border: 3px solid #4a3d6b; cursor: pointer; white-space: nowrap;" style-hover="background: #3a2f5a;">+ GRID</button>
@@ -862,18 +865,18 @@
           <sc-if value="{{ bdHasBusy }}" hint-placeholder-val="{{ false }}">
             <span style="font-size: 19px; color: #f8c020;">{{ bdBusy }}</span>
           </sc-if>
-          <span style="font-size: 18px; line-height: 1.15; color: #6f6690; text-wrap: pretty;">Write with your stylus; resting your palm is ignored once the pen has touched the board. Flip the pen to erase. Ctrl+Z undoes. Arrow keys or a presentation clicker turn pages.</span>
+          <span style="font-size: 18px; line-height: 1.15; color: #9a90c0; text-wrap: pretty;">Write with your stylus; resting your palm is ignored once the pen has touched the board. Flip the pen to erase. Ctrl+Z undoes. Arrow keys or a presentation clicker turn pages.</span>
         </sc-if>
         <sc-if value="{{ bdStudent }}" hint-placeholder-val="{{ true }}">
           <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 6px 8px; background: #17121f; border: 3px solid #322a4a;">
-            <button type="button" onClick="{{ bdPrev }}" style="font-family: 'Press Start 2P', monospace; font-size: 7px; padding: 8px 9px; color: #f4ecd8; background: #2a2140; border: 3px solid #4a3d6b; cursor: pointer; white-space: nowrap;" style-hover="background: #3a2f5a;">&#9664;</button>
+            <button type="button" onClick="{{ bdPrev }}" aria-label="Previous page" style="font-family: 'Press Start 2P', monospace; font-size: 7px; padding: 8px 9px; color: #f4ecd8; background: #2a2140; border: 3px solid #4a3d6b; cursor: pointer; white-space: nowrap;" style-hover="background: #3a2f5a;">&#9664;</button>
             <span style="font-family: 'Press Start 2P', monospace; font-size: 7px; color: #f4ecd8; white-space: nowrap;">{{ bdPageLabel }}</span>
-            <button type="button" onClick="{{ bdNext }}" style="font-family: 'Press Start 2P', monospace; font-size: 7px; padding: 8px 9px; color: #f4ecd8; background: #2a2140; border: 3px solid #4a3d6b; cursor: pointer; white-space: nowrap;" style-hover="background: #3a2f5a;">&#9654;</button>
+            <button type="button" onClick="{{ bdNext }}" aria-label="Next page" style="font-family: 'Press Start 2P', monospace; font-size: 7px; padding: 8px 9px; color: #f4ecd8; background: #2a2140; border: 3px solid #4a3d6b; cursor: pointer; white-space: nowrap;" style-hover="background: #3a2f5a;">&#9654;</button>
             <sc-if value="{{ bdShowBack }}" hint-placeholder-val="{{ false }}">
               <button type="button" onClick="{{ bdBackLive }}" style="font-family: 'Press Start 2P', monospace; font-size: 7px; padding: 8px 9px; color: #f4ecd8; background: #2a2140; border: 3px solid #4a3d6b; cursor: pointer; white-space: nowrap; color: #241a2b; background: #f8c020; border-color: #fcfcfc;" style-hover="background: #3a2f5a;">BACK TO LIVE</button>
             </sc-if>
             <div style="flex: 1;"></div>
-            <span style="font-size: 18px; color: #6f6690;">Flip back to catch up on a formula. FULL SCREEN fills your monitor.</span>
+            <span style="font-size: 18px; color: #9a90c0;">Flip back to catch up on a formula. FULL SCREEN fills your monitor.</span>
           </div>
         </sc-if>
       </div>
@@ -884,7 +887,7 @@
         <div data-m="wrap" style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; background: #1d1730; border-bottom: 3px solid #322a4a;">
           <button type="button" onClick="{{ leave }}" style="font-family: 'Press Start 2P', monospace; font-size: 8px; padding: 8px 10px; color: #f4ecd8; background: #2a2140; border: 3px solid #4a3d6b; cursor: pointer;" style-hover="background: #3a2f5a;">&#9664; EXIT</button>
           <span style="font-family: 'Press Start 2P', monospace; font-size: 11px; color: #f8c020;">CYCLE THEATER</span>
-          <span style="font-size: 18px; color: #6f6690;">CH. 9 / 10</span>
+          <span style="font-size: 18px; color: #9a90c0;">CH. 9 / 10</span>
           <div style="flex: 1;"></div>
           <span style="font-family: 'Press Start 2P', monospace; font-size: 8px; color: #f8c020;">{{ cycStars }}</span>
           <div style="display: flex; gap: 4px;">
@@ -901,10 +904,10 @@
           </div>
           <div style="padding: 10px 12px; background: #17121f; border: 3px solid #4a3d6b; display: flex; flex-direction: column; gap: 7px;">
             <div data-m="wrap" style="display: flex; align-items: center; gap: 8px;">
-              <span style="font-family: 'Press Start 2P', monospace; font-size: 7px; color: #6f6690;">{{ cycNum }}</span>
+              <span style="font-family: 'Press Start 2P', monospace; font-size: 7px; color: #9a90c0;">{{ cycNum }}</span>
               <div style="flex: 1;"></div>
-              <button type="button" onClick="{{ cycPrev }}" style="font-family: 'Press Start 2P', monospace; font-size: 8px; padding: 7px 9px; color: #8b83a8; background: #1d1730; border: 3px solid #322a4a; cursor: pointer;" style-hover="color: #f4ecd8;">&#9664;</button>
-              <button type="button" onClick="{{ cycNext }}" style="font-family: 'Press Start 2P', monospace; font-size: 8px; padding: 7px 9px; color: #8b83a8; background: #1d1730; border: 3px solid #322a4a; cursor: pointer;" style-hover="color: #f4ecd8;">&#9654;</button>
+              <button type="button" onClick="{{ cycPrev }}" aria-label="Previous mission" style="font-family: 'Press Start 2P', monospace; font-size: 8px; padding: 7px 9px; color: #8b83a8; background: #1d1730; border: 3px solid #322a4a; cursor: pointer;" style-hover="color: #f4ecd8;">&#9664;</button>
+              <button type="button" onClick="{{ cycNext }}" aria-label="Next mission" style="font-family: 'Press Start 2P', monospace; font-size: 8px; padding: 7px 9px; color: #8b83a8; background: #1d1730; border: 3px solid #322a4a; cursor: pointer;" style-hover="color: #f4ecd8;">&#9654;</button>
             </div>
             <span style="font-family: 'Press Start 2P', monospace; font-size: 10px; color: #f8c020;">{{ cycTitle }}</span>
             <span style="font-size: 21px; line-height: 1.25; color: #f4ecd8; text-wrap: pretty;">{{ cycAsk }}</span>
@@ -958,24 +961,24 @@
         <div data-m="wrap" style="display: flex; align-items: center; gap: 10px; padding: 8px 10px; background: #1d1730; border: 3px solid #322a4a;">
           <button type="button" onClick="{{ leave }}" style="font-family: 'Press Start 2P', monospace; font-size: 8px; padding: 8px 10px; color: #f4ecd8; background: #2a2140; border: 3px solid #4a3d6b; cursor: pointer;" style-hover="background: #3a2f5a;">&#9664; EXIT</button>
           <span style="font-family: 'Press Start 2P', monospace; font-size: 11px; color: #f8c020;">{{ gameName }}</span>
-          <span style="font-size: 18px; color: #6f6690;">{{ gameTag }}</span>
+          <span style="font-size: 18px; color: #9a90c0;">{{ gameTag }}</span>
           <div style="flex: 1;"></div>
           <span style="font-family: 'Press Start 2P', monospace; font-size: 8px; color: #f4ecd8;">{{ gameBest }}</span>
         </div>
-        <canvas width="384" height="264" data-m="world" ref="{{ gameRef }}" style="display: block; width: 100%; height: auto; aspect-ratio: 768 / 528; image-rendering: pixelated; background: #000000;"></canvas>
+        <canvas role="img" aria-label="Arcade game screen" width="384" height="264" data-m="world" ref="{{ gameRef }}" style="display: block; width: 100%; height: auto; aspect-ratio: 768 / 528; image-rendering: pixelated; background: #000000;"></canvas>
         <div data-m="ctl wrap" style="display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 4px;">
           <div data-m="ctlin" style="display: flex; align-items: center; gap: 12px;">
             <div data-m="dpad" style="display: grid; grid-template-columns: repeat(3, 38px); grid-template-rows: repeat(2, 32px); gap: 3px;">
               <div></div>
-              <button type="button" onPointerDown="{{ padUp }}" onPointerUp="{{ padStop }}" onPointerLeave="{{ padStop }}" onPointerCancel="{{ padStop }}" style="font-size: 19px; color: #17121f; background: #cfc7b4; border: 3px solid #f4ecd8; cursor: pointer;" style-active="background: #f8c020;">&#9650;</button>
+              <button type="button" aria-label="Walk up" sc-camel-tab-index="-1" onPointerDown="{{ padUp }}" onPointerUp="{{ padStop }}" onPointerLeave="{{ padStop }}" onPointerCancel="{{ padStop }}" style="font-size: 19px; color: #17121f; background: #cfc7b4; border: 3px solid #f4ecd8; cursor: pointer;" style-active="background: #f8c020;">&#9650;</button>
               <div></div>
-              <button type="button" onPointerDown="{{ padLeft }}" onPointerUp="{{ padStop }}" onPointerLeave="{{ padStop }}" onPointerCancel="{{ padStop }}" style="font-size: 19px; color: #17121f; background: #cfc7b4; border: 3px solid #f4ecd8; cursor: pointer;" style-active="background: #f8c020;">&#9664;</button>
-              <button type="button" onPointerDown="{{ padDown }}" onPointerUp="{{ padStop }}" onPointerLeave="{{ padStop }}" onPointerCancel="{{ padStop }}" style="font-size: 19px; color: #17121f; background: #cfc7b4; border: 3px solid #f4ecd8; cursor: pointer;" style-active="background: #f8c020;">&#9660;</button>
-              <button type="button" onPointerDown="{{ padRight }}" onPointerUp="{{ padStop }}" onPointerLeave="{{ padStop }}" onPointerCancel="{{ padStop }}" style="font-size: 19px; color: #17121f; background: #cfc7b4; border: 3px solid #f4ecd8; cursor: pointer;" style-active="background: #f8c020;">&#9654;</button>
+              <button type="button" aria-label="Walk left" sc-camel-tab-index="-1" onPointerDown="{{ padLeft }}" onPointerUp="{{ padStop }}" onPointerLeave="{{ padStop }}" onPointerCancel="{{ padStop }}" style="font-size: 19px; color: #17121f; background: #cfc7b4; border: 3px solid #f4ecd8; cursor: pointer;" style-active="background: #f8c020;">&#9664;</button>
+              <button type="button" aria-label="Walk down" sc-camel-tab-index="-1" onPointerDown="{{ padDown }}" onPointerUp="{{ padStop }}" onPointerLeave="{{ padStop }}" onPointerCancel="{{ padStop }}" style="font-size: 19px; color: #17121f; background: #cfc7b4; border: 3px solid #f4ecd8; cursor: pointer;" style-active="background: #f8c020;">&#9660;</button>
+              <button type="button" aria-label="Walk right" sc-camel-tab-index="-1" onPointerDown="{{ padRight }}" onPointerUp="{{ padStop }}" onPointerLeave="{{ padStop }}" onPointerCancel="{{ padStop }}" style="font-size: 19px; color: #17121f; background: #cfc7b4; border: 3px solid #f4ecd8; cursor: pointer;" style-active="background: #f8c020;">&#9654;</button>
             </div>
             <div data-m="ab" style="display: flex; align-items: center; gap: 12px;">
-            <button type="button" onPointerDown="{{ gameB }}" style="font-family: 'Press Start 2P', monospace; font-size: 11px; width: 58px; height: 58px; border-radius: 50%; color: #101a2a; background: #5cc0fc; border: 4px solid #f4ecd8; cursor: pointer;" style-active="background: #9adcff;">B</button>
-            <button type="button" onPointerDown="{{ gameADown }}" onPointerUp="{{ gameAUp }}" onPointerLeave="{{ gameAUp }}" onPointerCancel="{{ gameAUp }}" style="font-family: 'Press Start 2P', monospace; font-size: 11px; width: 58px; height: 58px; border-radius: 50%; color: #2a0f14; background: #e04050; border: 4px solid #f4ecd8; cursor: pointer;" style-active="background: #f87080;">A</button>
+            <button type="button" aria-label="B" sc-camel-tab-index="-1" onPointerDown="{{ gameB }}" style="font-family: 'Press Start 2P', monospace; font-size: 11px; width: 58px; height: 58px; border-radius: 50%; color: #101a2a; background: #5cc0fc; border: 4px solid #f4ecd8; cursor: pointer;" style-active="background: #9adcff;">B</button>
+            <button type="button" aria-label="A" sc-camel-tab-index="-1" onPointerDown="{{ gameADown }}" onPointerUp="{{ gameAUp }}" onPointerLeave="{{ gameAUp }}" onPointerCancel="{{ gameAUp }}" style="font-family: 'Press Start 2P', monospace; font-size: 11px; width: 58px; height: 58px; border-radius: 50%; color: #2a0f14; background: #e04050; border: 4px solid #f4ecd8; cursor: pointer;" style-active="background: #f87080;">A</button>
             </div>
           </div>
           <div data-m="hint" style="display: flex; flex-direction: column; gap: 5px; max-width: 470px;">
@@ -992,21 +995,21 @@
         <div data-m="wrap" style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; background: #1d1730; border-bottom: 3px solid #322a4a;">
           <button type="button" onClick="{{ leave }}" style="font-family: 'Press Start 2P', monospace; font-size: 8px; padding: 8px 10px; color: #f4ecd8; background: #2a2140; border: 3px solid #4a3d6b; cursor: pointer;" style-hover="background: #3a2f5a;">&#9664; EXIT</button>
           <span style="font-family: 'Press Start 2P', monospace; font-size: 11px; color: #f8c020;">{{ stubName }}</span>
-          <span style="font-size: 18px; color: #6f6690;">{{ stubChapter }}</span>
+          <span style="font-size: 18px; color: #9a90c0;">{{ stubChapter }}</span>
         </div>
         <div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 40px;">
-          <canvas width="96" height="80" ref="{{ stubFaceRef }}" style="width: 96px; height: 80px; image-rendering: pixelated;"></canvas>
+          <canvas aria-hidden="true" width="96" height="80" ref="{{ stubFaceRef }}" style="width: 96px; height: 80px; image-rendering: pixelated;"></canvas>
           <span style="font-family: 'Press Start 2P', monospace; font-size: 11px; color: #f4ecd8;">UNDER CONSTRUCTION</span>
           <span style="font-size: 21px; color: #8b83a8; max-width: 460px; text-align: center; line-height: 1.3; text-wrap: pretty;">{{ stubText }}</span>
-          <span style="font-size: 19px; color: #5d5578;">The wing is walkable and the gate logic is live &mdash; the lab bench is next.</span>
+          <span style="font-size: 19px; color: #9a90c0;">The wing is walkable and the gate logic is live &mdash; the lab bench is next.</span>
         </div>
       </div>
     </sc-if>
 
   </div>
 
-  <div data-m="wrap" style="width: 100%; max-width: 800px; display: flex; justify-content: space-between; gap: 6px 16px; font-size: 17px; color: #5d5578;">
-    <span data-m="keys">Arrows / WASD walk &middot; A / E / Space act &middot; Z X C emote &middot; T chat &middot; ESC leaves a room</span>
+  <div data-m="wrap" style="width: 100%; max-width: 800px; display: flex; justify-content: space-between; gap: 6px 16px; font-size: 17px; color: #9a90c0;">
+    <span data-m="keys">Arrows / WASD walk &middot; A / E / Space act &middot; Z X C emote &middot; T chat &middot; ESC leaves a room &middot; LETTER KEYS turns the letter shortcuts off</span>
     <span>Progress saves in this browser. Chat and classmates go through your class server.</span>
   </div>
 </div>
@@ -1033,7 +1036,7 @@
         <button type="button" onClick="{{ teacherOff }}" style="font-family: 'Press Start 2P', monospace; font-size: 6px; padding: 5px 7px; color: #8b83a8; background: #1d1730; border: 3px solid #322a4a; cursor: pointer;" style-hover="color: #f4ecd8;">LOG OUT</button>
       </div>
       <div style="display: flex; gap: 5px;">
-        <input type="text" value="{{ annDraft }}" onChange="{{ setAnnDraft }}" onKeyDown="{{ annKey }}" maxLength="140" placeholder="Announcement for everyone" style="flex: 1; min-width: 0; font-size: 18px; padding: 5px 7px; color: #f4ecd8; background: #000000; border: 3px solid #4a3d6b; outline: none;">
+        <input type="text" value="{{ annDraft }}" aria-label="Announcement for everyone" onChange="{{ setAnnDraft }}" onKeyDown="{{ annKey }}" maxLength="140" placeholder="Announcement for everyone" style="flex: 1; min-width: 0; font-size: 18px; padding: 5px 7px; color: #f4ecd8; background: #000000; border: 3px solid #8f86b8;">
         <button type="button" onClick="{{ setAnnounce }}" style="font-family: 'Press Start 2P', monospace; font-size: 7px; padding: 7px 8px; color: #f4ecd8; background: #2a2140; border: 3px solid #4a3d6b; cursor: pointer; color: #241a2b; background: #f8c020; border-color: #fcfcfc;">SET</button>
         <button type="button" onClick="{{ clearAnnounce }}" style="font-family: 'Press Start 2P', monospace; font-size: 7px; padding: 7px 8px; color: #f4ecd8; background: #2a2140; border: 3px solid #4a3d6b; cursor: pointer;">OFF</button>
       </div>
@@ -1042,7 +1045,7 @@
         <sc-for list="{{ roster }}" as="r" hint-placeholder-count="2">
           <div style="display: flex; align-items: center; gap: 6px;">
             <span style="flex: 1; min-width: 0; font-size: 17px; color: #f4ecd8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{ r.name }}</span>
-            <span style="font-size: 14px; color: #6f6690; white-space: nowrap;">{{ r.where }}</span>
+            <span style="font-size: 14px; color: #9a90c0; white-space: nowrap;">{{ r.where }}</span>
             <button type="button" onClick="{{ r.onMute }}" style="font-family: 'Press Start 2P', monospace; font-size: 6px; padding: 4px 6px; color: {{ r.ink }}; background: #1d1730; border: 3px solid #322a4a; cursor: pointer;">{{ r.label }}</button>
           </div>
         </sc-for>
@@ -1053,7 +1056,7 @@
   <sc-if value="{{ chatOpen }}" hint-placeholder-val="{{ true }}">
     <div ref="{{ chatListRef }}" style="flex: 1; min-height: 0; overflow-y: auto; padding: 8px 10px; display: flex; flex-direction: column; gap: 7px; background: #000000;">
       <sc-if value="{{ chatEmpty }}" hint-placeholder-val="{{ true }}">
-        <span style="font-size: 18px; line-height: 1.15; color: #5d5578; text-wrap: pretty;">{{ chatEmptyText }}</span>
+        <span style="font-size: 18px; line-height: 1.15; color: #9a90c0; text-wrap: pretty;">{{ chatEmptyText }}</span>
       </sc-if>
       <sc-for list="{{ chatLines }}" as="m" hint-placeholder-count="2">
         <div style="display: flex; flex-direction: column; gap: 2px; padding: 3px 4px; background: {{ m.bg }};">
@@ -1080,7 +1083,7 @@
           </div>
           <div style="display: flex; gap: 8px; align-items: flex-start;">
             <span style="flex: none; width: 22px; height: 22px; display: flex; align-items: center; justify-content: center; font-family: 'Press Start 2P', monospace; font-size: 8px; color: #241a2b; background: #f8c020;">3</span>
-            <span style="font-size: 18px; line-height: 1.15; color: #f4ecd8; text-wrap: pretty;">Left sidebar &rarr; <b>Project Settings</b> (gear). <b>Data API</b> shows the <b>Project URL</b>. <b>API Keys</b> shows the key: copy the one labelled <b>publishable</b> (or the legacy <b>anon public</b> key; either works).</span>
+            <span style="font-size: 18px; line-height: 1.15; color: #f4ecd8; text-wrap: pretty;">Left sidebar &rarr; <b>Project Settings</b> (gear). <b>Data API</b> shows the <b>Project URL</b>. <b>API Keys</b> shows the key: copy the one labeled <b>publishable</b> (or the legacy <b>anon public</b> key; either works).</span>
           </div>
           <div style="display: flex; gap: 8px; align-items: flex-start;">
             <span style="flex: none; width: 22px; height: 22px; display: flex; align-items: center; justify-content: center; font-family: 'Press Start 2P', monospace; font-size: 8px; color: #241a2b; background: #f8c020;">4</span>
@@ -1096,7 +1099,7 @@
           </div>
       <div style="display: flex; flex-direction: column; gap: 6px;">
         <div style="display: flex; align-items: center; justify-content: space-between;">
-          <span style="font-family: 'Press Start 2P', monospace; font-size: 7px; color: #6f6690;">SQL FOR STEP 5</span>
+          <span style="font-family: 'Press Start 2P', monospace; font-size: 7px; color: #9a90c0;">SQL FOR STEP 5</span>
           <button type="button" onClick="{{ copySql }}" style="font-family: 'Press Start 2P', monospace; font-size: 7px; padding: 7px 8px; color: #f4ecd8; background: #2a2140; border: 3px solid #4a3d6b; cursor: pointer;">COPY</button>
         </div>
         <div ref="{{ sqlRef }}" style="white-space: pre-wrap; font-family: monospace; font-size: 11px; line-height: 1.35; color: #6cc33f; padding: 8px; background: #0c0a14; border: 3px solid #322a4a;">create table if not exists public.messages (
@@ -1115,22 +1118,22 @@ create policy "class can post" on public.messages
 create index if not exists messages_room_time
   on public.messages (room, created_at desc);</div>
       </div>
-      <span style="font-size: 16px; line-height: 1.15; color: #6f6690; text-wrap: pretty;">The teacher password lives in that config file, so anyone who reads the file can find it. Fine for a classroom; not a vault.</span>
+      <span style="font-size: 16px; line-height: 1.15; color: #9a90c0; text-wrap: pretty;">The teacher password lives in that config file, so anyone who reads the file can find it. Fine for a classroom; not a vault.</span>
     </div>
   </sc-if>
 
   <div style="display: flex; gap: 5px; padding: 8px 10px; border-top: 3px solid #322a4a;">
-    <input ref="{{ chatInRef }}" type="text" value="{{ chatDraft }}" onChange="{{ setChatDraft }}" onKeyDown="{{ chatKey }}" maxLength="200" placeholder="{{ chatPlaceholder }}" style="flex: 1; min-width: 0; font-size: 20px; padding: 6px 8px; color: #f4ecd8; background: #000000; border: 3px solid #4a3d6b; outline: none;">
+    <input ref="{{ chatInRef }}" type="text" value="{{ chatDraft }}" aria-label="Chat message" onChange="{{ setChatDraft }}" onKeyDown="{{ chatKey }}" maxLength="200" placeholder="{{ chatPlaceholder }}" style="flex: 1; min-width: 0; font-size: 20px; padding: 6px 8px; color: #f4ecd8; background: #000000; border: 3px solid #8f86b8;">
     <button type="button" onClick="{{ sendChat }}" style="font-family: 'Press Start 2P', monospace; font-size: 7px; padding: 7px 8px; color: #f4ecd8; background: #2a2140; border: 3px solid #4a3d6b; cursor: pointer; color: #241a2b; background: #f8c020; border-color: #fcfcfc;" style-hover="background: #fcd450;">SEND</button>
   </div>
   <div style="display: flex; gap: 5px; padding: 0 10px 8px 10px;">
     <button type="button" onClick="{{ emoteWave }}" title="Z" style="flex: 1; font-family: 'Press Start 2P', monospace; font-size: 7px; padding: 7px 8px; color: #f4ecd8; background: #2a2140; border: 3px solid #4a3d6b; cursor: pointer;" style-hover="background: #3a2f5a;">WAVE</button>
-    <button type="button" onClick="{{ emoteBang }}" title="X" style="flex: 1; font-family: 'Press Start 2P', monospace; font-size: 7px; padding: 7px 8px; color: #f4ecd8; background: #2a2140; border: 3px solid #4a3d6b; cursor: pointer; color: #f87080;" style-hover="background: #3a2f5a;">!</button>
-    <button type="button" onClick="{{ emoteQ }}" title="C" style="flex: 1; font-family: 'Press Start 2P', monospace; font-size: 7px; padding: 7px 8px; color: #f4ecd8; background: #2a2140; border: 3px solid #4a3d6b; cursor: pointer; color: #5cc0fc;" style-hover="background: #3a2f5a;">?</button>
+    <button type="button" onClick="{{ emoteBang }}" aria-label="Emote: exclamation" title="X" style="flex: 1; font-family: 'Press Start 2P', monospace; font-size: 7px; padding: 7px 8px; color: #f4ecd8; background: #2a2140; border: 3px solid #4a3d6b; cursor: pointer; color: #f87080;" style-hover="background: #3a2f5a;">!</button>
+    <button type="button" onClick="{{ emoteQ }}" aria-label="Emote: question" title="C" style="flex: 1; font-family: 'Press Start 2P', monospace; font-size: 7px; padding: 7px 8px; color: #f4ecd8; background: #2a2140; border: 3px solid #4a3d6b; cursor: pointer; color: #5cc0fc;" style-hover="background: #3a2f5a;">?</button>
   </div>
   <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 10px 8px 10px; border-top: 3px solid #322a4a;">
     <sc-if value="{{ showTeacherLink }}" hint-placeholder-val="{{ true }}">
-      <button type="button" onClick="{{ togglePw }}" style="font-family: 'Press Start 2P', monospace; font-size: 6px; padding: 4px 0; color: #6f6690; background: transparent; border: 0; cursor: pointer;" style-hover="color: #f8c020;">TEACHER</button>
+      <button type="button" onClick="{{ togglePw }}" style="font-family: 'Press Start 2P', monospace; font-size: 6px; padding: 4px 0; color: #9a90c0; background: transparent; border: 0; cursor: pointer;" style-hover="color: #f8c020;">TEACHER</button>
     </sc-if>
     <sc-if value="{{ isTeacher }}" hint-placeholder-val="{{ false }}">
       <span style="font-family: 'Press Start 2P', monospace; font-size: 6px; color: #f8c020;">TEACHER MODE</span>
@@ -1139,12 +1142,12 @@ create index if not exists messages_room_time
       <button type="button" onClick="{{ toggleSetup }}" style="font-family: 'Press Start 2P', monospace; font-size: 6px; padding: 4px 0; color: #f8c020; background: transparent; border: 0; cursor: pointer;" style-hover="color: #fcfcfc;">{{ setupLabel }}</button>
     </sc-if>
     <sc-if value="{{ isSupa }}" hint-placeholder-val="{{ false }}">
-      <span style="font-family: 'Press Start 2P', monospace; font-size: 6px; color: #6f6690;">CLASS SERVER</span>
+      <span style="font-family: 'Press Start 2P', monospace; font-size: 6px; color: #9a90c0;">CLASS SERVER</span>
     </sc-if>
   </div>
   <sc-if value="{{ pwOpen }}" hint-placeholder-val="{{ false }}">
     <div style="display: flex; gap: 5px; padding: 0 10px 10px 10px;">
-      <input type="password" value="{{ pwDraft }}" onChange="{{ setPwDraft }}" onKeyDown="{{ pwKey }}" placeholder="Teacher password" style="flex: 1; min-width: 0; font-size: 18px; padding: 5px 7px; color: #f4ecd8; background: #000000; border: 3px solid #4a3d6b; outline: none;">
+      <input type="password" value="{{ pwDraft }}" aria-label="Teacher password" onChange="{{ setPwDraft }}" onKeyDown="{{ pwKey }}" placeholder="Teacher password" style="flex: 1; min-width: 0; font-size: 18px; padding: 5px 7px; color: #f4ecd8; background: #000000; border: 3px solid #8f86b8;">
       <button type="button" onClick="{{ pwGo }}" style="font-family: 'Press Start 2P', monospace; font-size: 7px; padding: 7px 8px; color: #f4ecd8; background: #2a2140; border: 3px solid #4a3d6b; cursor: pointer;">GO</button>
     </div>
   </sc-if>
@@ -1267,7 +1270,7 @@ const STATIONS = {
   entropy: { name: 'ENTROPY YARD', mark: 'S', chapter: 'CH. 6 / 7', needs: 'diagram',
     who: 'sage', text: 'Sage runs the same turbine twice: once reversible, once real. You size the entropy generated and pay for it.' },
   chill: { name: 'CHILL WORKS', mark: 'C', chapter: 'CH. 11', needs: 'entropy',
-    who: 'nix', text: 'Nix lets you build a vapour-compression loop and chase the COP until the compressor complains.' },
+    who: 'nix', text: 'Nix lets you build a vapor-compression loop and chase the COP until the compressor complains.' },
   carnot: { name: 'CARNOT TOWER', mark: 'K', chapter: 'CH. 6', needs: 'chill',
     who: 'pip', text: 'The tower is the final exam: beat the Carnot limit and the plant explodes. Pip finds that hilarious.' },
   hydro: { name: 'RIDGE PASS HYDRO', mark: 'G', chapter: 'CH. 2 / 7', needs: null, who: 'gus' },
@@ -1543,13 +1546,13 @@ const CRITTERS = {
     lines: ['You made it. I am the plant morale department.', 'Nine sites, ten badges, then the tower. Doors here read badges, not keys.',
       'Homework Hall is mine. Whatever your instructor loads in there, you answer for.'] },
   ollie: { name: 'OLLIE', kind: 'quad', body: '#9a6b45', light: '#e8d3b4',
-    lines: ['Steam is wet today. Perfect conditions.', 'Quality is not how GOOD the steam is. It is how MUCH of the mass is vapour.',
+    lines: ['Steam is wet today. Perfect conditions.', 'Quality is not how GOOD the steam is. It is how MUCH of the mass is vapor.',
       'Come inside. I will show you why a half-full glass is nowhere near x = 0.5.'] },
   vera: { name: 'VERA', kind: 'quad', body: '#d4703a', light: '#f6e7c1', ear: 'pointy',
     lines: ['I read charts for a living. Mostly I read them wrong first.', 'One point inside the dome is two answers pretending to be one: where on the line, and how far across.',
       'Also: there is a crack in the rock at the top right of this ridge. Something in there keeps shouting about demons.'] },
   sage: { name: 'SAGE', kind: 'bird', body: '#7a6a8f', light: '#e2d8ef', horns: true,
-    lines: ['Everything in this yard used to work perfectly. Then reality happened.', 'Entropy is the plant bookkeeping. It never balances in your favour, and the shortfall has a price tag.'] },
+    lines: ['Everything in this yard used to work perfectly. Then reality happened.', 'Entropy is the plant bookkeeping. It never balances in your favor, and the shortfall has a price tag.'] },
   nix: { name: 'NIX', kind: 'bird', body: '#3a4a63', light: '#e8f0f8',
     lines: ['Cold is not something you add. It is heat you move somewhere less convenient.', 'A COP above 1 is not cheating. Nothing is being created. Ask me again inside.'] },
   gus: { name: 'GUS', kind: 'quad', body: '#8f8a9c', light: '#e8e8f4', horns: true,
@@ -1564,7 +1567,7 @@ const CRITTERS = {
       'The air arrives with kinetic energy and leaves with less. The difference turns the shaft.',
       'And no, you cannot take it all. Stop the air completely and nothing gets out of the way.'] },
   soot: { name: 'SOOT', kind: 'quad', body: '#6a4a38', light: '#c8b8a0',
-    lines: ['Welcome to the part of the plant that pays for itself and apologises for nothing.',
+    lines: ['Welcome to the part of the plant that pays for itself and apologizes for nothing.',
       'Two thirds of the fuel goes up the stack or into the river. That is not waste, that is the second law.',
       'Every point of efficiency here is a train of coal a year. Do the arithmetic before you shrug.'] },
   rusty: { name: 'RUSTY', kind: 'quad', body: '#c8a878', light: '#f0e4cc', horns: true,
@@ -1592,6 +1595,7 @@ const CRITTERS = {
 const SOLID = 'TM~HVfoBRDbrdmpWkNcXyjKQJLGIPYU';
 function npcsOf(sc) { const S = SCREENS[sc] || {}; return [].concat(S.npc || [], S.npcs || []); }
 const SAVE = 'thermoquest.save.v3';
+const KEYS_PREF = 'thermoquest.letterkeys.v1';   // single-letter shortcuts on or off (WCAG 2.1.4)
 const LANDSCAPE_PHONE = '(pointer: coarse) and (orientation: landscape) and (max-height: 540px)';
 const HWKEY = 'thermoquest.hwset.v1';
 
@@ -1911,7 +1915,7 @@ function paintTile(ch, accent, accent2, phase, nb) {
   }
   return c;
 }
-// Tiles that join into a larger object need their neighbours in the cache key.
+// Tiles that join into a larger object need their neighbors in the cache key.
 const SEAMED = 'QP';
 function tile(ch, a1, a2, phase, nb) {
   const seam = SEAMED.indexOf(ch) >= 0 && nb
@@ -1970,7 +1974,7 @@ const STYLES = [
   { k: 'buzz', name: 'BUZZED' }, { k: 'beard', name: 'BEARD' }, { k: 'wrap', name: 'HEAD WRAP' }
 ];
 const LOOK_KEYS = ['skin', 'hair', 'shirt', 'pants', 'hat'];
-const LOOK_ROWS = [['skin', 'SKIN TONE'], ['hair', 'HAIR COLOUR'], ['shirt', 'COVERALLS'], ['pants', 'TROUSERS'], ['hat', 'HARD HAT']];
+const LOOK_ROWS = [['skin', 'SKIN TONE'], ['hair', 'HAIR COLOR'], ['shirt', 'COVERALLS'], ['pants', 'PANTS'], ['hat', 'HARD HAT']];
 const DEFAULT_LOOK = { skin: '#c89268', hair: '#1c1018', shirt: '#2f8f7a', pants: '#2a3550', hat: '#f2c02c', style: 'long' };
 function lookOf(ch) { return { skin: ch.skin, hair: ch.hair, shirt: ch.shirt, pants: ch.pants, hat: ch.hat, style: ch.style }; }
 function lookKey(l) { return l.skin + l.hair + l.shirt + l.pants + l.hat + l.style; }
@@ -2133,10 +2137,10 @@ function sliderFromX(x) {
 function xLabel(x) { return x < 0.01 ? x.toFixed(4) : x.toFixed(2); }
 
 const LEARN = [
-  { t: 'Water at 400 kPa boils at one temperature and stays there. Add heat, nothing gets hotter \u2014 liquid just turns to vapour.',
+  { t: 'Water at 400 kPa boils at one temperature and stays there. Add heat, nothing gets hotter \u2014 liquid just turns to vapor.',
     m: 'Inside the dome: T = T_sat(P). P and T are NOT independent.' },
-  { t: 'So temperature cannot tell me how far along the boiling is. I need a second number: the mass fraction that is vapour.',
-    m: 'x = m_vapour / m_total,  0 (sat liquid) to 1 (sat vapour)' },
+  { t: 'So temperature cannot tell me how far along the boiling is. I need a second number: the mass fraction that is vapor.',
+    m: 'x = m_vapor / m_total,  0 (sat liquid) to 1 (sat vapor)' },
   { t: 'Here is the trap. Watch the glass while you move x. At x = 0.35 the liquid is still a THIRD of the mass \u2014 and about one percent of the volume.',
     m: 'v_g / v_f is in the hundreds. Volume lies. Mass does not.' },
   { t: 'Every mixture property rides the same straight line between the saturated values. Learn one rule, get all four.',
@@ -2144,18 +2148,18 @@ const LEARN = [
   { t: 'And run it backwards when the table gives you the property instead of x. That is the exam question, every time.',
     m: 'x = (y \u2212 y_f) / (y_g \u2212 y_f)' },
   { t: 'One last thing. If x comes out below 0 or above 1, you are not in the dome and quality does not exist. Different table.',
-    m: 'v < v_f \u2192 compressed liquid.  v > v_g \u2192 superheated vapour.' }
+    m: 'v < v_f \u2192 compressed liquid.  v > v_g \u2192 superheated vapor.' }
 ];
 
 // Homework Hall opener: how a saturated table actually works, at 400 kPa.
 const TUTOR = [
   { t: 'This is a rigid tank of water with the wall cut away. Heat is going in, and the inside has split into two phases that share one pressure and one temperature.',
-    m: 'Saturated mixture: liquid and vapour, together, in equilibrium.', f: 'tank' },
+    m: 'Saturated mixture: liquid and vapor, together, in equilibrium.', f: 'tank' },
   { t: 'The table is your first decision, not your last. Pressure given? Table A-5. Temperature given? A-4. Neither one saturated? A-6, superheated, different page entirely.',
     m: 'Given P = 400 kPa  \u2192  Table A-5, pressure entry', f: 'gauge' },
   { t: 'Find the row and the saturation temperature is free. At 400 kPa water boils at 143.61 C and refuses to increase in temperature until the last drop of liquid is gone.',
     m: 'T_sat = 143.61 C   \u2014 inside the dome, P fixes T', f: 'gauge' },
-  { t: 'The row gives you two anchor states, never the one you actually have: f is all liquid, g is all vapour. Your tank lives between them.',
+  { t: 'The row gives you two anchor states, never the one you actually have: f is all liquid, g is all vapor. Your tank lives between them.',
     m: 'v_f = 0.001084      v_g = 0.46242  m3/kg', f: 'both' },
   { t: 'So check where your given number falls before you compute anything. Between the anchors means two-phase. Below v_f is compressed liquid, above v_g is superheated vapor, and both leave this table.',
     m: 'v_f < v < v_g  \u2192  you are in the dome', f: 'both' },
@@ -2179,7 +2183,7 @@ function rngL(seed) {
 function money(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
 function pick(r, list) { return list[Math.floor(r() * list.length)]; }
 
-// Rankine loop straight off the saturation table: saturated vapour to the
+// Rankine loop straight off the saturation table: saturated vapor to the
 // turbine, real expansion, saturated liquid out of the condenser.
 function rankine(Pb, Pc, eff) {
   const T = window.THERMO;
@@ -2239,7 +2243,7 @@ const KAIR = 1.4, CPAIR = 1.005, EXP = (KAIR - 1) / KAIR;
 const RIGS = {
   tank: {
     art: 'tank', sub: 'Closed rigid tank \u2014 constant volume, no boundary work',
-    brief: 'The volume cannot change, so the specific volume cannot either. Draw the vertical line on the P-v diagram, then let the table tell you where it crosses the saturated vapour line.',
+    brief: 'The volume cannot change, so the specific volume cannot either. Draw the vertical line on the P-v diagram, then let the table tell you where it crosses the saturated vapor line.',
     sliders: [
       { k: 'mass', label: 'WATER MASS', min: 0.5, max: 5, step: 0.5, unit: 'kg' },
       { k: 't1', label: 'INITIAL T sat', min: 0, max: 8, step: 1, unit: 'C', list: T1_LIST },
@@ -2265,13 +2269,13 @@ const RIGS = {
       ], note: found.off === 'high'
         ? 'v2 has dropped below v_g anywhere in the table \u2014 the tank is so full of liquid it would pass the critical point before the last drop boils. Lower the fill fraction.'
         : found.off === 'low'
-        ? 'v2 is above every v_g in the table; the water would be superheated vapour long before the tank fills. Raise the fill fraction.'
+        ? 'v2 is above every v_g in the table; the water would be superheated vapor long before the tank fills. Raise the fill fraction.'
         : 'Rigid means v2 = v1. Set v_g = v1 and read the row \u2014 that single line is the whole problem. The resistor work W_e = m (u2 - u1); there is no boundary work.' };
     },
     problem: function (r) {
       // Only draw combinations whose constant-volume line actually crosses the
-      // saturated-vapour line. Too little void space and the water passes
-      // through the critical point, so no saturated vapour state exists.
+      // saturated-vapor line. Too little void space and the water passes
+      // through the critical point, so no saturated vapor state exists.
       let T1, m, pct, s1, V, found;
       for (let tries = 0; tries < 40; tries++) {
         T1 = pick(r, [100, 150, 175, 200, 225]);
@@ -2287,7 +2291,7 @@ const RIGS = {
       const s2 = found.st, Q = m * (s2.ug - s1.uf);
       return { text: pct + ' percent of the volume in an insulated rigid tank at Tank Farm contains ' + m.toFixed(1) +
           ' kg of saturated liquid water at ' + T1 + ' C. The remaining volume is evacuated. An electric resistor is placed in the tank and turned on; ' +
-          mins + ' minutes later the water is observed to be a saturated vapour. Determine the volume of the tank, the final temperature, and the electric power rating of the resistor.',
+          mins + ' minutes later the water is observed to be a saturated vapor. Determine the volume of the tank, the final temperature, and the electric power rating of the resistor.',
         fields: [
           { k: 'V', label: 'tank volume', unit: 'm3', ans: V, tol: 0.03 },
           { k: 'T2', label: 'final temp', unit: 'C', ans: s2.T, tol: 0.02 },
@@ -2454,7 +2458,7 @@ const RIGS = {
         { label: 'PER 6 SUN-HOURS', value: (qu * 6).toFixed(0), unit: 'kWh' },
         { label: 'AS PV AT 20%', value: (qin * 0.2).toFixed(0), unit: 'kW' },
         { label: 'COAL AVOIDED', value: (qu * 6 * 3.6 / 30).toFixed(0), unit: 'kg/day' }
-      ], note: tout > 100 ? 'Outlet is above 100 C at 1 atm — the loop would flash to steam. Raise the flow or pressurise the loop.' : 'Q_useful = eta G A, then Q = m c dT with c = 4.18 kJ/kg.K. Starve the flow and the same heat lands as temperature.' };
+      ], note: tout > 100 ? 'Outlet is above 100 C at 1 atm — the loop would flash to steam. Raise the flow or pressurize the loop.' : 'Q_useful = eta G A, then Q = m c dT with c = 4.18 kJ/kg.K. Starve the flow and the same heat lands as temperature.' };
     },
     problem: function (r) {
       const G = 400 + Math.floor(r() * 13) * 50, A = 200 + Math.floor(r() * 20) * 100;
@@ -2570,13 +2574,13 @@ const RIGS = {
         { label: 'THERMAL eff', value: R.eta.toFixed(1), unit: '%', ink: '#f8c020' },
         { label: 'NET POWER', value: wnet.toFixed(0), unit: 'MW', ink: '#5cc0fc' },
         { label: 'STEAM FLOW', value: md.toFixed(0), unit: 'kg/s' }
-      ], note: R.x2 < 0.85 ? 'Exit quality ' + R.x2.toFixed(2) + ' means more than 15% moisture in the last stage. Real plants reheat or separate before they let that happen.' : 'Pump work is v_f (P_boiler - P_condenser) and it is almost nothing next to the turbine — which is exactly why we pump liquid and not vapour.' };
+      ], note: R.x2 < 0.85 ? 'Exit quality ' + R.x2.toFixed(2) + ' means more than 15% moisture in the last stage. Real plants reheat or separate before they let that happen.' : 'Pump work is v_f (P_boiler - P_condenser) and it is almost nothing next to the turbine — which is exactly why we pump liquid and not vapor.' };
     },
     problem: function (r) {
       const pb = pick(r, PB_LIST), pc = pick(r, [10, 20, 50]), e = 80 + Math.floor(r() * 5) * 4;
       const q = 500 + Math.floor(r() * 15) * 250;
       const R = rankine(pb, pc, e);
-      return { text: 'The reactor at Reactor Isle delivers ' + q + ' MW of heat to a simple Rankine cycle. Saturated vapour leaves the steam generator at ' +
+      return { text: 'The reactor at Reactor Isle delivers ' + q + ' MW of heat to a simple Rankine cycle. Saturated vapor leaves the steam generator at ' +
           pb + ' kPa and expands through a turbine with an isentropic efficiency of ' + e + '% to a condenser at ' +
           pc + ' kPa, where the water leaves as saturated liquid. Using Table A-5, determine the actual quality at the turbine exit, the thermal efficiency of the cycle, and the net power output.',
         fields: [
@@ -3396,7 +3400,9 @@ class Component extends DCLogic {
     this.onKey = (e) => {
       const k = (e.key || '').toLowerCase();
       const tag = (e.target && e.target.tagName || '').toLowerCase();
-      if (tag === 'input' || tag === 'textarea') return;
+      if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+      if (tag === 'button' && (k === 'enter' || k === ' ')) return;   // Enter/Space press the focused button, nothing else
+      if (this.state.letterKeys === false && /^[a-z0-9]$/.test(k)) return;   // letter shortcuts turned off
       if (['arrowup', 'arrowdown', 'arrowleft', 'arrowright', ' '].indexOf(k) >= 0) e.preventDefault();
       const down = e.type === 'keydown';
       if (this.state.view === 'board') { if (down) this.bdKey(k, e); return; }
@@ -3417,6 +3423,7 @@ class Component extends DCLogic {
         if (k === 't') { e.preventDefault(); this.focusChat(); }
       }
     };
+    try { if (window.localStorage.getItem(KEYS_PREF) === 'off') this.setState({ letterKeys: false }); } catch (e) { }
     this.netInit();
     this.cycLoad();
     window.addEventListener('keydown', this.onKey);
@@ -4711,6 +4718,11 @@ class Component extends DCLogic {
     nameDraft: (this.state.nameDraft || '').trim() || ROSTER_BY[id].name });
 
   toggleUnits = () => this.persist({ units: this.state.units === 'SI' ? 'US' : 'SI' });
+  toggleLetterKeys = () => {
+    const on = this.state.letterKeys === false;
+    this.setState({ letterKeys: on });
+    try { window.localStorage.setItem(KEYS_PREF, on ? 'on' : 'off'); } catch (e) { }
+  };
   resetSave = () => {
     try { window.localStorage.removeItem(SAVE); } catch (e) {}
     this.setState({ badges: {}, scores: {}, visited: { hub: 1 }, view: 'world', hero: null, book: 0,
@@ -5213,7 +5225,7 @@ class Component extends DCLogic {
     const d = Math.abs(mine - his);
     if (d <= 0.015) this.setState({ matchOk: true, matchMsg: 'Level matched. His x was ' + xLabel(this.state.targetX) + '.' });
     else if (d <= 0.05) this.setState({ matchOk: null, matchMsg: 'Close \u2014 the levels are ' + Math.round(d * 100) + '% of the glass apart.' });
-    else this.setState({ matchOk: false, matchMsg: mine < his ? 'Your level is low: too much vapour, x is too high.' : 'Your level is high: too much liquid, x is too low.' });
+    else this.setState({ matchOk: false, matchMsg: mine < his ? 'Your level is low: too much vapor, x is too high.' : 'Your level is high: too much liquid, x is too low.' });
   };
 
   newProblem = () => {
@@ -5664,7 +5676,7 @@ class Component extends DCLogic {
           : 'Compressed liquid: below ' + T.showTbl('T', blk.Tsat, en) + ' ' + T.unit('T', en) + ' at this pressure. Note how little v and u move with pressure \u2014 which is exactly why the saturated-liquid approximation usually survives.';
       } else {
         tblNote = s.tblTab === 'SUP'
-          ? 'Pick a pressure, then type a temperature. The first row of each block is the saturated vapour state \u2014 anything below it is not on this page.'
+          ? 'Pick a pressure, then type a temperature. The first row of each block is the saturated vapor state \u2014 anything below it is not on this page.'
           : 'Pick a pressure, then type a temperature. When you have no A-7 page, u = u_f at T is usually within a percent; that shortcut is the point of this table.';
       }
     } else if (brk) {
@@ -5722,7 +5734,8 @@ class Component extends DCLogic {
 
     const lookRows = LOOK_ROWS.map((rd) => ({
       label: rd[1], onPrev: this.cycleOpt(rd[0], -1), onNext: this.cycleOpt(rd[0], 1),
-      swatches: OPTS[rd[0]].map((cx) => ({ col: cx,
+      swatches: OPTS[rd[0]].map((cx, k) => ({ col: cx,
+        aria: rd[1] + ' option ' + (k + 1) + ' of ' + OPTS[rd[0]].length, pressed: s.look[rd[0]] === cx ? 'true' : 'false',
         br: s.look[rd[0]] === cx ? '#fcfcfc' : '#241d38', onPick: this.setOpt(rd[0], cx) }))
     }));
 
@@ -5744,7 +5757,7 @@ class Component extends DCLogic {
       bdCursor: s.teacher ? (s.bdTool === 'laser' ? 'pointer' : 'crosshair') : 'default',
       bdTools: [['pen', 'PEN'], ['hl', 'HIGHLIGHT'], ['erase', 'ERASE'], ['laser', 'LASER']].map((t) => ({ label: t[1], onClick: this.bdSetTool(t[0]),
         bg: s.bdTool === t[0] ? '#f8c020' : '#2a2140', ink: s.bdTool === t[0] ? '#241a2b' : '#f4ecd8' })),
-      bdColors: bdInks.map((c, i) => ({ c: c, onClick: this.bdSetCol(i), br: s.bdCol === i ? '#fcfcfc' : '#322a4a' })),
+      bdColors: bdInks.map((c, i) => ({ c: c, onClick: this.bdSetCol(i), name: 'Ink color ' + (i + 1) + ' of ' + bdInks.length, pressed: s.bdCol === i ? 'true' : 'false', br: s.bdCol === i ? '#fcfcfc' : '#322a4a' })),
       bdSizes: ['S', 'M', 'L'].map((l, i) => ({ label: l, onClick: this.bdSetSize(i), bg: s.bdSize === i ? '#f8c020' : '#2a2140', ink: s.bdSize === i ? '#241a2b' : '#f4ecd8' })),
       bdUndo: this.bdUndo, bdClear: this.bdClear, bdPrev: this.bdPrev, bdNext: this.bdNext, bdBackLive: this.bdBackLive,
       bdAddBlank: this.bdAdd('blank'), bdAddGrid: this.bdAdd('grid'), bdAddDark: this.bdAdd('dark'),
@@ -5774,7 +5787,7 @@ class Component extends DCLogic {
       gameBest: gdef && s.gameBest[s.game] != null ? 'BEST ' + s.gameBest[s.game] : 'NO BEST YET',
       gameADown: this.gameADown, gameAUp: this.gameAUp, gameB: this.gameB,
 
-      items: ITEMS.map((it, i) => ({ mark: it.mark, label: it.label, ref: this.itemRefs[i], onPick: this.pickSlot(i),
+      items: ITEMS.map((it, i) => ({ mark: it.mark, label: it.label, aria: it.label + ' (key ' + (i + 1) + ')', ref: this.itemRefs[i], onPick: this.pickSlot(i),
         bg: s.book ? (s.slot === i ? '#2a2140' : '#0c0a14') : '#0c0a14',
         br: s.book ? (s.slot === i ? '#f8c020' : '#4a3d6b') : '#241d38',
         ink: s.book ? (s.slot === i ? '#f8c020' : '#8b83a8') : '#3a3450' })),
@@ -5827,6 +5840,7 @@ class Component extends DCLogic {
       stylePrev: this.cycleOpt('style', -1), styleNext: this.cycleOpt('style', 1),
       randomLook: this.randomLook,
       presets: ROSTER.map((ch, i) => ({ name: ch.name, ref: this.heroRefs[i], onPick: this.usePreset(ch.id),
+        aria: 'Preset: ' + ch.name, pressed: s.pick === ch.id ? 'true' : 'false',
         bg: s.pick === ch.id ? '#2a2140' : '#0c0a14', br: s.pick === ch.id ? '#f8c020' : '#322a4a',
         ink: s.pick === ch.id ? '#f8c020' : '#8b83a8' })),
       nameDraft: s.nameDraft, setName: this.setName,
@@ -5837,7 +5851,7 @@ class Component extends DCLogic {
       dlgFaceRef: this.dlgFaceRef, ollieFaceRef: this.ollieFaceRef, stubFaceRef: this.stubFaceRef,
       mapCells: cells, locName: SCREENS[s.sc].name,
       badgeList: ALL_BADGES.map((id, i) => ({ mark: STATIONS[id].mark,
-        ref: this.badgeRefs[i], label: STATIONS[id].name,
+        ref: this.badgeRefs[i], label: STATIONS[id].name, aria: STATIONS[id].name + ' badge, ' + (s.badges[id] ? 'earned' : 'not earned yet'),
         bg: s.badges[id] ? '#f8c020' : '#141020', br: s.badges[id] ? '#fcfcfc' : '#322a4a',
         ink: s.badges[id] ? '#241a2b' : '#4a3d6b' })),
       showPrompt: !!near, promptKey: lock ? 'LOCKED' : d && d.screen ? 'WALK IN' : 'PRESS A',
@@ -5852,7 +5866,11 @@ class Component extends DCLogic {
         : s.sc === 'lecture' ? 'Take a seat. Press A anywhere in the hall to watch the board up close.'
         : 'Walk into a door to go in. Nine sites, ten badges, then the tower.'),
       unitLabel: en ? 'UNITS: ENG' : 'UNITS: SI',
-      toggleUnits: this.toggleUnits, resetSave: this.resetSave, interact: this.interact, leave: this.leave,
+      toggleUnits: this.toggleUnits, resetSave: this.resetSave,
+      toggleLetterKeys: this.toggleLetterKeys, letterKeysOn: s.letterKeys !== false ? 'true' : 'false',
+      letterKeysLabel: s.letterKeys !== false ? 'LETTER KEYS: ON' : 'LETTER KEYS: OFF',
+      worldAria: 'Game world, ' + SCREENS[s.sc].name + '. Arrow keys walk. Space or Enter talks and goes through doors.',
+      srLive: s.dlg ? CRITTERS[s.dlg].name + ': ' + CRITTERS[s.dlg].lines[s.dlgIdx] : (near ? (doorText || (n ? 'Talk to ' + CRITTERS[n.who].name : '')) : ''), interact: this.interact, leave: this.leave,
       padUp: this.padUp, padDown: this.padDown, padLeft: this.padLeft, padRight: this.padRight, padStop: this.padStop,
 
       inLearn: s.phase === 'learn', inRig: s.phase === 'rig', inTrial: s.phase === 'trial',

@@ -10,7 +10,7 @@
 /* VOICE: an 8-bit game cartridge for a thermodynamics class: playful on the outside, exact on the inside.
    IDEA: the NES itself: a level-select of worlds, a CRT screen in a gray console, a controller, RPG dialog boxes.
    PICTURE: the game screen: each cycle's device animating in sync with its P-v and T-s state point.
-   COLOUR and TYPE: NES palette on black (red, sky blue, green, gold); Press Start 2P for labels, VT323 for reading.
+   COLOR and TYPE: NES palette on black (red, sky blue, green, gold); Press Start 2P for labels, VT323 for reading.
    LAYOUT: level select, then the screen and controller, then dialog, stats and context boxes; COMPARE is its own view. */
 :root{color-scheme:dark;--bg:#000;--ink:#FCFCFC;--dim:#BCBCBC;--mid:#7C7C7C;--red:#D82800;--hot:#F83800;--sky:#3CBCFC;
 --grn:#58D854;--gold:#F8B800;--lav:#B8B8F8;--panel:#0C0C24;--console:#BCBCBC;--console2:#7C7C7C}
@@ -104,7 +104,7 @@ footer a{color:var(--sky)}
     <div class="console">
       <div class="bezel"><div class="screen crt" id="screen"><canvas id="scr" width="384" height="216" role="img" aria-label="Cycle animation"></canvas></div></div>
       <div class="pad">
-        <div class="dpad" aria-label="Choose cycle">
+        <div class="dpad" role="group" aria-label="Choose cycle">
           <button class="btn l" id="prev" aria-label="Previous cycle">◀</button>
           <button class="btn r" id="next" aria-label="Next cycle">▶</button>
           <button class="btn u" id="up" aria-label="Faster">▲</button>
@@ -118,8 +118,8 @@ footer a{color:var(--sky)}
           <button class="pill" id="crt" aria-pressed="true">SCANLINES</button>
         </div>
         <div class="ab">
-          <div><button class="btn" id="bbtn" aria-label="Next stage">B</button><span>STAGE</span></div>
-          <div><button class="btn" id="abtn" aria-label="Play or pause">A</button><span id="alab">PAUSE</span></div>
+          <div><button class="btn" id="bbtn" aria-label="B, next stage">B</button><span>STAGE</span></div>
+          <div><button class="btn" id="abtn" aria-label="A, play or pause">A</button><span id="alab">PAUSE</span></div>
         </div>
       </div>
     </div>
